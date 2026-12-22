@@ -58,7 +58,7 @@ namespace JoesTowing
         }
         static bool pbr;
         /// The scanned materials are big. Computers that never use them never load them.
-        public static void Fancy() { if (pbr) return; pbr = true; Shader.SetGlobalTexture("_TowColor", Resources.Load<Texture2DArray>("Pbr/Color")); Shader.SetGlobalTexture("_TowSurface", Resources.Load<Texture2DArray>("Pbr/Surface")); }
+        public static void Fancy() { if (pbr) return; pbr = true; foreach (var (n, f) in new[] { ("_TowColor", "Pbr/Color"), ("_TowSurface", "Pbr/Surface") }) { var t = Resources.Load<Texture2DArray>(f); if (Application.platform == RuntimePlatform.WebGLPlayer || Application.isMobilePlatform) t.anisoLevel = 3; Shader.SetGlobalTexture(n, t); } }
         /// Unpacks people, cars, sounds and faces one at a time while nobody is driving yet. Doing it when the first cow walks on would cost a visible hiccup.
         public static bool stocked; public static System.Collections.IEnumerator Stock()
         {
