@@ -77,7 +77,11 @@ half4 frag(Varyings i) : SV_Target
         half k = surf == 1 ? 0 : 1, fade = saturate(1.15-dist/260); half3 ds = half3(.5,.5,.5); [branch] if (fade > 0 && surf != 1) ds = SAMPLE_TEXTURE2D_ARRAY(_TowSurface, sampler_TowSurface, tuv, surf).rgb;
         albedo *= lerp(half3(1,1,1), dc, k*lerp(.45, 1, fade)); smooth = saturate(smooth-(ds.b-.5)*1.5*k);
         half2 nxy = (ds.xy*2-1)*(BUMP[surf]*fade*(surf == 4 || surf == 3 ? 1-.75*_TowWet : 1));
-        [branch] if (surf == 11)
+        [branch] if (surf == 12)
+        {   // where the paint has come off, and it always comes off in the same places
+            half r = smoothstep(.80, .45, dot(dc, half3(.33,.34,.33)))*smoothstep(.46, .60, Patch(uv.yx+1.7, 3.1, dist*.3, 13)*.6+Patch(uv, 1.4, dist*.3, 3)*.4); albedo = lerp(i.col.rgb*lerp(half3(1,1,1), dc, .16), lerp(half3(.20,.075,.03), i.col.rgb, .25)*lerp(half3(1,1,1), dc, .5)*1.5, r); smooth = lerp(smooth+.10, .18, r); metal *= 1-r;
+        }
+        else if (surf == 11)
         {   // ragged leafy edges
             #if _TOW_LEAF
             if (code == 15) { clip(ls.x-.5); albedo *= lerp(.72, 1.25, ls.y); smooth = .34; } else if (dist < 170) clip(saturate(i.x.z)-(1.05-Patch(uv, 1.35, dist*.12, 11)*1.15)*.62*saturate(1.3-dist/170));

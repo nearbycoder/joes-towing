@@ -17,7 +17,7 @@ def blur(a, s):
     f = np.fft.fftfreq(S)[:, None]**2+np.fft.rfftfreq(S)[None]**2; g = np.exp(-2*np.pi**2*s*s*f); return np.stack([np.fft.irfft2(np.fft.rfft2(a[..., i])*g, (S, S)) for i in range(a.shape[2])], -1)
 # layer: scan, quarter turns, how much of its colour, contrast, how much of the big slow patches to take out (they are what gives tiling away), bumps, roughness
 LAYER = {2: ('brick', 0, .45, .85, .8, 1, .7), 3: ('concrete', 0, .5, 1.1, .75, 1.5, .8), 4: ('asphalt', 0, .3, 1.25, .9, 2.2, .8), 5: ('grass', 0, .40, 1., .85, .9, .6), 6: ('siding', 1, .35, 1., .85, 1.2, .6), 7: ('shingle', 0, .4, .85, .8, 1, .7),
-         8: ('iron', 0, .3, 1., .7, 1.2, 1.), 9: ('block', 0, .4, .9, .8, 1, .7), 12: ('rust', 0, .30, .42, .75, 1, .8), 13: ('dirt', 0, .6, 1., .85, 1, .6), 14: ('fabric', 0, .25, 1., .8, 1, .6), 15: ('bark', 0, .12, .70, .95, .9, .6)}
+         8: ('iron', 0, .3, 1., .7, 1.2, 1.), 9: ('block', 0, .4, .9, .8, 1, .7), 12: ('rust', 0, .30, .75, .75, 1, .8), 13: ('dirt', 0, .6, 1., .85, 1, .6), 14: ('fabric', 0, .25, 1., .8, 1, .6), 15: ('bark', 0, .12, .70, .95, .9, .6)}
 def layer(i):
     if i not in LAYER:
         D = np.asarray(Image.open(f'{SRC}/detail.png')).astype(np.float32)/255; d = np.kron(D[i//4*512:i//4*512+512, i % 4*512:i % 4*512+512], np.ones((2, 2, 1), np.float32))

@@ -49,6 +49,7 @@ def small(a): return a.reshape(256, 4, 256, 4, -1).mean((1, 3))
 for i in range(16):
     q = np.s_[i//4*1024:i//4*1024+1024, i % 4*1024:i % 4*1024+1024]; g = small(C[q]**2*2); n = small(D[q])-.5
     if i == 1: g = g*0+.5
+    if i == 12: g = .5*(g/.5)**.35
     g = .5+(g-.5)*1.0+n[..., 1:2]*{2: .30, 6: .35, 7: .35, 8: .15, 9: .35}.get(i, .12)+n[..., :1]*{8: .30}.get(i, 0); L.append(np.concatenate([g, g[..., :1]*0+1], -1))    # a little of the bumps, painted on
 L[10] = tower(); L += [rooms(False), rooms(True), L[0], L[0]]; W = np.zeros((1280, 1024, 4))
 for i, l in enumerate(L): W[i//4*256:i//4*256+256, i % 4*256:i % 4*256+256] = l

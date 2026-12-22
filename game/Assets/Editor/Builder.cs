@@ -23,7 +23,9 @@ public static class Builder
     static void Mono() => PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
     public static void Dev() { Mono(); UnityEditor.OSXStandalone.UserBuildSettings.architecture = OSArchitecture.ARM64; Go(BuildTarget.StandaloneOSX, "dev/JoeDev.app"); }
     public static void Mac() { Mono(); UnityEditor.OSXStandalone.UserBuildSettings.architecture = OSArchitecture.x64ARM64; Go(BuildTarget.StandaloneOSX, "mac/Joe's Towing.app"); }
-    public static void Windows() { Mono(); Go(BuildTarget.StandaloneWindows64, "windows/JoesTowing/JoesTowing.exe"); }
+    public static void Windows()
+    {   // see Gfx.Stp
+        var so = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/Settings/Desktop.asset")); so.FindProperty("m_UpscalingFilter").intValue = 3; so.ApplyModifiedPropertiesWithoutUndo(); AssetDatabase.SaveAssets(); Mono(); Go(BuildTarget.StandaloneWindows64, "windows/JoesTowing/JoesTowing.exe"); }
     public static void Linux() { Mono(); Go(BuildTarget.StandaloneLinux64, "linux/JoesTowing/JoesTowing.x86_64"); }
     public static void Android() { EditorUserBuildSettings.buildAppBundle = false; Go(BuildTarget.Android, "android/JoesTowing.apk"); }
     /// The browser build leaves the voices beside the game instead of inside it: see Voice.cs. build-all.sh keeps them out of this project copy and says where they are.
