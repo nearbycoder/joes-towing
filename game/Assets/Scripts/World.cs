@@ -205,7 +205,7 @@ namespace JoesTowing
             {
                 if (s.ns != (side % 2 == 0)) continue; float ax = side == 0 ? 450 : side == 1 ? 1950 : side == 2 ? -1050 : -750; if (s.a > ax || s.b < ax || s.c < -750 + 60 && s.ns || s.c > 1950 - 60 && s.ns || !s.ns && (s.c < -1000 || s.c > 420)) continue; var mb = new MB();
                 foreach (var g in new[] { -1f, 1f }) { var p0 = SP(s, ax - hw - 1.2f, g * 12.2f, -.4f); var p1 = SP(s, ax + hw + 1.2f, g * 17f, 5.7f); mb.Box(Vector3.Min(p0, p1), Vector3.Max(p0, p1), Mt.Concrete); foreach (var e in new[] { -1f, 1f }) for (int w = 0; w < 5; w++) { float o0 = 12.2f + w * 3.4f; var q0 = SP(s, ax + e * (hw + 1.2f), g * o0, -.4f); var q1 = SP(s, ax + e * (hw + 2.0f), g * (o0 + 3.4f), Mathf.Max(.6f, 6.2f - w * .2f)); mb.Box(Vector3.Min(q0, q1), Vector3.Max(q0, q1), Mt.Concrete); } }
-                Lay_(mb, "underpass", Pour.Tall); var r = s.ns ? Vector3.right : Vector3.back; foreach (var e in new[] { -1f, 1f }) texts.Add((Lib.Text3D("CLEARANCE 13'-2\"  (WE MEAN IT)", .55f, new Color(1, .85f, .2f), root, SP(s, ax + e * (hw + .06f), 0, 6.25f), Quaternion.LookRotation(s.ns ? new Vector3(0, 0, -e) : new Vector3(-e, 0, 0))), SP(s, ax, 0)));
+                Lay_(mb, "underpass", Pour.Tall); var r = s.ns ? Vector3.right : Vector3.back; foreach (var e in new[] { -1f, 1f }) texts.Add((Lib.Text3D("CLEARANCE 11'-8\"  (WE MEAN IT)", .55f, new Color(1, .85f, .2f), root, SP(s, ax + e * (hw + .06f), 0, 6.25f), Quaternion.LookRotation(s.ns ? new Vector3(0, 0, -e) : new Vector3(-e, 0, 0))), SP(s, ax, 0)));
             }
             // ramps + big green signs
             foreach (var ic in Map.ramps) for (int dir = -1; dir <= 1; dir += 2) for (int g = -1; g <= 1; g += 2)
@@ -235,7 +235,7 @@ namespace JoesTowing
         {
             // Joe's yard: shop at the back, gravel lot, fence, treasures
             Lot(186, -72, 278, -9.6f, Mt.Gravel); Put("shop", Map.Shop + new Vector3(-12, .05f, -12), 0); for (float x = 188; x < 277; x += 4) Put("fence", new Vector3(x, .05f, -71.5f), 0); for (float z = -69; z < -14; z += 4) { Put("fence", new Vector3(186.5f, .05f, z), 90); Put("fence", new Vector3(277.5f, .05f, z), 90); }
-            for (int i = 0; i < 5; i++) Put("crate", new Vector3(244 + i % 3 * 1.0f, .05f + (i > 2 ? .8f : 0), -64), i * 13); Put("portapotty", new Vector3(272, .05f, -66), 270); Put("sofa", new Vector3(196, .05f, -34), 100); Put("barrel", new Vector3(193.5f, .05f, -36), 0); Put("dumpster", new Vector3(272, .05f, -58), 270); Yard(); if (Game.Christmas) Put("xmastree", new Vector3(207, .05f, -26), 0);
+            for (int i = 0; i < 5; i++) Put("crate", new Vector3(244 + i % 3 * 1.0f, .05f + (i > 2 ? .8f : 0), -64), i * 13); Put("portapotty", new Vector3(272, .05f, -66), 270); Put("sofa", new Vector3(196, .05f, -34), 100); Put("barrel", new Vector3(193.5f, .05f, -36), 0); Put("dumpster", new Vector3(272, .05f, -58), 270); Yard(); if (Game.Christmas) Put("xmastree", new Vector3(221, .05f, -39), 0);
             Lot(204, 9.6f, 252, 62, Mt.Concrete, true); Put("rival", Map.Rival + new Vector3(0, .05f, 8), 180);
             Put("driller", Map.Driller, 0); Lot(920, -372, 968, -309.6f, Mt.Walk); Put("whale", new Vector3(Map.Whale.x, -1.4f, Map.Whale.z + 22), 180); Put("hands", Map.Hands, 0); Put("prayertower", Map.PrayerTower, 0); Lot(340, -1990, 480, -1809.6f, Mt.Walk);
             Lot(1672, 170, 1768, 266, Mt.Gravel); Put("drivein", Map.DriveIn + new Vector3(0, 0, -38), 0); Put("spacecowboy", new Vector3(92, 0, -20), 0); Reserve(new Vector3(92, 0, -20), 5, 5); Put("centeruniverse", Map.Universe, 0);
@@ -308,7 +308,7 @@ namespace JoesTowing
         {
             lastCol = focus; foreach (var c in list)
             {
-                float d = Mathf.Sqrt(c.b.SqrDistance(focus)); bool on = d < 150; if (c.ground) c.ground.enabled = d < 260; if (on && !c.colliders) { double t0 = Bench.Now; MakeColliders(c); Bench.Took("colliders", t0); } if (c.colliders && c.colliders.activeSelf != (d < 190)) c.colliders.SetActive(d < 190);
+                float d = Mathf.Sqrt(c.b.SqrDistance(focus)); bool on = d < 150; if (c.ground) c.ground.enabled = d < 260; if (on && !c.colliders) { double t0 = Bench.Now; MakeColliders(c); Bench.Took("colliders", t0); } if (c.colliders && d > 420) { Destroy(c.colliders); c.colliders = null; } else if (c.colliders && c.colliders.activeSelf != (d < 190)) c.colliders.SetActive(d < 190);
             }
         }
         void MakeColliders(ChunkData c)

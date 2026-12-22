@@ -32,6 +32,13 @@ namespace JoesTowing
             var d = cp - p; float r = d.magnitude; if (r < .6f || k.l.Count > 480 || Vector3.Dot(d, fw) > 0) return; float sz = size * 1.35f * (1 + r * .012f); k.l.Add(Matrix4x4.TRS(p + d / r * Mathf.Min(.35f, r * .3f), face, new Vector3(sz, sz, sz)));
             float h = p.y - ground, H = cp.y - ground; if (wet < .2f || H < .3f || h < .05f || r > 110) return; var g = p - d.Flat() * -1 * (h / (h + H)); g.y = ground + .035f; float len = 1.3f + h * .75f; k.l.Add(Matrix4x4.TRS(g, Quaternion.LookRotation(Vector3.down, d.Flat()), new Vector3(size * .6f, len * 1.8f, 1)));
         }
+        /// Christmas at the shop: bulbs along the roof edge and up the tree, taking turns.
+        readonly List<Vector3> bulbs = new(); void Strings(float t)
+        {
+            var o = Map.Shop + new Vector3(-12, .05f, -12); if ((o - cp).sqrMagnitude > 130 * 130) return; if (bulbs.Count == 0) { var b = Lib.PropMesh("shop").bounds; for (int i = 0; i <= 26; i++) bulbs.Add(o + new Vector3(Mathf.Lerp(b.min.x + .3f, b.max.x - .3f, i / 26f), Eave - (i % 2) * .12f, b.max.z + .12f)); var tb = Lib.PropMesh("xmastree").bounds; for (int i = 0; i < 26; i++) { float k = i / 26f, a = i * 2.4f, r = tb.extents.x * (1 - k) * .95f; bulbs.Add(new Vector3(221 + Mathf.Cos(a) * r, .05f + tb.size.y * (.14f + k * .78f), -39 + Mathf.Sin(a) * r)); } }
+            for (int i = 0; i < bulbs.Count; i++) if (Mathf.Repeat(t * .7f + i * .37f, 1) > .22f) Add((i % 4) switch { 0 => tail, 1 => green, 2 => warn, _ => lamp }, bulbs[i], .5f, 0);
+        }
+        const float Eave = 4.3f;
         void LateUpdate()
         {
             var cam = CamRig.Cam; if (Lite.off || !cam || !World.I || !World.I.ready || !Sky.I) return; cp = cam.transform.position; fw = cam.transform.forward; face = cam.transform.rotation; wet = Sky.I.wet; dark = Mathf.Clamp01(Sky.I.night + Sky.I.rain * .35f); foreach (var k in all) k.l.Clear();
@@ -45,6 +52,7 @@ namespace JoesTowing
                 if ((v.head && dark > .2f || stop) && ahead < .1f) foreach (var p in s.tail) Add(tail, x.TransformPoint(p), stop ? 1.7f : .8f, gy);
                 if (v.strobe) foreach (var p in s1 ? s.a : s2 ? s.b : s.a) if (s1 || s2) Add(amber, x.TransformPoint(p), 2.6f, gy);
             }
+            if (Game.Christmas) Strings(t);
             if (Traffic.I) for (int i = 0; i < 3; i++) foreach (var m in Traffic.I.lampM[i]) { var p = m.GetPosition(); if ((p - cp).sqrMagnitude < R * R && Vector3.Dot(m.GetColumn(2), cp - p) > 0) Add(i == 0 ? tail : i == 1 ? warn : green, p, 1.15f, 0); }
             if (!quad) { var w = new Color32(255, 255, 255, 255); quad = new Mesh { name = "glow", vertices = new[] { new Vector3(-.5f, -.5f), new Vector3(-.5f, .5f), new Vector3(.5f, .5f), new Vector3(.5f, -.5f) }, uv = new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) }, colors32 = new[] { w, w, w, w }, triangles = new[] { 0, 1, 2, 0, 2, 3 } }; }
             float post = Gfx.Cur.lite ? 1 : .7f; foreach (var k in all)

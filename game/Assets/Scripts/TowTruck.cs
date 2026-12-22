@@ -21,11 +21,11 @@ namespace JoesTowing
             string[] red = { "#b01217", "#1d4fa3", "#17181b", "#e8e6df", "#2f7d43", "#e0791d", "#6a3fb0", "#e3b32a" };
             A(new TDef { id = "truck_regret", name = "The Regret", tag = "1984. Still 1984.", blurb = "Bought off a guy named Merle who was running. Two doors, both the wrong color. The boom is welded to the bed, and the bed is welded to hope.", mass = 2600, power = 82, top = 27, cls = 1, engine = "engine_small", comY = .62f, rig = Rig.Lift, price = 0, level = 1, maxTow = 2300, pull = 15, boom = true, steer = 38, colors = new[] { "#6fa8a0", "#8c5a34", "#b9a27c", "#7a7f58" } });
             A(new TDef { id = "truck_light", name = "Hook Norris", tag = "Light-duty wheel lift", blurb = "A real tow truck, with a real wheel lift and a heater that has two settings: off and Sahara.", mass = 3900, power = 175, top = 33, cls = 1, engine = "engine_truck", comY = .66f, rig = Rig.Lift, price = 3500, level = 3, maxTow = 4200, pull = 36, boom = true, steer = 37, colors = red });
-            A(new TDef { id = "truck_rollback", name = "Slidin' Dirty", tag = "Rollback flatbed", blurb = "The bed slides. The bed tilts. The bed has seen things. For cars that are too fancy, too broken or too upside down to roll.", mass = 6800, power = 210, top = 31, cls = 2, engine = "engine_truck", comY = .78f, rig = Rig.Deck, price = 18000, level = 5, maxTow = 5600, pull = 42, steer = 40, colors = red });
-            A(new TDef { id = "truck_medium", name = "Medium Dwayne", tag = "Medium-duty wrecker", blurb = "Box trucks, buses and bad decisions. Named after a large man who was, by his own account, a medium.", mass = 9800, power = 265, top = 31, cls = 2, engine = "engine_truck", comY = .92f, rig = Rig.Lift, price = 45000, level = 8, maxTow = 12000, pull = 80, lines = 2, boom = true, steer = 41, colors = new[] { "#d0651b", "#b01217", "#1d4fa3", "#17181b", "#2f7d43", "#e3b32a" } });
-            A(new TDef { id = "truck_hauler", name = "The Long Weekend", tag = "Three-car hauler", blurb = "Sixty-two feet of paperwork. Drive the cars on, strap them down, and never, ever trust a GPS that says 'turn around'.", mass = 8600, power = 360, top = 32, cls = 3, engine = "engine_big", comY = .95f, rig = Rig.Trailer, price = 80000, level = 11, maxTow = 9000, pull = 30, steer = 44, colors = new[] { "#5f3aa6", "#b01217", "#1d4fa3", "#17181b", "#2f7d43", "#e0791d" } });
-            A(new TDef { id = "truck_heavy", name = "Big Red", tag = "Heavy wrecker, unit 918", blurb = "The dream. Two winches, ten tires, and enough chrome to blind a satellite. Semis lie down on purpose just to meet her.", mass = 17500, power = 460, top = 32, cls = 3, engine = "engine_big", comY = 1.0f, rig = Rig.Lift, price = 150000, level = 14, maxTow = 40000, pull = 170, lines = 2, boom = true, steer = 43, colors = red });
-            A(new TDef { id = "truck_rotator", name = "The Golden Retriever", tag = "75-ton rotator", blurb = "It spins. It lifts. It is, by every measure that matters, a very good boy.", mass = 30000, power = 540, top = 30, cls = 3, engine = "engine_big", comY = 1.1f, rig = Rig.Lift, price = 400000, level = 18, maxTow = 60000, pull = 300, lines = 2, boom = true, crane = true, steer = 45, colors = new[] { "#d99b1c", "#b01217", "#17181b", "#e8e6df", "#1d4fa3" } });
+            A(new TDef { id = "truck_rollback", name = "Slidin' Dirty", tag = "Rollback flatbed", blurb = "The bed slides. The bed tilts. The bed has seen things. For cars that are too fancy, too broken or too upside down to roll.", mass = 6800, power = 210, top = 31, cls = 2, engine = "engine_truck", comY = .78f, rig = Rig.Deck, price = 7500, level = 5, maxTow = 5600, pull = 42, steer = 40, colors = red });
+            A(new TDef { id = "truck_medium", name = "Medium Dwayne", tag = "Medium-duty wrecker", blurb = "Box trucks, buses and bad decisions. Named after a large man who was, by his own account, a medium.", mass = 9800, power = 265, top = 31, cls = 2, engine = "engine_truck", comY = .92f, rig = Rig.Lift, price = 15000, level = 8, maxTow = 12000, pull = 80, lines = 2, boom = true, steer = 41, colors = new[] { "#d0651b", "#b01217", "#1d4fa3", "#17181b", "#2f7d43", "#e3b32a" } });
+            A(new TDef { id = "truck_hauler", name = "The Long Weekend", tag = "Three-car hauler", blurb = "Sixty-two feet of paperwork. Drive the cars on, strap them down, and never, ever trust a GPS that says 'turn around'.", mass = 8600, power = 360, top = 32, cls = 3, engine = "engine_big", comY = .95f, rig = Rig.Trailer, price = 24000, level = 11, maxTow = 9000, pull = 30, steer = 44, colors = new[] { "#5f3aa6", "#b01217", "#1d4fa3", "#17181b", "#2f7d43", "#e0791d" } });
+            A(new TDef { id = "truck_heavy", name = "Big Red", tag = "Heavy wrecker, unit 918", blurb = "The dream. Two winches, ten tires, and enough chrome to blind a satellite. Semis lie down on purpose just to meet her.", mass = 17500, power = 460, top = 32, cls = 3, engine = "engine_big", comY = 1.0f, rig = Rig.Lift, price = 40000, level = 14, maxTow = 40000, pull = 170, lines = 2, boom = true, steer = 43, colors = red });
+            A(new TDef { id = "truck_rotator", name = "The Golden Retriever", tag = "75-ton rotator", blurb = "It spins. It lifts. It is, by every measure that matters, a very good boy.", mass = 30000, power = 540, top = 30, cls = 3, engine = "engine_big", comY = 1.1f, rig = Rig.Lift, price = 100000, level = 18, maxTow = 60000, pull = 300, lines = 2, boom = true, crane = true, steer = 45, colors = new[] { "#d99b1c", "#b01217", "#17181b", "#e8e6df", "#1d4fa3" } });
         }
         public static readonly VDef Trailer = new() { id = "trailer_hauler", model = "Trucks/trailer_hauler", name = "The Rest Of The Weekend", mass = 5200, cls = 3, trailer = true, comY = .5f, paints = new[] { "#5f3aa6" }, susp = .2f };
     }
@@ -41,7 +41,7 @@ namespace JoesTowing
     public class TowTruck : MonoBehaviour
     {
         public static TowTruck Cur; public Vehicle v; public TDef def; public float lift = -1, deckS, deckT, ramp = 1, boomA, turn, ext; public Vehicle load; public bool loadFront; public ConfigurableJoint joint; public readonly List<Line> lines = new(); public int sel; public readonly List<Vehicle> strapped = new(); public Vehicle trailer; public bool strapBonus; public float strain, maxG; public bool legs; public float hookT;
-        Transform stinger, crossbar, hitch, deck, turntable, boom, boom2, ramps, outL, outR; readonly Dictionary<Transform, (Vector3 p, Quaternion q)> rest = new(); AudioSource hyd, win; float hydT, winT; BoxCollider deckCol; Vector3 hitchTarget; float beepT, gT, solidT; public float pullMul = 1; Vehicle rolling; float rollT; ConfigurableJoint fifth; float baseMass; readonly List<GameObject> ghosts = new(); Vector3 lastV;
+        Transform stinger, crossbar, hitch, deck, turntable, boom, boom2, ramps, outL, outR; readonly Dictionary<Transform, (Vector3 p, Quaternion q)> rest = new(); AudioSource hyd, win; float hydT, winT, hydV, winV; BoxCollider deckCol; Vector3 hitchTarget; float beepT, gT, solidT; public float pullMul = 1; Vehicle rolling; float rollT; ConfigurableJoint fifth; float baseMass; readonly List<GameObject> ghosts = new(); Vector3 lastV;
 
         public static TowTruck Spawn(TDef d, Vector3 p, float yaw, Color? c = null)
         {
@@ -91,19 +91,19 @@ namespace JoesTowing
         public bool CanHook(out Vehicle o, out bool front) { o = Near(out front, out var d, 1.5f + def.cls * .12f); return o && Mathf.Abs(d.x) < .9f + def.cls * .08f && Mathf.Abs(v.speed) < 1.2f; }
         public bool Hook()
         {
-            if (!CanHook(out var o, out bool front)) return false; load = o; loadFront = front; hookT = Time.time; lift = 0; o.handbrake = false; o.throttle = o.steer = 0; strapBonus = false; maxG = 0; var h = front ? o.hookF : o.hookR; joint = gameObject.AddComponent<ConfigurableJoint>(); joint.autoConfigureConnectedAnchor = false; joint.connectedBody = o.rb; joint.anchor = transform.InverseTransformPoint(h.position); var c = o.transform.InverseTransformPoint(h.position); joint.connectedAnchor = c;
+            if (!CanHook(out var o, out bool front)) return false; load = o; loadFront = front; hookT = Time.time; if (lift < 0) hydT = .4f; lift = 0; o.handbrake = false; o.throttle = o.steer = 0; strapBonus = false; maxG = 0; var h = front ? o.hookF : o.hookR; joint = gameObject.AddComponent<ConfigurableJoint>(); joint.autoConfigureConnectedAnchor = false; joint.connectedBody = o.rb; joint.anchor = transform.InverseTransformPoint(h.position); var c = o.transform.InverseTransformPoint(h.position); joint.connectedAnchor = c;
             // The load sits at some yaw already: zero the joint around "straight behind us".
             var want = transform.rotation * (front ? Quaternion.identity : Quaternion.Euler(0, 180, 0)); var keep = o.transform.rotation; o.transform.rotation = want; Lock(joint, 62, 24, 9); o.transform.rotation = keep; hitchTarget = joint.anchor; Au.At("clank", h.position, .9f); Au.At("chain", h.position, .7f); Fx.Sparks(h.position, 5); hooked?.Invoke(o); return true;
         }
-        public Action<Vehicle> hooked, unhooked; public Action<string> oops;
+        public Vehicle was; public Action<Vehicle> hooked, unhooked; public Action<string> oops;
         public void Unhook(bool violent = false)
         {
-            if (!load) return; var o = load; load = null; if (joint) Destroy(joint); o.liftFront = o.liftRear = false; o.handbrake = !violent; Au.At(violent ? "snap" : "latch", HitchPos); unhooked?.Invoke(o);
+            if (!load) return; var o = load; load = null; was = violent ? null : o; if (joint) Destroy(joint); o.liftFront = o.liftRear = false; o.handbrake = !violent; Au.At(violent ? "snap" : "latch", HitchPos); unhooked?.Invoke(o);
         }
         // ---------------------------------------------------------------- cables
         public Line Sel => lines.Count > 0 ? lines[Mathf.Min(sel, lines.Count - 1)] : null;
         public void Grab(Transform hand) { var l = Sel; if (l == null || l.Attached) return; l.held = hand; Au.At("chain", l.src.position, .6f); }
-        public void Attach(Line l, Vehicle o, Vector3 lp, string point) { l.held = null; l.load = o; l.lp = lp; l.point = point; l.len = l.Dist + .3f; o.handbrake = false; if (def.rig == Rig.Deck) Ghost(o); Au.At("latch", l.End); Au.At("clank", l.End, .5f); }
+        public void Attach(Line l, Vehicle o, Vector3 lp, string point) { l.held = null; l.load = o; l.lp = lp; l.point = point; sel = lines.IndexOf(l); l.len = l.Dist + .3f; o.handbrake = false; if (def.rig == Rig.Deck) Ghost(o); Au.At("latch", l.End); Au.At("clank", l.End, .5f); }
         /// Cars roll onto a bed on their wheels; keep bumpers and overhangs from snagging on the edge of it.
         readonly HashSet<Vehicle> ghosted = new();
         public void Ghost(Vehicle o)
@@ -117,7 +117,8 @@ namespace JoesTowing
         bool Lifts(Line l) => def.crane && l.point != null && l.point.StartsWith("lifting");
         public void Winch(float dir, float dt)
         {
-            foreach (var l in lines) if (l.Attached && (sel >= lines.Count || lines[sel] == l)) { if (dir > 0 && Lifts(l) && l.len < 4.5f && Time.time - l.load.steelT < .25f) { winT = .2f; continue; } /* up against the boom: the winch gives up before the paint does */ float eff = 1 - Mathf.Clamp01((l.tension - l.max * pullMul * .9f) / (l.max * pullMul * .25f)); l.len = Mathf.Clamp(l.len - dir * dt * (dir > 0 ? 1.15f * eff : 1.6f), .55f, 60); if (dir > 0) l.len = Mathf.Max(l.len, l.Dist - 1.2f); winT = .2f; }
+            if (sel < lines.Count && !lines[sel].Attached) { int i = lines.FindIndex(x => x.Attached); if (i >= 0) sel = i; }     // never reel in a hook that is hanging on the truck
+            foreach (var l in lines) if (l.Attached && (sel >= lines.Count || lines[sel] == l)) { if (dir > 0 && Lifts(l) && l.len < 4.5f && Time.time - l.load.steelT < .25f) { winT = .2f; continue; } /* up against the boom: the winch gives up before the paint does */ float eff = 1 - Mathf.Clamp01((l.tension - l.max * pullMul * .9f) / (l.max * pullMul * .25f)); l.len = Mathf.Clamp(l.len - dir * dt * (dir > 0 ? l.len > l.Dist + .6f ? 4.5f : 1.15f * eff : 1.6f), .55f, 60); if (dir > 0) l.len = Mathf.Max(l.len, l.Dist - 1.2f); winT = .2f; }
         }
         // ---------------------------------------------------------------- deck
         public Vehicle OnDeck(out bool ok)
@@ -158,7 +159,7 @@ namespace JoesTowing
         {
             var R = transform; if (stinger)
             {
-                float a = lift < 0 ? Mathf.Lerp(-7, 78, -lift) : Mathf.Lerp(-7, 13, lift); if (def.rig != Rig.Lift) a = 78; var s = rest[stinger]; var q = Quaternion.Euler(a, 0, 0); Place(stinger, s.p, q * s.q, R); var c = rest[crossbar]; float tuck = def.rig != Rig.Lift ? 1 : Mathf.Clamp01(-lift); Place(crossbar, s.p + q * (c.p - s.p + new Vector3(0, 0, tuck * .55f)), q * c.q, R);
+                seen = Mathf.MoveTowards(seen, lift, Time.deltaTime * 1.4f); float a = seen < 0 ? Mathf.Lerp(-7, 78, -seen) : Mathf.Lerp(-7, 13, seen); if (def.rig != Rig.Lift) a = 78; var s = rest[stinger]; var q = Quaternion.Euler(a, 0, 0); Place(stinger, s.p, q * s.q, R); var c = rest[crossbar]; float tuck = def.rig != Rig.Lift ? 1 : Mathf.Clamp01(-seen); Place(crossbar, s.p + q * (c.p - s.p + new Vector3(0, 0, tuck * .55f)), q * c.q, R);
             }
             if (deck) { var d = rest[deck]; var H = new Vector3(0, .98f, -3.5f); var q = Quaternion.Euler(-16.6f * U.Smooth(0, 1, deckT), 0, 0); Place(deck, H + q * (d.p + new Vector3(0, 0, -3.45f * U.Smooth(0, 1, deckS)) - H), q * d.q, R); }
             if (turntable) { var t = rest[turntable]; var q = Quaternion.Euler(0, turn, 0); Place(turntable, t.p, q * t.q, R); }
@@ -166,7 +167,7 @@ namespace JoesTowing
             if (outL) { float o = legs ? 1 : 0; legK = Mathf.MoveTowards(legK, o, Time.deltaTime); var l = rest[outL]; Place(outL, l.p + new Vector3(-.75f * legK, -.33f * legK, 0), l.q, R); var r = rest[outR]; Place(outR, r.p + new Vector3(.75f * legK, -.33f * legK, 0), r.q, R); }
             if (ramps) { var r = rest[ramps]; Place(ramps, r.p, Quaternion.Euler(Mathf.Lerp(-16.5f, 96, U.Smooth(0, 1, ramp)), 0, 0) * r.q, trailer.transform); }
         }
-        float legK; static Player P_ => Player.I;
+        float seen = -1, legK; static Player P_ => Player.I;
         /// Freezing a body's rotation throws its inertia away for good, so it has to be handed back or the truck never steers again.
         bool bolted;
         void Bolt(bool on) { if (on == bolted) return; bolted = on; v.rb.constraints = on ? RigidbodyConstraints.FreezeAll : RigidbodyConstraints.None; if (!on) { v.rb.inertiaTensor = v.inertia; v.rb.inertiaTensorRotation = Quaternion.identity; v.rb.WakeUp(); } }
@@ -188,9 +189,10 @@ namespace JoesTowing
         float pulled; void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime; Pose(); if (steel.Count > 0) { bool on = boomA > 1 || Mathf.Abs(turn) > 1 || ext > .01f || lines.Exists(l => l.Attached); if (steel[0].enabled != on) foreach (var c in steel) c.enabled = on; }
+            if (boom && v.driven && Mathf.Abs(v.speed) > 6 && (turn != 0 || boomA > 0 || ext > 0) && !lines.Exists(l => l.Attached)) { hydT = .15f; turn = Mathf.MoveTowards(turn, 0, dt * 30); ext = Mathf.MoveTowards(ext, 0, dt * .4f); if (Mathf.Abs(turn) < 2) boomA = Mathf.MoveTowards(boomA, 0, dt * 14); }     // it folds itself away once he is really driving
             if (load && joint)
             {   // carry the end of the car on the lift: the anchor follows the crossbar
-                var t = transform.InverseTransformPoint(hitch.position); float y = hitchTarget.y + (lift > 0 ? .52f * U.Smooth(0, 1, lift) : 0); joint.anchor = Vector3.MoveTowards(joint.anchor, new Vector3(Mathf.Clamp(t.x, -.05f, .05f), y, t.z - .15f), dt * .8f); if (loadFront) load.liftFront = lift > .18f; else load.liftRear = lift > .18f; load.handbrake = false;
+                var t = transform.InverseTransformPoint(hitch.position); float y = hitchTarget.y + (lift > 0 ? .52f * U.Smooth(0, 1, lift) : 0); joint.anchor = Vector3.MoveTowards(joint.anchor, new Vector3(Mathf.Clamp(t.x, -.05f, .05f), y, seen < -.05f ? joint.anchor.z : t.z - .15f), dt * .8f); if (loadFront) load.liftFront = lift > .18f; else load.liftRear = lift > .18f; load.handbrake = false;
                 strain = joint.currentForce.magnitude; pulled = !strapBonus && strain > load.def.mass * 9.81f * 5.5f + 26000 && lift > .1f ? pulled + dt : 0; if (pulled > .12f) { if (Bot.on) Debug.Log($"INFO pop strain {strain:0} lift {lift:0.00} speed {v.speed:0.0}"); Unhook(true); oops?.Invoke("pop"); }     // one hard jolt is a pothole; a long one is goodbye
             }
             foreach (var l in lines)
@@ -216,7 +218,7 @@ namespace JoesTowing
         public float grip = 1; public float G => gT;
         void Update()
         {
-            float dt = Time.deltaTime; if ((solidT -= dt) < 0) { solidT = .5f; if (ghosted.Count > 0) Solid(); if (trailer && P_.inCar && P_.inCar != v && U.FlatDist(P_.inCar.Pos, trailer.Pos) < 18) Ghost(P_.inCar); } hydT -= dt; winT -= dt; hyd.volume = Mathf.MoveTowards(hyd.volume, hydT > 0 ? .5f * Au.sfx : 0, dt * 4); win.volume = Mathf.MoveTowards(win.volume, winT > 0 ? .55f * Au.sfx : 0, dt * 4); float ten = 0; foreach (var l in lines) ten = Mathf.Max(ten, l.tension / l.max); win.pitch = 1.15f - ten * .4f; hyd.pitch = load ? .85f : 1.05f;
+            float dt = Time.deltaTime; if ((solidT -= dt) < 0) { solidT = .5f; if (ghosted.Count > 0) Solid(); if (trailer && P_.inCar && P_.inCar != v && U.FlatDist(P_.inCar.Pos, trailer.Pos) < 18) Ghost(P_.inCar); } hydT -= dt; winT -= dt; hydV = Mathf.MoveTowards(hydV, hydT > 0 ? .5f : 0, dt * 4); winV = Mathf.MoveTowards(winV, winT > 0 ? .55f : 0, dt * 4); hyd.volume = hydV * Au.sfx * Au.bed; win.volume = winV * Au.sfx * Au.bed; float ten = 0; foreach (var l in lines) ten = Mathf.Max(ten, l.tension / l.max); win.pitch = 1.15f - ten * .4f; hyd.pitch = load ? .85f : 1.05f;
             bool rev = v.driven && v.throttle < 0 && v.speed < .5f; if (rev && def.cls >= 1 && (beepT -= dt) < 0) { beepT = .9f; Au.At("beep_reverse", transform.position - transform.forward * 3, .28f, 1); }
         }
         void LateUpdate()
@@ -227,7 +229,7 @@ namespace JoesTowing
         /// Drop everything and put the truck back on its wheels at p.
         public void Reset(Vector3 p, float yaw)
         {
-            var q = Quaternion.Euler(0, yaw, 0); foreach (var l in lines) if (l.held) Detach(l); var L = load; var rel = L ? Quaternion.Inverse(transform.rotation) * (L.transform.position - transform.position) : Vector3.zero; var rr = L ? Quaternion.Inverse(transform.rotation) * L.transform.rotation : Quaternion.identity; v.Teleport(p, q); if (L) L.Teleport(p + q * rel + Vector3.up * .1f, q * rr); if (trailer) trailer.Teleport(p + q * (new Vector3(0, 0, -1.6f - 8.6f)), q); lift = load ? Mathf.Max(0, lift) : -1; Physics.SyncTransforms();
+            var q = Quaternion.Euler(0, yaw, 0); foreach (var l in lines) if (l.held || l.load && !Has(l.load)) Detach(l); var L = load; var rel = L ? Quaternion.Inverse(transform.rotation) * (L.transform.position - transform.position) : Vector3.zero; var rr = L ? Quaternion.Inverse(transform.rotation) * L.transform.rotation : Quaternion.identity; v.Teleport(p, q); if (L) L.Teleport(p + q * rel + Vector3.up * .1f, q * rr); if (trailer) trailer.Teleport(p + q * (new Vector3(0, 0, -1.6f - 8.6f)), q); lift = load ? Mathf.Max(0, lift) : -1; Physics.SyncTransforms();
         }
     }
 }

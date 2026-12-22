@@ -42,6 +42,7 @@
   #msg { position: absolute; left: 3.4vw; bottom: 30px; max-width: 46vw; color: #fff6e0; font-size: clamp(15px, 2.8vh, 24px); text-shadow: 0 2px 5px #000c; }
   #note { position: absolute; left: 3.4vw; top: 22px; max-width: 32em; padding: 12px 16px; border-radius: 10px; background: #0b0f17e6; color: #ffc933; font-size: 18px; }
   #turn { display: none; position: fixed; inset: 0; place-content: center; text-align: center; background: #0e131b; font-size: 26px; padding: 24px; line-height: 1.35; }
+  .again { display: block; margin-top: 12px; padding: 10px 22px; border: 0; border-radius: 10px; background: #ffc933; color: #14181f; font: 400 22px "Lilita One", "Arial Black", sans-serif; cursor: pointer; }
   @media (orientation: portrait) and (pointer: coarse) { #turn { display: grid; } }
 </style>
 </head>
@@ -50,6 +51,7 @@
 <div id="load"><div id="posters"></div><h1><b>JOE'S</b> TOWING</h1><div id="msg">Backing up to the internet...</div><div id="bar"><i></i></div></div>
 <div id="turn">Turn your phone sideways.<br>The truck is longer than it is tall.</div>
 <script>
+  try { navigator.audioSession.type = "playback"; } catch (e) {}     // iPhones: the switch on the side is for ringing, not for games
   const base = "Build/", canvas = document.getElementById("unity-canvas"), load = document.getElementById("load"), bar = document.querySelector("#bar i"), msg = document.getElementById("msg");
   const phone = matchMedia("(pointer: coarse)").matches;
   const config = {
@@ -57,6 +59,12 @@
     streamingAssetsUrl: "StreamingAssets", companyName: {{{ JSON.stringify(COMPANY_NAME) }}}, productName: {{{ JSON.stringify(PRODUCT_NAME) }}}, productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
     devicePixelRatio: Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2),
     webglContextAttributes: { antialias: false, alpha: false, stencil: false, powerPreference: 2, preserveDrawingBuffer: false, desynchronized: false },
+    // Browsers complain about small things, like clicking too soon after Esc. Only a real breakdown gets a sign.
+    errorHandler: e => {
+      e = String(e); console.error(e); if (/exited the lock|pointer ?lock|fullscreen|NotAllowedError|AbortError/i.test(e) || document.getElementById("oops")) return true;
+      if (!/RuntimeError|out of memory|OOM|abort|memory access|unreachable/i.test(e)) return true;
+      const o = document.createElement("div"); o.id = "oops"; o.style.cssText = "position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:#0e131bee;font-size:26px;padding:24px"; o.innerHTML = 'The game broke down on the shoulder.<br>Your last save is safe.<button class="again">TOW IT BACK</button>'; o.querySelector("button").onclick = () => location.reload(); document.body.appendChild(o); return true;
+    },
   };
   // What is under the hood? Old browsers cannot run the game at all, and a browser that draws without the graphics chip makes everybody sad.
   const old = !WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]));
@@ -86,10 +94,12 @@
   const s = document.createElement("script"); s.src = base + "{{{ LOADER_FILENAME }}}";
   if (!probe || old) { msg.textContent = !probe ? "This browser has WebGL 2 turned off, and the game needs it. In the browser's settings, turn on graphics acceleration, or try the desktop download." : "This browser is too old for the game. It runs in Chrome 91, Firefox 100, Safari 16.4 and anything newer. The desktop download works, too."; }
   else if (note) { const n = document.createElement("div"); n.id = "note"; n.textContent = note; load.appendChild(n); }
-  s.onload = () => createUnityInstance(canvas, config, p => { fill(p * .72); msg.textContent = lines[Math.min(lines.length - 1, Math.floor(p * lines.length))]; })
-    .then(g => { window.game = g; setTimeout(window.joeReady, 90000); })
-    .catch(e => { msg.textContent = "The game could not start in this browser. It needs WebGL 2 and about 1 GB of free memory. Closing other tabs can help, or try a desktop download. (" + e + ")"; });
-  s.onerror = () => { msg.textContent = "The download was interrupted. Reload the page to try again."; };
+  let got = 0; const sorry = t => { msg.textContent = t; const b = document.createElement("button"); b.className = "again"; b.textContent = "TRY AGAIN"; b.onclick = () => location.reload(); msg.appendChild(b); };
+  const cut = "The download came off the hook. Check the internet and we'll back up and grab it again.";
+  s.onload = () => createUnityInstance(canvas, config, p => { got = p; fill(p * .72); msg.textContent = lines[Math.min(lines.length - 1, Math.floor(p * lines.length))]; })
+    .then(g => { window.game = g; if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); setTimeout(window.joeReady, 90000); })
+    .catch(e => { console.error(e); sorry(got < .89 || navigator.onLine === false ? cut : "The game could not start in this browser. It needs WebGL 2 and about 1 GB of free memory. Closing other tabs can help, or try a desktop download. (" + e + ")"); });
+  s.onerror = () => sorry(cut);
   if (probe && !old) document.body.appendChild(s);
 </script>
 </body>

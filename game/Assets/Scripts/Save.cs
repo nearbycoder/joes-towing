@@ -9,17 +9,17 @@ namespace JoesTowing
     [Serializable]
     public class SaveData
     {
-        public int version = 1; public long money = 85, earned; public int xp, station, story, day = 1, jobs, crashes, garys, snaps, flips, hydrants, honks, tows; public float hour = 7.5f, meters, time; public string truck = "truck_regret"; public List<OwnedTruck> trucks = new() { new OwnedTruck { id = "truck_regret" } }; public List<string> yard = new(), flags = new(); public List<int> hubcaps = new(); public List<Hire> crew = new();
+        public int version = 1; public long money = 85, earned; public int xp, station, story, day = 1, jobs, crashes, garys, snaps, flips, hydrants, honks, tows, beat, lost, chads; public float hour = 7.5f, meters, time; public string truck = "truck_regret"; public List<OwnedTruck> trucks = new() { new OwnedTruck { id = "truck_regret" } }; public List<string> yard = new(), flags = new(); public List<int> hubcaps = new(); public List<Hire> crew = new();
         public float sens = 1, sfx = .9f, music = .55f, voice = .9f; public bool invert, mph = true, christmas; public int quality = -1, gfx = -1, gfxAuto = -1; public int keys = -1; public bool fps120, showFps; public List<string> seen = new();
     }
     /// One save slot, stored as JSON in PlayerPrefs so it works everywhere, browsers included.
     public static class Save
     {
-        public static SaveData D = new(); public static bool off; const string K = "joes-towing-save";
+        public static SaveData D = new() { version = 2 }; public static bool off; const string K = "joes-towing-save";
         public static bool Exists => !off && PlayerPrefs.HasKey(K);
-        public static void Load() { if (Exists) try { D = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(K)) ?? new SaveData(); } catch { D = new SaveData(); } Au.sfx = D.sfx; Au.music = D.music; Au.voice = D.voice; }
-        public static void Write() { if (off) return; if (Sky.I) D.hour = Sky.I.hour; PlayerPrefs.SetString(K, JsonUtility.ToJson(D)); PlayerPrefs.Save(); }
-        public static void Wipe() { var o = D; D = new SaveData { sens = o.sens, sfx = o.sfx, music = o.music, voice = o.voice, invert = o.invert, gfx = o.gfx, gfxAuto = o.gfxAuto, fps120 = o.fps120, keys = o.keys, showFps = o.showFps, mph = o.mph }; Write(); }
+        public static void Load() { if (Exists) try { D = JsonUtility.FromJson<SaveData>(PlayerPrefs.GetString(K)) ?? new SaveData { version = 2 }; if (D.version < 2) { if (D.story is 9 or 10) D.story--; D.version = 2; } /* the cake moved behind two easier calls */ } catch { D = new SaveData { version = 2 }; } Au.sfx = D.sfx; Au.music = D.music; Au.voice = D.voice; }
+        public static void Write() { if (off) return; if (Sky.I && Game.I && Game.I.playing) D.hour = Sky.I.hour; PlayerPrefs.SetString(K, JsonUtility.ToJson(D)); PlayerPrefs.Save(); }
+        public static void Wipe() { var o = D; D = new SaveData { version = 2, sens = o.sens, sfx = o.sfx, music = o.music, voice = o.voice, invert = o.invert, gfx = o.gfx, gfxAuto = o.gfxAuto, fps120 = o.fps120, keys = o.keys, showFps = o.showFps, mph = o.mph, christmas = o.christmas }; Write(); }
         public static OwnedTruck Truck(string id) => D.trucks.Find(t => t.id == id); public static bool Flag(string f) => D.flags.Contains(f); public static void Set(string f) { if (!Flag(f)) D.flags.Add(f); } public static bool Yard(string f) => D.yard.Contains(f);
         // ---- level curve: quick at first, then it wants a relationship
         public static int XpFor(int lvl) => lvl <= 1 ? 0 : Mathf.RoundToInt(90 * Mathf.Pow(lvl - 1, 1.75f)); public static int Level { get { int l = 1; while (l < 40 && D.xp >= XpFor(l + 1)) l++; return l; } }

@@ -24,7 +24,7 @@ namespace JoesTowing
 
         public static Loader Make(Transform ui, string first = null)
         {
-            var r = Ui.Img(ui, U.Hex("#0b0f17")).rectTransform.Fill(); var l = r.gameObject.AddComponent<Loader>(); l.cg = r.gameObject.AddComponent<CanvasGroup>(); l.web = Application.platform == RuntimePlatform.WebGLPlayer; if (l.web) return l;
+            var r = Ui.Img(ui, U.Hex("#0b0f17"), null, true).rectTransform.Fill(); var l = r.gameObject.AddComponent<Loader>(); l.cg = r.gameObject.AddComponent<CanvasGroup>(); l.web = Application.platform == RuntimePlatform.WebGLPlayer; if (l.web) return l;
             l.stage = Ui.Box(r, "posters").Fill(); l.stage.gameObject.AddComponent<RectMask2D>();
             // a dark floor for the words to stand on
             var gt = new Texture2D(1, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp }; for (int y = 0; y < 64; y++) gt.SetPixel(0, y, new Color(.02f, .025f, .05f, Mathf.Pow(1 - y / 63f, 1.5f) * .85f)); gt.Apply(); var sh = Ui.Box(r, "floor").gameObject.AddComponent<RawImage>(); sh.texture = gt; sh.raycastTarget = false; sh.rectTransform.anchorMin = Vector2.zero; sh.rectTransform.anchorMax = new Vector2(1, .42f); sh.rectTransform.offsetMin = sh.rectTransform.offsetMax = Vector2.zero;

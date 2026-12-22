@@ -55,7 +55,7 @@ namespace JoesTowing
             }
             for (int i = live.Count - 1; i >= 0; i--) { var c = live[i]; if (!c.live) { c.b.m[c.i] = c.taken ? Gone : c.m; c.live = null; live.RemoveAt(i); continue; } if (T && T.Has(c.live) || P.inCar == c.live) continue; float d = U.FlatDist(c.live.transform.position, pos); bool still = U.FlatDist(c.live.transform.position, c.p) < .5f && c.live.damage < .02f; if (d > (still ? 34 : 120)) { Destroy(c.live.gameObject); c.live = null; c.b.m[c.i] = c.m; live.RemoveAt(i); } }
         }
-        public void Claim(Vehicle v) { var c = live.Find(x => x.live == v); if (c == null) return; c.taken = true; live.Remove(c); }
+        public bool Claim(Vehicle v) { var c = live.Find(x => x.live == v); if (c == null) return false; c.taken = true; live.Remove(c); return true; }
         public void ResetParked() { foreach (var c in live) { if (c.live) Destroy(c.live.gameObject); c.live = null; c.b.m[c.i] = c.m; } live.Clear(); }
 
         // ---- light pools under street lamps and in front of shops ------------------------------------------------

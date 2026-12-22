@@ -11,7 +11,7 @@ public static class Builder
     static string Out => Environment.GetEnvironmentVariable("JOE_OUT") ?? System.IO.Path.GetFullPath(Application.dataPath + "/../../builds");
     static void Go(BuildTarget t, string path, BuildOptions o = BuildOptions.None)
     {
-        Stock(); var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = EditorBuildSettings.scenes.Select(s => s.path).ToArray(), target = t, targetGroup = BuildPipeline.GetBuildTargetGroup(t), locationPathName = Out + "/" + path, options = o });
+        Setup.Stamp(); Stock(); var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = EditorBuildSettings.scenes.Select(s => s.path).ToArray(), target = t, targetGroup = BuildPipeline.GetBuildTargetGroup(t), locationPathName = Out + "/" + path, options = o });
         Debug.Log($"BUILD {t} {r.summary.result} {r.summary.totalSize / 1048576} MB {r.summary.totalTime.TotalSeconds:0}s errors={r.summary.totalErrors}"); if (r.summary.result != BuildResult.Succeeded) EditorApplication.Exit(3);
     }
     /// A list of the things worth unpacking before anybody needs them (Lib.Stock does that while the title is up).

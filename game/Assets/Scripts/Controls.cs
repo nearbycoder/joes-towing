@@ -11,7 +11,7 @@ namespace JoesTowing
     {
         public static Vector2 move, look; public static float lever, winch, boomEl, boomYaw, boomExt; public static bool brake, sprint, jump, uiMode; public static bool padUsed, touch, touched, back; static readonly HashSet<Act> down = new(), held = new(), tHeld = new(), tDown = new(); public static bool horn => held.Contains(Act.Horn);
         // the touch overlay and the test driver write here
-        public static Vector2 tMove, tLook; public static float tGas, tLever, tWinch, tBoomEl, tBoomYaw, tBoomExt; public static bool tBrake; public static bool bot; public static Vector2 bMove; public static float bLever, bWinch, bBoomEl, bBoomYaw, bBoomExt; public static bool bBrake; public static readonly HashSet<Act> bDown = new();
+        public static Vector2 tMove, tLook; public static float tGas, tLever, tWinch, tBoomEl, tBoomYaw, tBoomExt; public static bool tBrake, tJump; public static bool bot; public static Vector2 bMove; public static float bLever, bWinch, bBoomEl, bBoomYaw, bBoomExt; public static bool bBrake; public static readonly HashSet<Act> bDown = new();
         public static bool Held(Act a) => held.Contains(a); public static readonly HashSet<Act> bHeld = new(); public static void Consume() => down.Clear(); static bool swallow; public static void Swallow() => swallow = true;
         public static bool Down(Act a) => down.Contains(a) && !(Eat && a is Act.Use);
         public static void TouchPress(Act a) { tDown.Add(a); } public static void TouchHold(Act a, bool on) { if (on) tHeld.Add(a); else tHeld.Remove(a); }
@@ -30,7 +30,7 @@ namespace JoesTowing
             }
             if (m != null && !uiMode && !touched) { look = m.delta.ReadValue() * .11f; if (m.leftButton.wasPressedThisFrame) down.Add(Act.Next); }
             if (g != null && padUsed) Pad(g); else boom = false;
-            if (touch) { move += tMove; if (Game.Driving) move.y = tGas; look += tLook; tLook = Vector2.zero; lever += tLever; winch += tWinch; boomEl += tBoomEl; boomYaw += tBoomYaw; boomExt += tBoomExt; brake |= tBrake; foreach (var a in tDown) down.Add(a); foreach (var a in tHeld) held.Add(a); sprint |= tMove.magnitude > .92f; } tDown.Clear();
+            if (touch) { move += tMove; if (Game.Driving) { move.x = Mathf.Sign(tMove.x) * Mathf.Pow(Mathf.Abs(tMove.x), 1.45f); move.y = tGas; } look += tLook; tLook = Vector2.zero; lever += tLever; winch += tWinch; boomEl += tBoomEl; boomYaw += tBoomYaw; boomExt += tBoomExt; brake |= tBrake; jump |= tJump; foreach (var a in tDown) down.Add(a); foreach (var a in tHeld) held.Add(a); sprint |= tMove.magnitude > .92f; } tDown.Clear(); tJump = false;
             move.x = Mathf.Clamp(move.x, -1, 1); move.y = Mathf.Clamp(move.y, -1, 1); lever = Mathf.Clamp(lever, -1, 1); winch = Mathf.Clamp(winch, -1, 1);
             Rumble(); if (swallow) { if (held.Contains(Act.Use)) held.Remove(Act.Use); else swallow = false; }
         }
@@ -89,7 +89,7 @@ namespace JoesTowing
         /// somebody keeps poking at the road, they get their buttons after all.
         static void Who(Keyboard k, Gamepad g)
         {
-            bool pad = g != null; if (pad != hadPad) { hadPad = pad; padLive = false; strays = 0; padUsed = pad && Application.isMobilePlatform; if (!pad && Application.isMobilePlatform) touched = true; }
+            bool lost = hadPad && g == null && padUsed; bool pad = g != null; if (pad != hadPad) { hadPad = pad; padLive = false; strays = 0; padUsed = pad && Application.isMobilePlatform; if (!pad && Application.isMobilePlatform) touched = true; }
             if (k != null && k.anyKey.wasPressedThisFrame && !k.escapeKey.wasPressedThisFrame) touched = padUsed = false;     // the back button on a phone is an Escape key
             var t = Touchscreen.current; if (t != null) foreach (var f in t.touches) if (f.press.wasPressedThisFrame)
             {
@@ -98,6 +98,7 @@ namespace JoesTowing
             }
             if (pad && Live(g)) { padUsed = padLive = true; strays = 0; }
             touch = touched && (!pad || strays >= 8); if (!pad) Stranger(); bool on = padUsed && !touch; if (on && !told && Hud.Shown && !uiMode) { told = true; Hud.Toast($"Controller connected.  {P("MENU")} shows every button.", Ui.Green); } if (!pad) told = false;
+            if (lost && !Bot.on && Game.I.playing && !Menu.I.Open) { Menu.I.PauseMenu(); Hud.Toast("The controller fell asleep. So did the clock. Take your time.", Ui.Yellow); }
         }
         /// Something is plugged in and being pressed, but it does not speak controller.
         static bool sorry; static void Stranger()
@@ -106,7 +107,7 @@ namespace JoesTowing
         }
         static bool Live(Gamepad g) { if (g.leftStick.ReadValue().magnitude > .3f || g.rightStick.ReadValue().magnitude > .3f || Trigger(g, 0) > .2f || Trigger(g, 1) > .2f || g.dpad.ReadValue().sqrMagnitude > .1f) return true; return g.buttonSouth.isPressed || g.buttonNorth.isPressed || g.buttonEast.isPressed || g.buttonWest.isPressed || g.leftShoulder.isPressed || g.rightShoulder.isPressed || g.startButton.isPressed || g.selectButton.isPressed || g.leftStickButton.isPressed || g.rightStickButton.isPressed; }
         public static int Mode => touch ? 2 : padUsed ? 1 : 0;
-        public static string Key(Act a) => touch ? a switch { Act.Use => Game.Driving ? "DO IT" : "USE", Act.Enter => "DOOR", Act.Horn => "HORN", Act.Phone => "PHONE", Act.Line => "LINE", _ => "" } : padUsed ? P(a switch { Act.Use or Act.Next or Act.Yes => "A", Act.Enter => "Y", Act.Horn => "X", Act.Phone or Act.Map => "VIEW", Act.Line or Act.Beacon => "RIGHT", Act.Lights => "LS", Act.Camera => "RS", Act.Radio => "LEFT", _ => "MENU" }) : a switch { Act.Use => "E", Act.Enter => "F", Act.Horn => "H", Act.Phone => "TAB", Act.Line => "Q", Act.Lights => "L", Act.Beacon => "J", Act.Camera => "C", Act.Map => "M", _ => "" };
+        public static string Key(Act a) => touch ? a switch { Act.Use => "USE", Act.Enter => "DOOR", Act.Horn => "HORN", Act.Phone => "PHONE", Act.Line => "LINE", _ => "" } : padUsed ? P(a switch { Act.Use or Act.Next or Act.Yes => "A", Act.Enter => "Y", Act.Horn => "X", Act.Phone or Act.Map => "VIEW", Act.Line or Act.Beacon => "RIGHT", Act.Lights => "LS", Act.Camera => "RS", Act.Radio => "LEFT", _ => "MENU" }) : a switch { Act.Use => "E", Act.Enter => "F", Act.Horn => "H", Act.Phone => "TAB", Act.Line => "Q", Act.Lights => "L", Act.Beacon => "J", Act.Camera => "C", Act.Map => "M", _ => "" };
         static string K(string t, string p, string k) => touch ? t : padUsed ? P(p) : k;
         public static string WinchIn => K("WINCH IN", "RB", "G"); public static string Down_ => K("LIFT ▼", "DOWN", "V"); public static string Up_ => K("LIFT ▲", "UP", "R");
         public static string Walk => K("LEFT STICK", "LS", "W A S D"); public static string Steer => K("LEFT STICK", "LS", "A D"); public static string Gas => K("GAS", "RT", "W"); public static string Stop => K("BRAKE", "LT", "S"); public static string Hand => K("HOLD", "B", "SPACE"); public static string Run => K("PUSH FAR", "RT", "SHIFT"); public static string Look_ => K("DRAG", "RS", "MOUSE");
@@ -116,7 +117,7 @@ namespace JoesTowing
     /// The camera. Follows Joe on foot, his truck on the road, and faces when they are talking.
     public class CamRig : MonoBehaviour
     {
-        public static CamRig I; public static Camera Cam; public Transform target; public Vehicle vehicle; public float yaw, pitch = 14; float dist = 8, shake, idle, fov = 58; Vector3 pos, piv; public int mode; public Transform shotA, shotB; public Vector3? fixedPos, fixedLook; float cut; public bool snap = true; public float zoom = 1; float backT, over;
+        public static CamRig I; public static Camera Cam; public Transform target; public Vehicle vehicle; public float yaw, pitch = 14; float dist = 8, shake, idle, fov = 58; Vector3 pos, piv; public int mode; public Transform shotA, shotB; public Vector3? fixedPos, fixedLook; float cut; public bool snap = true; public float zoom = 1; float backT, over, slow, push, shoulder = .42f;
         public static CamRig Make() { var g = new GameObject("Camera") { tag = "MainCamera" }; Cam = g.AddComponent<Camera>(); Cam.eventMask = 0; Cam.nearClipPlane = .12f; Cam.farClipPlane = Game.Mobile ? 1100 : 2600; Cam.allowHDR = true; Cam.allowMSAA = true; g.AddComponent<AudioListener>(); var d = g.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(); d.renderPostProcessing = true; d.antialiasing = Game.Mobile ? UnityEngine.Rendering.Universal.AntialiasingMode.None : UnityEngine.Rendering.Universal.AntialiasingMode.SubpixelMorphologicalAntiAliasing; return I = g.AddComponent<CamRig>(); }
         public static void Shake(float f) { In.Buzz(f); if (I) I.shake = Mathf.Max(I.shake, f); }
         public void Behind(float y) { yaw = y; pitch = 14; snap = true; }
@@ -127,10 +128,10 @@ namespace JoesTowing
             if (vehicle)
             {
                 var tt = TowTruck.Cur; float len = vehicle.half.z * 2 + (tt && tt.load ? tt.load.half.z * 1.3f : 0) + (tt && tt.trailer ? 9 : 0); float sp = Mathf.Abs(vehicle.speed); bool back = vehicle.throttle < 0 && vehicle.speed < .6f; if (idle > 1.6f && sp > 1.2f) { float want = vehicle.transform.eulerAngles.y; yaw = Mathf.LerpAngle(yaw, want, 1 - Mathf.Exp(-(vehicle.speed > 0 ? 2.4f : .5f) * dt)); pitch = U.Damp(pitch, back ? 24 : 12, 1.6f, dt); } float wd = (mode == 1 ? .75f : mode == 2 ? 1.45f : 1) * (4.2f + len * .72f); if (back) backT = 2.2f; else if (vehicle.speed > 1.5f) backT = 0; else backT -= dt; Vehicle near = null; var gap = Vector3.zero; if (tt && vehicle == tt.v && backT > 0 && !tt.Hauling) near = tt.Near(out _, out gap, 13); over = U.Damp(over, near && idle > .5f ? 1 : 0, 2.6f, dt); if (near && idle > .5f) { float away = Mathf.Clamp(-gap.z, 0, 12); wd = Mathf.Lerp(wd, 8.6f + away * .55f, over); pitch = U.Damp(pitch, 50, 2.6f, dt); yaw = Mathf.LerpAngle(yaw, vehicle.transform.eulerAngles.y, 1 - Mathf.Exp(-2 * dt)); } // look down at the gap between the hitch and the bumper
-                dist = U.Damp(dist, wd, 3, dt); piv = vehicle.transform.position + Vector3.up * (1.2f + vehicle.half.y * .75f) + (over > .02f && tt ? -vehicle.transform.forward * over * (vehicle.half.z + 1.2f + Mathf.Clamp(-gap.z, 0, 12) * .45f) : tt && tt.Hauling ? -vehicle.transform.forward * 1.2f : Vector3.zero); fov = U.Damp(fov, 56 + Mathf.Min(16, sp * .42f), 3, dt); if (sp > 26) j += new Vector3(Mathf.PerlinNoise(Time.time * 9, 3) - .5f, Mathf.PerlinNoise(3, Time.time * 9) - .5f, 0) * (sp - 26) * .006f;
+                dist = U.Damp(dist, wd, 3, dt); slow = snap ? vehicle.speed : U.Damp(slow, vehicle.speed, 4, dt); push = snap ? 0 : U.Damp(push, Mathf.Clamp(vehicle.speed - slow, -2.6f, 1.8f) * .45f * (1 - over), 8, dt); piv = vehicle.transform.position + Vector3.up * (1.2f + vehicle.half.y * .75f) + (over > .02f && tt ? -vehicle.transform.forward * over * (vehicle.half.z + 1.2f + Mathf.Clamp(-gap.z, 0, 12) * .45f) : tt && tt.Hauling ? -vehicle.transform.forward * 1.2f : Vector3.zero); fov = U.Damp(fov, 56 + Mathf.Min(16, sp * .42f), 3, dt); if (sp > 26) j += new Vector3(Mathf.PerlinNoise(Time.time * 9, 3) - .5f, Mathf.PerlinNoise(3, Time.time * 9) - .5f, 0) * (sp - 26) * .006f;
             }
-            else { dist = U.Damp(dist, mode == 1 ? 2.3f : mode == 2 ? 6 : 3.7f, 5, dt); var r = Quaternion.Euler(0, yaw, 0) * Vector3.right; if (In.Mode == 1 && idle > 1.2f && Time.timeScale > 0 && !Player.I.locked) yaw += In.move.x * 55 * dt; piv = target.position + Vector3.up * 1.58f + r * .42f; fov = U.Damp(fov, 60, 5, dt); }
-            var rot = Quaternion.Euler(pitch, yaw, 0); var dir = rot * Vector3.back; float D = dist; int mask = vehicle ? Lay.CamMask : Lay.CamMask | 1 << Lay.Vehicle; if (Physics.SphereCast(piv, .28f, dir, out var h, D, mask, QueryTriggerInteraction.Ignore)) D = Mathf.Max(vehicle ? 2.5f : .7f, h.distance); var p = piv + dir * D; pos = p; transform.position = pos + rot * j; transform.rotation = rot * Quaternion.Euler(vehicle ? -4 : 0, 0, j.x * 5); Cam.fieldOfView = fov / zoom; snap = false;
+            else { dist = U.Damp(dist, mode == 1 ? 2.3f : mode == 2 ? 6 : 3.7f, 5, dt); var r = Quaternion.Euler(0, yaw, 0) * Vector3.right; if (In.Mode != 0 && idle > 1.2f && Time.timeScale > 0 && !Player.I.locked) yaw += In.move.x * 55 * dt; var hd = target.position + Vector3.up * 1.58f; float room = Physics.SphereCast(hd, .28f, r, out var wl, .42f, Lay.CamMask | 1 << Lay.Vehicle, QueryTriggerInteraction.Ignore) ? wl.distance : .42f; shoulder = Mathf.Min(U.Damp(shoulder, .42f, 5, dt), room); piv = hd + r * shoulder; fov = U.Damp(fov, 60, 5, dt); }
+            var rot = Quaternion.Euler(pitch, yaw, 0); var dir = rot * Vector3.back; float D = dist + (vehicle ? push : 0); int mask = vehicle ? Lay.CamMask : Lay.CamMask | 1 << Lay.Vehicle; if (Physics.SphereCast(piv, .28f, dir, out var h, D, mask, QueryTriggerInteraction.Ignore)) D = Mathf.Max(vehicle ? 2.5f : .7f, h.distance); var p = piv + dir * D; pos = p; transform.position = pos + rot * j; transform.rotation = rot * Quaternion.Euler(vehicle ? -4 : 0, 0, j.x * 5); Cam.fieldOfView = fov / zoom; snap = false;
         }
         /// Over-the-shoulder conversation framing.
         void Shot(float dt)

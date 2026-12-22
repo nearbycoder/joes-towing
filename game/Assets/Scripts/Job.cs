@@ -51,12 +51,12 @@ namespace JoesTowing
     {
         public string id, title, who = "darlene", blurb, call; public long pay; public int xp, level = 1; public string need = "any"; public float mass = 1500; public Func<Job, IEnumerator> run; public bool story, rival; public int stars = 1;
         public string objective = "", hint = ""; public Vector3? marker; public float markerR = 6; public bool done, failed, paid; public string failWhy; public long tip; public float mult = 1; public readonly List<(string, long)> extra = new(); public float started, clock = -1; public string clockName; public Action onClock;
-        public readonly List<Vehicle> cars = new(); public readonly List<Person> people = new(); public readonly List<Critter> critters = new(); public readonly List<GameObject> props = new(); public readonly List<Spot> spots = new(); public Vehicle main; public float smooth = -1, maxG; public float g0; public Person rider; public Vector3 siteP; public string doneLine; public float heat = -1; public string phase = ""; public Vehicle tgt; // phase and tgt: what the current step is about
+        public readonly List<Vehicle> cars = new(); public readonly List<Person> people = new(); public readonly List<Critter> critters = new(); public readonly List<GameObject> props = new(); public readonly List<Spot> spots = new(); public Vehicle main; public float smooth = -1, maxG, dmg0 = -1; public bool twin; public readonly Stack<IEnumerator> steps = new(); public float g0; public Person rider; public Vector3 siteP; public string doneLine; public float heat = -1; public string phase = ""; public Vehicle tgt; // phase and tgt: what the current step is about
         static TowTruck T => TowTruck.Cur; static Player P => Player.I;
 
         // ------------------------------------------------ can this truck do it?
         public bool Fits(TDef d) => need switch { "deck" => d.rig == Rig.Deck, "hauler" => d.rig == Rig.Trailer, "crane" => d.crane, "none" => true, "winch" => d.rig != Rig.Trailer && d.pull * 1000 >= mass * 5.2f, _ => d.rig != Rig.Trailer && d.maxTow >= mass };
-        public string NeedText => need switch { "deck" => "Rollback flatbed", "hauler" => "Car hauler", "crane" => "Rotator", "none" => "Anything that rolls", "winch" => mass > 9000 ? "Heavy winch" : mass > 4000 ? "Medium winch" : "Any winch", _ => mass <= 2300 ? "Any tow truck" : mass <= 4200 ? "Hook Norris or bigger" : mass <= 5600 ? "Rollback or bigger" : mass <= 12000 ? "Medium wrecker or bigger" : "Heavy wrecker" };
+        public string NeedText => need switch { "deck" => "Rollback flatbed", "hauler" => "Car hauler", "crane" => "Rotator", "none" => "Anything that rolls", "winch" => Fleet.All.Find(d => Fits(d)) is TDef w && w != Fleet.All[0] ? w.name + " or bigger" : "Any tow truck", _ => mass <= 2300 ? "Any tow truck" : mass <= 4200 ? "Hook Norris or bigger" : mass <= 5600 ? "Rollback or bigger" : mass <= 12000 ? "Medium wrecker or bigger" : "Heavy wrecker" };
 
         // ------------------------------------------------ building the scene
         public Vehicle Car(string v, Vector3 p, float yaw, float roll = 0, Color? c = null, float pitch = 0)
@@ -64,13 +64,13 @@ namespace JoesTowing
             var d = Cars.All[v]; float lift = Mathf.Abs(roll) > 120 ? d.id == "motorcycle" ? .8f : 2.0f : Mathf.Abs(roll) > 45 ? 1.4f : .15f; var o = Vehicle.Spawn(d, p + Vector3.up * lift, Quaternion.Euler(pitch, yaw, roll), c); if (Mathf.Abs(roll) > 45) { var b = o.half; o.transform.position = new Vector3(p.x, p.y, p.z) + Vector3.up * (Mathf.Abs(roll) > 120 ? o.center.y + b.y + .1f : b.x + .12f) - Vector3.up * 0; if (Mathf.Abs(roll) <= 120) o.transform.position += o.transform.up * -o.center.y; o.rb.position = o.transform.position; }
             o.handbrake = true; cars.Add(o); main ??= o; return o;
         }
-        public Person Npc(string id, Vector3 p, float yaw = 0, Pose pose = Pose.Stand) { p.y = Person.Floor(p + Vector3.up * .5f); var q = Person.Spawn(id, p, yaw); q.pose = pose; people.Add(q); return q; }
+        public Person Npc(string id, Vector3 p, float yaw = 0, Pose pose = Pose.Stand) { twin |= Game.I.Twin(id); p.y = Person.Floor(p + Vector3.up * .5f); var q = Person.Spawn(id, p, yaw); q.pose = pose; people.Add(q); return q; }
         public Critter Animal(string id, Vector3 p) { p.y = Person.Floor(p + Vector3.up); var c = Critter.Spawn(id, p); critters.Add(c); return c; }
         public GameObject Prop(string m, Vector3 p, float yaw = 0, float scale = 1, bool body = false) { var g = new GameObject(m) { layer = body ? Lay.Prop : Lay.World }; g.transform.SetPositionAndRotation(p, Quaternion.Euler(0, yaw, 0)); g.transform.localScale = Vector3.one * scale; var me = Lib.PropMesh(m); g.AddComponent<MeshFilter>().sharedMesh = me; g.AddComponent<MeshRenderer>().sharedMaterial = Lib.world; if (body) { var b = g.AddComponent<BoxCollider>(); b.center = me.bounds.center; b.size = me.bounds.size * .9f; g.AddComponent<Rigidbody>().mass = 30; } props.Add(g); return g; }
         public void Cones(Vector3 p, float yaw, int n = 5) { var q = Quaternion.Euler(0, yaw, 0); for (int i = 0; i < n; i++) { var c = p + q * new Vector3(-2.2f + i * .55f, 0, -11 - i * 3.0f); c.y = Mathf.Max(Map.Height(c.x, c.z), p.y - .2f) + .02f; Prop("cone", c, i * 40, 1, true); } }
         public Spot Use(string label, Vector3 p, Action a, float hold = 0, float r = 1.9f) { var s = Spot.Add(label, p, a, hold, r); spots.Add(s); return s; }
         public Spot UseOn(string label, Transform t, Vector3 off, Action a, float hold = 0, float r = 1.9f) { var s = Spot.On(label, t, off, a, hold, r); spots.Add(s); return s; }
-        public void Clean(bool keepLoad = false) { foreach (var s in spots) s.Remove(); spots.Clear(); if (rider) Game.I.StopRide(rider); foreach (var p in people) if (p) UnityEngine.Object.Destroy(p.gameObject); foreach (var c in critters) if (c) UnityEngine.Object.Destroy(c.gameObject); foreach (var c in cars) if (c) { if (T && T.Has(c)) { T.Unhook(); T.Unstrap(c); } if (T) foreach (var l in T.lines) if (l.load == c) T.Detach(l); if (P.inCar == c) P.Exit(true); UnityEngine.Object.Destroy(c.gameObject); } foreach (var p in props) if (p) UnityEngine.Object.Destroy(p); Player.Anchors.Clear(); Traffic.I.keepOut.Clear(); }
+        public void Clean(bool keepLoad = false) { while (steps.Count > 0) (steps.Pop() as IDisposable)?.Dispose(); /* a step that was cut short still gets to tidy up */ foreach (var s in spots) s.Remove(); spots.Clear(); if (rider) Game.I.StopRide(rider); foreach (var p in people) if (p) UnityEngine.Object.Destroy(p.gameObject); foreach (var c in critters) if (c) UnityEngine.Object.Destroy(c.gameObject); foreach (var c in cars) if (c) { if (T && T.Has(c)) { T.Unhook(); T.Unstrap(c); } if (T) foreach (var l in T.lines) if (l.load == c) T.Detach(l); if (P.inCar == c) P.Exit(true); UnityEngine.Object.Destroy(c.gameObject); } foreach (var p in props) if (p) UnityEngine.Object.Destroy(p); Player.Anchors.Clear(); Traffic.I.keepOut.Clear(); if (twin) { twin = false; Game.I.YardPeople(); } }
         public void Fail(string why) { if (done) return; failed = done = true; failWhy = why; }
 
         // ------------------------------------------------ steps
@@ -102,7 +102,7 @@ namespace JoesTowing
         public IEnumerator Load(Vehicle v, string obj)
         {
             objective = obj; while (!T.Has(v)) { phase = "load"; tgt = v; hint = Hint(v); marker = U.FlatDist(P.Pos, v.Pos) > 25 ? v.Pos : null; yield return null; }
-            foreach (var l in T.lines) if (l.load == v) T.Detach(l); g0 = 0; T.maxG = 0; yield return Raise(v);
+            foreach (var l in T.lines) if (l.load == v) T.Detach(l); g0 = 0; T.maxG = 0; if (dmg0 < 0) dmg0 = v.damage; yield return Raise(v);
         }
         IEnumerator Raise(Vehicle v)
         {
@@ -123,10 +123,10 @@ namespace JoesTowing
         }
         public IEnumerator Push(Vehicle v, Vector3 p, Quaternion q)
         {
-                var from = v.transform.position; var q0 = v.transform.rotation; foreach (var l in T.lines) if (l.load == v) T.Detach(l); v.frozen = true; v.rb.isKinematic = true; v.rb.detectCollisions = false; p += q * new Vector3(0, 0, -v.center.z) + Vector3.up * .06f; Au.At("tires", v.Pos, .3f); for (float t = 0; t < 1; t += Time.deltaTime / 1.3f) { float k = Mathf.SmoothStep(0, 1, t); v.transform.SetPositionAndRotation(Vector3.Lerp(from, p, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * .35f, Quaternion.Slerp(q0, q, k)); if (UnityEngine.Random.value < .4f) Fx.Dust(v.Pos, 2, 1); yield return null; }
+                var from = v.transform.position; var q0 = v.transform.rotation; foreach (var l in T.lines) if (l.load == v) T.Detach(l); v.frozen = true; v.rb.isKinematic = true; v.rb.detectCollisions = false; p += q * new Vector3(0, 0, -v.center.z) + Vector3.up * .06f; Au.At("skid", v.Pos, .16f, .75f); for (float t = 0; t < 1; t += Time.deltaTime / 1.3f) { float k = Mathf.SmoothStep(0, 1, t); v.transform.SetPositionAndRotation(Vector3.Lerp(from, p, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * .35f, Quaternion.Slerp(q0, q, k)); if (UnityEngine.Random.value < .4f) Fx.Dust(v.Pos, 2, 1); yield return null; }
                 v.frozen = false; v.rb.isKinematic = false; v.rb.detectCollisions = true; v.Teleport(p, q); v.handbrake = true; Au.At("thud", v.Pos, .6f);
         }
-        public IEnumerator Upright(Vehicle v, string obj) { v.onCrash += (i, c) => { }; yield return Drag(v, () => v.Upright && v.rb.linearVelocity.magnitude < 1.2f, obj); Save.D.flips++; Hud.Toast("Back on its wheels!", Ui.Green); Fx.Dust(v.Pos, 20, 2); CamRig.Shake(.6f); yield return new WaitForSeconds(.6f); yield return Straighten(v); }
+        public IEnumerator Upright(Vehicle v, string obj) { v.onCrash += (i, c) => { }; bool tip = false; yield return Drag(v, () => { if (!tip && v.transform.up.y is > .4f and < .72f && v.rb.angularVelocity.sqrMagnitude > .12f) { tip = true; Game.I.Slow(1.1f); Au.At("whoosh", v.Pos, .8f, .5f); } return v.Upright && v.rb.linearVelocity.magnitude < 1.2f; }, obj); Save.D.flips++; Hud.Toast("Back on its wheels!", Ui.Green); Fx.Dust(v.Pos, 20, 2); CamRig.Shake(.6f); yield return new WaitForSeconds(.6f); yield return Straighten(v); }
         public (string name, Vector3 p, float yaw) PickDrop(bool far = false)
         {
             var l = new List<(string name, Vector3 p, float yaw)>(); foreach (var d in Map.Drops) if (!(mass > 5000 && d.name.Contains("Yard"))) l.Add(d); l.Sort((a, b) => U.FlatDist(a.p, P.Pos).CompareTo(U.FlatDist(b.p, P.Pos))); return l[Mathf.Min(l.Count - 1, far ? UnityEngine.Random.Range(2, 4) : UnityEngine.Random.Range(0, 3))];
@@ -139,10 +139,15 @@ namespace JoesTowing
                 phase = "deliver"; tgt = v; marker = d.p; markerR = 9; float q = U.FlatDist(v.Pos, d.p); bool has = T.Has(v); if (has) was = q < near || was && q < near + 8; if (!has && q > near + (was ? 12 : 3.5f)) { yield return Load(v, "It got away! Hook it back up"); objective = obj; continue; }
                 if (q < near || !has) { hint = T.def.rig == Rig.Deck ? has ? T.deckT > .9f ? $"Undo the straps ({In.Key(Act.Use)}) and let it roll off" : $"Stop, then hold {In.Down_} to tilt the bed" : "Let it roll clear" : $"Stop and press {In.Key(Act.Use)} to drop it"; if (!has && v.rb.linearVelocity.magnitude < .8f && (T.OnDeck(out bool onb) != v || !onb)) break; } else hint = ""; yield return null;
             }
-            foreach (var l in T.lines) if (l.load == v) T.Detach(l); v.handbrake = true; marker = null; hint = ""; Fx.Dust(v.Pos, 10, 1.4f);
+            foreach (var l in T.lines) if (l.load == v) T.Detach(l); v.handbrake = true; marker = null; hint = ""; if (rider && rider.transform.parent) Out(rider); Fx.Dust(v.Pos, 10, 1.4f);
+        }
+        /// End of the line: the passenger gets out, and steps back from the truck.
+        void Out(Person p)
+        {
+            rider = null; var r = T.transform.right.Flat().normalized; var at = T.transform.TransformPoint(new Vector3(T.v.half.x + .8f, 0, T.v.seatR ? T.transform.InverseTransformPoint(T.v.seatR.position).z : 0)); Game.I.StopRide(p); at.y = Person.Floor(at + Vector3.up); p.transform.SetPositionAndRotation(at, Quaternion.LookRotation(r)); p.scripted = false; p.pose = Pose.Stand; p.look = P.body.head; p.Go(at + r * 2.5f, 1.4f, () => p.transform.rotation = Quaternion.LookRotation(-r)); Au.At("door_shut", at, .6f);
         }
         /// Customer climbs in and makes conversation. A good answer is worth money.
-        public IEnumerator Ride(Person p) { rider = p; people.Remove(p); people.Add(p); yield return Game.I.StartRide(p); }
+        public IEnumerator Ride(Person p) { rider = p; people.Remove(p); people.Add(p); objective = "Let your passenger hop in"; hint = "Hold still a second. Passenger side."; yield return Game.I.StartRide(p); hint = ""; }
         public void Tip(long n, string why) { tip += n; if (n != 0) extra.Add((why, n)); }
         public void Clock(float secs, string name, Action a) { clock = secs; clockName = name; onClock = a; }
     }
@@ -163,23 +168,25 @@ namespace JoesTowing
             if (!string.IsNullOrEmpty(j.call)) Talk.Say(j.call); var inner = Safe(j.run(j), j); while (inner.MoveNext()) { if (j.done) break; yield return inner.Current; } if (!j.failed) j.done = true; if (j.id == "training") School(j, !j.failed); else if (j.failed) Failed(j); else yield return Finish(j);
         }
         /// Flattens nested coroutines so a failure can interrupt them, and an exception never strands the player.
-        static IEnumerator Safe(IEnumerator e, Job j) { var st = new Stack<IEnumerator>(); st.Push(e); while (st.Count > 0) { if (j.done) yield break; bool more; object c = null; try { more = st.Peek().MoveNext(); if (more) c = st.Peek().Current; } catch (Exception x) { Debug.LogException(x); j.Fail("Darlene lost the paperwork. (That one's a bug. Sorry.)"); yield break; } if (!more) { st.Pop(); continue; } if (c is IEnumerator n) { st.Push(n); continue; } yield return c; } }
+        static IEnumerator Safe(IEnumerator e, Job j) { var st = j.steps; st.Clear(); st.Push(e); while (st.Count > 0) { if (j.done) yield break; bool more; object c = null; try { more = st.Peek().MoveNext(); if (more) c = st.Peek().Current; } catch (Exception x) { Debug.LogException(x); j.Fail("Darlene lost the paperwork. (That one's a bug. Sorry.)"); yield break; } if (!more) { st.Pop(); continue; } if (c is IEnumerator n) { st.Push(n); continue; } yield return c; } }
         void Update()
         {
             float dt = Time.deltaTime; if (cur != null) { if (cur.clock > 0 && !cur.done) { cur.clock -= dt; if (cur.clock <= 0) { cur.clock = -1; cur.onClock?.Invoke(); } } if (cur.smooth > 0 && TowTruck.Cur && TowTruck.Cur.Hauling) { float g = TowTruck.Cur.G; if (g > .42f) { cur.smooth -= dt * (g - .3f) * 16 * .01f * 6; } } return; }
             if ((ringT -= dt) < 0 && !Talk.I.Speaking && !Game.I.Paused && Player.I.InTruck) { ringT = UnityEngine.Random.Range(50, 90); if (offers.Count == 0) Fill(); var fit = offers.FindAll(o => o.Fits(TowTruck.Cur.def)); if (fit.Count > 0) { ringing = fit.Exists(f => f.story) && UnityEngine.Random.value < .7f ? fit.Find(f => f.story) : U.Pick(fit); ringing_ = 14; Au.Play("phone", .7f); } }
-            if (ringing != null) { ringing_ -= dt; Hud.Ring = ringing; if (In.Down(Act.Yes) || In.Down(Act.Phone) && false) { } if (ringing_ < 0) { ringing = null; Hud.Ring = null; } } else Hud.Ring = null; if ((refreshT -= dt) < 0) { refreshT = 150; if (offers.Count > 2) offers.RemoveAt(offers.Count - 1); Fill(); }
+            if (ringing != null) { if (ringing_ is > 6 and < 13 && (int)(ringing_ / 3.5f) != (int)((ringing_ - dt) / 3.5f) && !Talk.I.Speaking) Au.Play("phone", .55f); ringing_ -= dt; Hud.Ring = ringing; if (In.Down(Act.Yes) || In.Down(Act.Phone) && false) { } if (ringing_ < 0) { ringing = null; Hud.Ring = null; } } else Hud.Ring = null; if ((refreshT -= dt) < 0) { refreshT = 150; if (offers.Count > 2) offers.RemoveAt(offers.Count - 1); Fill(); }
         }
         public void Ring(float t) => ringT = t;
         public void Cancel(string why = "Job dropped. Darlene sighed so hard the lights dimmed.") { if (cur == null) return; cur.Fail(why); if (co != null) StopCoroutine(co); Talk.Hush(); Talk.Drop(); if (cur.id == "training") School(cur, false); else Failed(cur); }
         void School(Job j, bool finished) { cur = null; Game.I.EndScene(); foreach (var c in j.cars) if (c) Fx.Dust(c.Pos, 14, 1.8f); j.Clean(); Training.After(finished); }
-        void Failed(Job j) { cur = null; Game.I.EndScene(); Au.Play("fail"); Hud.Banner("Job lost", j.failWhy ?? ""); j.Clean(); if (j.story) Fill(); ringT = 20; Player.I.locked = false; Game.I.Failed(j); }
+        void Failed(Job j) { cur = null; Game.I.EndScene(); Au.Play("fail", .4f); Hud.Banner("Job lost", j.failWhy ?? ""); j.Clean(); if (j.story) Fill(); ringT = 20; Player.I.locked = false; Game.I.Failed(j); }
+        /// What it says on the invoice.
+        static string Bill(Job j) => j.need switch { "tow" or "deck" => "Hookup and mileage", "winch" => j.mass > 4000 ? "Heavy recovery, by the hour" : "Winch-out and tow", "crane" => "Rotator, four-hour minimum", "hauler" => "Three cars, one invoice", _ => "Service call" };
         IEnumerator Finish(Job j)
         {
-            var T = TowTruck.Cur; var rows = new List<(string, long)> { ("The job", j.pay) }; float dmg = j.main ? j.main.damage : 0; long total = j.pay; void Row(string s, long v) { if (v == 0) return; rows.Add((s, v)); total += v; } foreach (var e in j.extra) Row(e.Item1, e.Item2);
+            var T = TowTruck.Cur; var rows = new List<(string, long)> { (Bill(j), j.pay) }; float dmg = j.main ? Mathf.Max(0, j.main.damage - Mathf.Max(0, j.dmg0)) : 0; long total = j.pay; void Row(string s, long v) { if (v == 0) return; rows.Add((s, v)); total += v; } foreach (var e in j.extra) Row(e.Item1, e.Item2);
             if (dmg < .02f && j.main) Row("Not a scratch on it", (long)(j.pay * .15f)); else if (dmg > .12f) Row(dmg > .5f ? "It was like that when I got there" : "New dents (free)", -(long)(j.pay * Mathf.Min(.35f, dmg * .5f))); if (T.strapBonus && j.main) Row("Safety chains", (long)(j.pay * .08f)); if (j.smooth >= 0) Row(j.smooth > .75f ? "Smooth as butter" : j.smooth > .35f ? "Mostly smooth" : "It is soup now", (long)(j.pay * (j.smooth - .35f) * .6f));
-            float up = (Save.Yard("sign") ? .05f : 0) + (Save.Yard("billboard") ? .10f : 0) + (Save.Yard("statue") ? .25f : 0); if (up > 0) Row("Word of mouth", (long)(total * up)); if (total < 10) total = 10; int xp = (int)(j.xp * (Save.Yard("doghouse") ? 1.1f : 1)); int l0 = Save.Level; Save.D.money += total; Save.D.earned += total; Save.D.xp += xp; Save.D.jobs++; if (j.main) Save.D.tows++; if (j.story) { Save.D.story = Mathf.Max(Save.D.story, Story.Index(j.id) + 1); } if (j.id == "sleigh") Save.Set("sleigh");
-            Au.Play("cash"); Hud.Results(j.title, rows, total, xp, l0 != Save.Level); if (!string.IsNullOrEmpty(j.doneLine)) Talk.Say(j.doneLine); cur = null; doneHere++; Save.Write(); Fill(); ringT = UnityEngine.Random.Range(14, 28); if (l0 != Save.Level) Game.I.LevelUp(l0, Save.Level); Game.I.JobDone(j); float t = 0; var site = Player.I.Pos; while (t < 60 && U.FlatDist(site, Player.I.Pos) < 70) { t += Time.deltaTime; if (cur != null && t > 4) break; yield return null; } j.Clean();
+            float up = (Save.Yard("sign") ? .05f : 0) + (Save.Yard("billboard") ? .10f : 0) + (Save.Yard("statue") ? .25f : 0); if (up > 0) Row("Word of mouth", (long)(total * up)); if (total < 10) total = 10; int xp = (int)(j.xp * (Save.Yard("doghouse") ? 1.1f : 1)); int l0 = Save.Level; Save.D.money += total; Save.D.earned += total; Save.D.xp += xp; Save.D.jobs++; if (j.id is "first" or "gary2" or "auction" or "roof" or "tornado" or "home" or "gary") Save.D.garys++; if (j.main) Save.D.tows++; if (j.story) { Save.D.story = Mathf.Max(Save.D.story, Story.Index(j.id) + 1); } if (j.id == "sleigh") Save.Set("sleigh");
+            Hud.Results(j.title, rows, total, xp, l0 != Save.Level); if (!string.IsNullOrEmpty(j.doneLine)) Talk.Say(j.doneLine); cur = null; doneHere++; Save.Write(); Fill(); ringT = UnityEngine.Random.Range(14, 28); if (l0 != Save.Level) Game.I.LevelUp(l0, Save.Level); Game.I.JobDone(j); float t = 0; var site = Player.I.Pos; while (t < 60 && U.FlatDist(site, Player.I.Pos) < 70) { t += Time.deltaTime; if (cur != null && t > 4) break; yield return null; } j.Clean();
         }
     }
 }

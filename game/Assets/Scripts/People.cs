@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace JoesTowing
 {
-    public enum Pose { Stand, Sit, Wave, Point, Panic, Phone, Hips, Cheer, Crouch, Carry, Shake }
+    public enum Pose { Stand, Sit, Wave, Point, Panic, Phone, Hips, Cheer, Crouch, Carry, Shake, Pump }
 
     /// Who everyone is: name on the subtitles, voice pitch and favourite colour.
     public static class Cast
@@ -20,7 +20,7 @@ namespace JoesTowing
     /// A procedurally animated human (or Tater).
     public class Person : MonoBehaviour
     {
-        public static readonly List<Person> all = new(); public string id; public Pose pose; public bool talking; public Transform look; public float speed; public Transform handL, handR, head; public Action onTalk; public string prompt; public Func<bool> canTalk; public Vector3? goal; public float goalSpeed = 1.4f; public Action onArrive; public bool scripted, ragdoll;
+        public static readonly List<Person> all = new(); public string id; public Pose pose; public bool talking; public Transform look; public float speed; public Transform handL, handR, head; public Action onTalk; public string prompt; public Func<bool> canTalk; public Vector3? goal; public float goalSpeed = 1.4f; public Action onArrive; public bool scripted, ragdoll, pumped, crowd; public float mood;
         class J { public Transform t; public Quaternion l0, w0; public Vector3 p0; } readonly Dictionary<string, J> j = new(); Transform model, eyes, mouth, jaw; float phase, blink = 2, talkT, open, tumT; Vector3 vel; float swing, yawV; Material mat; Quaternion headQ = Quaternion.identity; float seed; float hipDrop; Lod lod;
 
         public static Person Spawn(string id, Vector3 p, float yaw)
@@ -76,6 +76,7 @@ namespace JoesTowing
                 case Pose.Cheer: aL = aR = -168 + Mathf.Abs(Mathf.Sin(t * 6)) * 14; eL = eR = -12; outL = 16; outR = -16; hipDrop = -Mathf.Abs(Mathf.Sin(t * 6)) * .12f; break;
                 case Pose.Crouch: lU = -96; rU = -30; lL = 112; rL = 98; lean = 26; aL = aR = -58 + Mathf.Sin(t * 8) * 6; eL = eR = -46; hipDrop = .42f; break;
                 case Pose.Carry: aR = -48; eR = -34; break;
+                case Pose.Pump: aR = -122 + Mathf.Sin(t * 7) * 24; eR = -88; outR = -30; break;
                 case Pose.Shake: aR = -120; eR = -60 + Mathf.Sin(t * 14) * 30; break;
                 default: if (talk && s < .3f) { aR = -28 + Mathf.Sin(t * 3.1f) * 18; eR = -62 + Mathf.Sin(t * 4.3f + 1) * 24; aL = -10 + Mathf.Sin(t * 2.3f + 2) * 9; eL = -34 + Mathf.Sin(t * 3.7f) * 16; tz = Mathf.Sin(t * 2.1f) * 2; } break;
             }
@@ -88,7 +89,9 @@ namespace JoesTowing
             float gab = talking ? Au.Gab : -1; open = gab >= 0 ? U.Damp(open, gab, 30, dt) : U.Damp(open, talk ? .35f + .65f * Mathf.Abs(Mathf.Sin(t * 11.7f) * Mathf.Sin(t * 5.1f + 1)) : 0, 22, dt); if (mouth) mouth.localScale = new Vector3(1, 1, 1) + (Vector3)(Quaternion.Inverse(j["mouth"].w0) * Vector3.up).Abs() * open * 1.5f; Rot("jaw", open * 9);
             blink -= dt; if (blink < -.1f) blink = UnityEngine.Random.Range(1.6f, 5); if (eyes) eyes.localScale = blink < 0 ? Vector3.one - (Quaternion.Inverse(j["eyes"].w0) * Vector3.up).Abs() * .86f : Vector3.one;
         }
-        void Tumble(float dt)
+        /// Whatever he was in the middle of, he is standing up now.
+        public void Settle() { ragdoll = false; if (model) model.localRotation = Quaternion.identity; }
+        internal void Tumble(float dt)
         {
             tumT += dt; vel += Vector3.down * 16 * dt; var p = transform.position + vel * dt; float f = Floor(p) + .15f; if (p.y < f && vel.y < 0) { p.y = f; if (vel.y < -4) Au.At("thud", p, .6f); vel = new Vector3(vel.x * .6f, -vel.y * .32f, vel.z * .6f); } transform.position = p; float sp = vel.magnitude; if (sp > .7f) model.Rotate(sp * 70 * dt, 40 * dt * sp, 0, Space.Self); Rot("armU_L", -150 + Mathf.Sin(tumT * 17) * 40); Rot("armU_R", -150 + Mathf.Cos(tumT * 15) * 40); Rot("legU_L", Mathf.Sin(tumT * 13) * 50); Rot("legU_R", Mathf.Cos(tumT * 14) * 50);
             if (tumT > 1.6f && sp < 1.2f || tumT > 6) { model.localRotation = Quaternion.Slerp(model.localRotation, Quaternion.identity, dt * 6); if (Quaternion.Angle(model.localRotation, Quaternion.identity) < 4) { model.localRotation = Quaternion.identity; ragdoll = false; transform.position = new Vector3(p.x, f - .15f, p.z); getUp?.Invoke(); } }
@@ -108,9 +111,9 @@ namespace JoesTowing
             U.SetLayer(g: gameObject, Lay.Person); if (id == "cow") { var b = gameObject.AddComponent<CapsuleCollider>(); b.direction = 2; b.height = 2.3f; b.radius = .45f; b.center = new Vector3(0, 1, 0); b.isTrigger = true; }
         }
         void OnDestroy() { all.Remove(this); Destroy(mat); }
-        public void Scare(Vector3 from, float amt = 1) { scare = Mathf.Max(scare, amt * 3); var d = (transform.position - from).Flat().normalized; goal = transform.position + d * 10 + UnityEngine.Random.insideUnitSphere.Flat() * 2; if (UnityEngine.Random.value < .4f) Noise(); }
+        public void Scare(Vector3 from, float amt = 1) { scare = Mathf.Max(scare, amt * 3); var d = (transform.position - from).Flat().normalized; goal = transform.position + d * 10 + UnityEngine.Random.insideUnitSphere.Flat() * 2; if (Time.time > shout) { shout = Time.time + UnityEngine.Random.Range(1.2f, 3.2f); if (UnityEngine.Random.value < .6f) Noise(); } } float shout;
         public void Noise() { Au.At(id == "cow" ? "moo" : id == "dog" ? "bark" : "goose", transform.position, .8f); noise = UnityEngine.Random.Range(5, 18); }
-        public void Fling(Vector3 v) { if (air > 0) return; fling = v * .6f + Vector3.up * (4 + v.magnitude * .2f); air = .01f; Noise(); Au.At("boing", transform.position); }
+        public bool Fling(Vector3 v) { if (air > 0) return false; fling = v * .6f + Vector3.up * (4 + v.magnitude * .2f); air = .01f; Noise(); Au.At("boing", transform.position); return true; }
         void Update()
         {
             float dt = Time.deltaTime; if (dt <= 0) return; if (air > 0) { air += dt; fling += Vector3.down * 14 * dt; var q = transform.position + fling * dt; float fl = Person.Floor(q); if (q.y < fl && fling.y < 0) { q.y = fl; air = 0; Au.At("thud", q); transform.rotation = Quaternion.Euler(0, transform.eulerAngles.y, 0); } else transform.Rotate(260 * dt, 90 * dt, 0); transform.position = q; return; }

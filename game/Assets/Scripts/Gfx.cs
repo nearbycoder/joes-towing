@@ -34,11 +34,11 @@ namespace JoesTowing
         public static bool NoChip { get { string g = SystemInfo.graphicsDeviceName.ToLowerInvariant(); return g.Contains("swiftshader") || g.Contains("llvmpipe") || g.Contains("basic render") || g.Contains("software"); } }
         static int start = -1; public static int Start0 { get { if (start >= 0) return start; int c = Chip(); if (Web) c = Mathf.Min(c, SystemInfo.processorCount <= 4 ? 1 : 2); else if (Application.isMobilePlatform) c = 1; else if (SystemInfo.processorCount < 6 || SystemInfo.graphicsMemorySize < 3000) c = Mathf.Min(c, 1); return start = c; } }
 #if UNITY_WEBGL && !UNITY_EDITOR
-        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void JoeDpr(float x);
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void JoeDpr(float x); [System.Runtime.InteropServices.DllImport("__Internal")] static extern float JoeEdge(int s); public static float Edge(int s) => JoeEdge(s);
 #else
-        static void JoeDpr(float x) { }
+        static void JoeDpr(float x) { } public static float Edge(int s) => s == 0 ? Screen.safeArea.xMin / Screen.width : 1 - Screen.safeArea.xMax / Screen.width;
 #endif
-        public static void Make(GameObject g) { I = g.AddComponent<Gfx>(); g.AddComponent<Lite>(); g.AddComponent<Glow>(); g.AddComponent<Grass>(); Set(Save.D.gfx < 0 ? Mathf.Clamp(Save.D.gfxAuto < 0 ? Start0 : Save.D.gfxAuto, 0, 4) : Save.D.gfx); }
+        public static void Make(GameObject g) { I = g.AddComponent<Gfx>(); g.AddComponent<Lite>(); g.AddComponent<Glow>(); g.AddComponent<Grass>(); Set(Save.D.gfx < 0 ? Mathf.Clamp(Save.D.gfxAuto < 0 ? Start0 : Save.D.gfxAuto, 0, Application.isMobilePlatform ? Start0 + 1 : 4) : Save.D.gfx); }
         /// The player picked one: it stays exactly there.
         public static void Pick(int l) { Save.D.gfx = Mathf.Clamp(l, 0, 4); auto = 1; Set(Save.D.gfx); }
         public static void AutoOn() { Save.D.gfx = -1; Save.D.gfxAuto = -1; ceiling = 4; holdUp = 12; auto = 1; Set(Start0); }
@@ -74,7 +74,7 @@ namespace JoesTowing
                 slow = 0; if (fine0 > 0 && Time.unscaledTime - fine0 < 14) { holdUp = Mathf.Min(240, holdUp * 3); if (rose) ceiling = Mathf.Max(0, level - 1); } fine0 = 0;
                 if (level > 0 && fps < lo * .6f) { auto = .92f; steps = 0; Set(Mathf.Max(0, level - (fps < lo * .35f ? 2 : 1))); Save.D.gfxAuto = level; } else if (Soften(level == 0 ? .52f : .72f)) { } else if (level > 0) { auto = Mathf.Max(auto, .92f); steps = 0; Set(level - 1); Save.D.gfxAuto = level; }
             }
-            else if (fine >= holdUp && (auto < 1 || level < Mathf.Min(Start0 + 2, ceiling) && level < (Web ? 3 : 4) && fps > 57)) { fine = 0; fine0 = Time.unscaledTime; rose = auto >= 1; if (auto < 1) { auto = Mathf.Min(1, auto + .1f); Scale(); } else { auto = .8f; Set(level + 1); Save.D.gfxAuto = level; } }
+            else if (fine >= holdUp && (auto < 1 || level < Mathf.Min(Start0 + (Application.isMobilePlatform ? 1 : 2), ceiling) && level < (Web ? 3 : 4) && fps > 57)) { fine = 0; fine0 = Time.unscaledTime; rose = auto >= 1; if (auto < 1) { auto = Mathf.Min(1, auto + .1f); Scale(); } else { auto = .8f; Set(level + 1); Save.D.gfxAuto = level; } }
         }
         static float fine0; static bool rose; static int steps; static float before, from, noHelp;
         /// Draw the picture a little softer. When two steps of that made nothing faster, the graphics chip was never the problem: put the sharpness back and leave it alone for a while.
