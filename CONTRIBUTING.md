@@ -18,6 +18,8 @@ New jokes, jobs, vehicles and fixes are welcome. Open a pull request.
 | `game/Assets/Scripts/Gfx.cs` | The graphics levels and the thing that picks one |
 | `game/Assets/Scripts/Lite.cs`, `Shaders/TowLite.hlsl` | How POTATO and LOW are drawn: light worked out per corner, almost nothing per pixel |
 | `game/Assets/Scripts/Lod.cs`, `Lib.Far` in `Core.cs` | Simpler versions of every model for far away, made while loading |
+| `game/Assets/Scripts/Env.cs`, `Shaders/TowAir.hlsl`, `TowEnv.shader` | The sky: eight photographed ones blended by the hour, and the light and reflections they give everything |
+| `game/Assets/Scripts/TowScreen.cs`, `Shaders/TowScreen.shader` | Work done on the finished picture: reflections in wet streets, contact shadows, light beams |
 | `game/Assets/Shaders/TowFull.hlsl`, `TowLite.hlsl` | How everything is painted: the full version, and the one for slow computers |
 | `game/Assets/Scripts/Glow.cs` | Lamp halos, wet street reflections, tyre marks, grass |
 | `audio/make_audio.py`, `sounds.py`, `songs.py` | The noises (synthesized, then recorded over with MOSS-SoundEffect) and the radio (ACE-Step) |

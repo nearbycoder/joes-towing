@@ -147,6 +147,8 @@ mat('hivis', '#d4f531', .4, 0, PLAIN)
 mat('reflect', '#d9dde0', .8, .5)
 mat('boot', '#6b4427', .3)
 mat('khaki', '#a8946a', .1, 0, FABRIC)
+mat('fur', '#c39b6a', .12, 0, FABRIC)
+mat('bun', '#c98f4e', .42)
 
 
 def srgb2lin(c): return c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4

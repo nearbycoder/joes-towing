@@ -204,7 +204,7 @@ def icecream():
     m.hexa([(-.88, 2.13, 1.32), (.88, 2.13, 1.32), (.88, 2.17, 1.32), (-.88, 2.17, 1.32), (-.88, 1.80, 2.22), (.88, 1.80, 2.22), (.88, 1.84, 2.22), (-.88, 1.84, 2.22)], 'glass', .01)
     m.pair(lambda s: (m.box((.02, .75, .65), (hw+.002, 1.35, 1.7), 'glass', .01), m.cyl(.11, .05, (.75, 2.61, .85), 'head', 'y', 16, .01), m.cyl(.05, .05, (.75, 2.61, 1.05), 'blinkR' if s > 0 else 'blinkL', 'y', 12), m.box((.012, 5, .30), (hw+.004, -.1, .80), 'neonpink'), m.box((.03, 1.5, .8), (hw+.004, -.9, 1.7), 'black', .01)))
     for s in (1, -1): m.text('MISTER MELTY', .34, (s*(hw+.012), -.8, 1.12), 'red', 'LilitaOne-Regular.ttf', .01, rot=(90, 0, 90*s))
-    m.cyl(.02, .75, (0, -.9, 2.85), 'woodpale', seg=16, r2=.36); [m.sphere(.38-.09*i, (0, -.9, 3.25+i*.26), c, (1, 1, .8), 16, 10) for i, c in enumerate(('cream', 'neonpink', 'leather'))]; m.sphere(.08, (0, -.9, 4.02), 'red')
+    m.cyl(.02, .75, (0, -.9, 2.85), 'bun', seg=16, r2=.36); [m.sphere(.38-.09*i, (0, -.9, 3.25+i*.26), c, (1, 1, .8), 16, 10) for i, c in enumerate(('cream', 'neonpink', 'leather'))]; m.sphere(.08, (0, -.9, 4.02), 'red')
     rear_lights(m, hw, -2.71, .9, strobes=False); bumper(m, 2.65, .46, hw, .18, .08, 'chrome', .2, False); license_plate(m, 0, -2.72, .65, 'SPRNKL', True)
     fourwheels(m, fy, ry, .88, R, .23, 'steel'); anchors(m, 2.6, -2.7, hw, 1.7, .45); m.anchor('top', (0, .6, 2.55)); return m
 
@@ -339,11 +339,11 @@ def monster():
 
 def wiener():
     m = Model('car_wiener'); R = .38; fy, ry = 1.9, -1.7
-    m.lathe([(0, -3.4), (.55, -3.3), (.86, -2.8), (.92, -1.5), (.92, 1.5), (.86, 2.8), (.55, 3.3), (0, 3.4)], 'woodpale', (0, 0, 1.0), 'y', 28); 
+    m.lathe([(0, -3.4), (.55, -3.3), (.86, -2.8), (.92, -1.5), (.92, 1.5), (.86, 2.8), (.55, 3.3), (0, 3.4)], 'bun', (0, 0, 1.0), 'y', 28); 
     m.lathe([(0, -3.95), (.30, -3.88), (.46, -3.6), (.48, -2), (.48, 2), (.46, 3.6), (.30, 3.88), (0, 3.95)], 'orange', (0, 0, 1.72), 'y', 28)
-    m.tube([(.22*math.sin(i*1.05), -3.3+i*.33, 2.20) for i in range(21)], .06, 'yellow', 8); m.box((1.5, 5.4, .5), (0, 0, .58), 'woodpale', .12, seg=2)
+    m.tube([(.22*math.sin(i*1.05), -3.3+i*.33, 2.20) for i in range(21)], .06, 'yellow', 8); m.box((1.5, 5.4, .5), (0, 0, .58), 'bun', .12, seg=2)
     m.hexa([(-.6, 1.6, 1.5), (.6, 1.6, 1.5), (.5, 2.5, 1.35), (-.5, 2.5, 1.35), (-.5, 1.65, 2.2), (.5, 1.65, 2.2), (.42, 1.95, 2.2), (-.42, 1.95, 2.2)], 'glass', .08, 3)
-    m.pair(lambda s: (m.cyl(.10, .06, (.5, 3.18, 1.0), 'head', 'y', 14), m.box((.12, .06, .1), (.5, -3.2, 1.0), 'tail', .02), fender(m, fy, R, R+.05, R+.12, .86, .3, 'woodpale', 0, 180, .02), fender(m, ry, R, R+.05, R+.12, .86, .3, 'woodpale', 0, 180, .02)))
+    m.pair(lambda s: (m.cyl(.10, .06, (.5, 3.18, 1.0), 'head', 'y', 14), m.box((.12, .06, .1), (.5, -3.2, 1.0), 'tail', .02), fender(m, fy, R, R+.05, R+.12, .86, .3, 'bun', 0, 180, .02), fender(m, ry, R, R+.05, R+.12, .86, .3, 'bun', 0, 180, .02)))
     for s in (1, -1): m.text('OSCAR MIRE', .42, (s*.925, 0, 1.02), 'red', 'LilitaOne-Regular.ttf', .05, rot=(90, 0, 90*s))
     fourwheels(m, fy, ry, .88, R, .24, 'steel'); anchors(m, 3.3, -3.3, .95, 1.3, .45); m.anchor('top', (0, 0, 2.3)); return m
 

@@ -41,7 +41,7 @@ Plug in a controller and the game switches to it, icons and all: RT and LT drive
 
 ## If it runs slowly
 
-Settings has a graphics slider with five steps, from Potato to Ultra. It says what each step does and shows your frame rate while you move it. **Keep it smooth** is on by default and turns things down by itself until the game runs well. In the browser, a computer with hardware acceleration turned off draws everything on the processor, and the start page will tell you if that's you.
+Settings has a graphics slider with five steps, from Potato to Ultra. High and Ultra have reflections, contact shadows, temporal anti-aliasing and motion blur, which you can turn off by itself. It says what each step does and shows your frame rate while you move it. **Keep it smooth** is on by default and turns things down by itself until the game runs well. In the browser, a computer with hardware acceleration turned off draws everything on the processor, and the start page will tell you if that's you.
 
 ## Build it
 
@@ -54,6 +54,7 @@ You need Unity **6000.3.29f1** (with the modules for whatever you want to build)
 ./play.sh "TEST=school"        # the robot takes the training
 ./play.sh "TEST=swing CAR=boat" # swing a boat into the crane and measure the damage
 ./blender/run.sh people.py joe # rebuild a model
+python3 assets/fetch_pbr.py && python3 blender/make_pbr.py   # fetch the scans and skies again and bake them
 (cd blender && ./run.sh posters.py joe) && python3 assets/posters.py joe   # repaint a loading screen
 python3 audio/lines.py && python audio/voice.py   # record any new dialogue (Apple silicon)
                                # songs.py and sounds.py in the same folder make the radio and the noises
@@ -63,6 +64,6 @@ Or open the `game` folder in Unity and press Play. Everything in the world is co
 
 ## License
 
-Code, models and sounds are [MIT](LICENSE). The voices are invented, not copies of anybody, and were made with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache 2.0). The songs have our own lyrics and were made with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) (MIT), and many sound effects with [MOSS-SoundEffect](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) (Apache 2.0). The fonts are under the [SIL Open Font License](game/Assets/Fonts/OFL.txt). Not affiliated with any real towing company, school bus, or hot dog. Businesses in the game are parodies.
+Code, models and sounds are [MIT](LICENSE). The voices are invented, not copies of anybody, and were made with [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache 2.0). The songs have our own lyrics and were made with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) (MIT), and many sound effects with [MOSS-SoundEffect](https://huggingface.co/OpenMOSS-Team/MOSS-SoundEffect-v2.0) (Apache 2.0). The skies and the scanned surfaces (asphalt, brick, bark, corrugated iron and so on) are from [Poly Haven](https://polyhaven.com) (CC0). The fonts are under the [SIL Open Font License](game/Assets/Fonts/OFL.txt). Not affiliated with any real towing company, school bus, or hot dog. Businesses in the game are parodies.
 
 If you see a tow truck working on the shoulder, slow down and move over.
