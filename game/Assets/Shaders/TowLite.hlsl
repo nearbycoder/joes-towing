@@ -3,13 +3,11 @@
 #define TOW_LITE
 #include "TowGrade.hlsl"
 TEXTURE2D_ARRAY(_TowLite); SAMPLER(sampler_TowLite);
-half3 _TowUp, _TowMid, _TowDown;   // light from above, the sides and the ground
-half3 Around(half3 n) { return n.y > 0 ? lerp(_TowMid, _TowUp, n.y) : lerp(_TowMid, _TowDown, -n.y); }
 float4x4 _TowLamp; half4 _TowLampCol; float4 _TowBeacon; half3 _TowBeaconCol;
 
 struct LiteV
 {
-    float4 cs : SV_POSITION; half4 alb : COLOR0; half4 gi : TEXCOORD0; half4 em : TEXCOORD1; float4 uv : TEXCOORD2; float3 lamp : TEXCOORD3; half3 fog : TEXCOORD5;
+    float4 cs : SV_POSITION; half4 alb : COLOR0; half4 gi : TEXCOORD0; half4 em : TEXCOORD1; float4 uv : TEXCOORD2; float3 lamp : TEXCOORD3; half4 fog : TEXCOORD5;
     #if defined(_MAIN_LIGHT_SHADOWS)
     float4 sh : TEXCOORD4; float2 xz : TEXCOORD6;
     #endif
@@ -24,7 +22,7 @@ LiteV vert(Attributes v)
 
     // ---- where to look in the texture
     half3 a = abs(No); float2 uv = surf == 4 || surf == 5 || surf == 13 || (a.y > a.x && a.y > a.z) ? P.xz : a.x > a.z ? P.zy : P.xy; float layer = surf; uv /= TILE[surf];
-    half3 R = reflect(-V, N); half fre = 1-saturate(dot(N, V)); half thin = fre; fre *= fre; fre *= fre; half3 env = Around(R);
+    half3 R = reflect(-V, N); half fre = 1-saturate(dot(N, V)); half thin = fre; fre *= fre; fre *= fre; half3 env = Env(R, .25);
     if (surf == 10)
     {
         uv = uv*TILE[10]/float2(15.2, 28)+floor(frac(org.xz*.13)*8)/8; half r = frac(org.x*.71+org.z*.37); em = lerp(half3(1,.72,.38), half3(.75,.9,1), step(.7, r))*_TowNight; gi += env*(.10+fre)*.9/max(.06, dot(alb, .333)); smooth = 0;
@@ -62,7 +60,7 @@ LiteV vert(Attributes v)
     #if _GLASS
     alpha = saturate(_Alpha+thin*thin*thin*.75);
     #endif
-    o.alb = half4(alb, alpha); o.gi = half4(gi, nl); o.em = half4(em, .35+.65*saturate(1.3-thin)); o.uv = float4(uv, layer, o.cs.w); o.lamp = mul(_TowLamp, float4(ws, 1)).xyz; o.fog = TowHaze(-V);
+    o.alb = half4(alb, alpha); o.gi = half4(gi, nl); o.em = half4(em, .35+.65*saturate(1.3-thin)); o.uv = float4(uv, layer, o.cs.w); o.lamp = mul(_TowLamp, float4(ws, 1)).xyz; o.fog = half4(TowHaze(-V), TowClear(ws, dist));
     #if defined(_MAIN_LIGHT_SHADOWS)
     o.sh = TransformWorldToShadowCoord(ws); o.sh.w = dist; o.xz = ws.xz;
     #endif
@@ -82,9 +80,7 @@ half4 frag(LiteV i) : SV_Target
     half3 l = i.gi.rgb+_MainLightColor.rgb*sun;
     if (_TowLampCol.a > 0) { float2 q = i.lamp.xy/max(i.lamp.z, .3); half c = saturate(1-dot(q, q)), z = saturate(1-i.lamp.z*_TowLampCol.a); l += _TowLampCol.rgb*(c*z*z*i.em.a*step(.05, i.lamp.z)); }
     half3 c = i.alb.rgb*t.rgb*l+i.em.rgb*t.a;
-    #if defined(FOG_EXP2)
-    float f = unity_FogParams.x*i.uv.w; c = lerp(i.fog, c, exp2(-f*f));
-    #endif
+    c = lerp(i.fog.rgb, c, i.fog.a);
     return half4(TowGrade(c), i.alb.a);
 }
 #endif

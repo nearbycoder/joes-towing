@@ -26,6 +26,7 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 0}
   m_RendererFeatures:
   - {fileID: 748799551869507098}
+  - {fileID: 3622757280830983952}
   m_RendererFeatureMap: 
   m_UseNativeRenderPass: 0
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -73,10 +74,23 @@ MonoBehaviour:
     AfterOpaque: 0
     Source: 1
     NormalSamples: 1
-    Intensity: 1.6
+    Intensity: 1.3
     DirectLightingStrength: 0.35
     Radius: 0.55
     Samples: 1
     BlurQuality: 0
     Falloff: 130
     SampleCount: -1
+--- !u!114 &3622757280830983952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b935effcf702243288778d54fab0462c, type: 3}
+  m_Name: TowScreen
+  m_EditorClassIdentifier: Assembly-CSharp::JoesTowing.TowScreen
+  m_Active: 1

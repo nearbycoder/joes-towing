@@ -13,11 +13,13 @@ Shader "Joe/TowWater"
             #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #pragma multi_compile_fragment _ _TOW_LITE
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #include "TowCommon.hlsl"
             #include "TowGrade.hlsl"
-            half3 _SkyTop, _SkyHor, _SunCol; float3 _SunDir; half _Clouds;
+            #if defined(_SCREEN_SPACE_OCCLUSION)
+            TEXTURE2D(_TowSsr); SAMPLER(sampler_TowSsr);
+            #endif
             struct A { float3 p : POSITION; }; struct V { float4 cs : SV_POSITION; float3 ws : TEXCOORD0; float w : TEXCOORD1; };
             V vert(A i) { V o; o.ws = TransformObjectToWorld(i.p); o.cs = TransformWorldToHClip(o.ws); o.w = o.cs.w; return o; }
             half H(float2 p) { return SAMPLE_TEXTURE2D(_TowCloud, sampler_TowCloud, p).r; }
@@ -30,13 +32,14 @@ Shader "Joe/TowWater"
                 s += Slope(q.yx*.083+t*float2(-.021, .017), .006)*.9*saturate(1.2-dist/160);
                 #endif
                 s *= (2.6+_TowRain*3)*saturate(1.25-dist/700); half3 N = normalize(half3(-s.x, 1, -s.y)); half3 R = reflect(d, N); R.y = abs(R.y);
-                half f = 1-saturate(dot(-d, N)); half f2 = f*f; f = .03+.97*f2*f2*f; half3 sky = lerp(_SkyHor, _SkyTop, pow(R.y, .48));
-                half sd = saturate(dot(R, _SunDir)); half3 glint = _SunCol*(pow(sd, 420)*22+pow(sd, 40)*.55)*(1-_Clouds*.85);
+                half f = 1-saturate(dot(-d, N)); half f2 = f*f; f = .03+.97*f2*f2*f; half3 sky = Env(R, saturate(.08+dist*.0006));
+                #if defined(_SCREEN_SPACE_OCCLUSION)
+                half4 ssr = SAMPLE_TEXTURE2D_LOD(_TowSsr, sampler_TowSsr, GetNormalizedScreenSpaceUV(i.cs)+N.xz*float2(.10, .22), 0); sky = sky*(1-ssr.a)+ssr.rgb;
+                #endif
+                half sd = saturate(dot(R, _SunDir.xyz)); half3 glint = _SunCol*(pow(sd, 420)*22+pow(sd, 40)*.55)*(1-_Clouds*.85);
                 half shade = CloudShade(q); half3 body = half3(.060,.072,.050)*(_SkyHor*1.1+_MainLightColor.rgb*saturate(_MainLightPosition.y)*.9*shade);
                 half3 c = lerp(body, sky*.92, f)+glint*shade;
-                #if defined(FOG_EXP2)
-                float g = unity_FogParams.x*i.w; c = lerp(TowHaze(d), c, exp2(-g*g));
-                #endif
+                c = lerp(TowHaze(d), c, TowClear(i.ws, dist));
                 #if _TOW_LITE
                 c = TowGrade(c);
                 #endif
@@ -63,7 +66,7 @@ Shader "Joe/TowWater"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             float4 vert(float3 p : POSITION) : SV_POSITION { return TransformObjectToHClip(p); }
-            half4 frag(float4 p : SV_POSITION) : SV_Target { return half4(0, 1, 0, 0); }
+            half4 frag(float4 p : SV_POSITION) : SV_Target { return half4(0, 1, 0, .93); }
             ENDHLSL
         }
     }

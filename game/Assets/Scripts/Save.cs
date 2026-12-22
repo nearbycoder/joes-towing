@@ -10,7 +10,7 @@ namespace JoesTowing
     public class SaveData
     {
         public int version = 1; public long money = 85, earned; public int xp, station, story, day = 1, jobs, crashes, garys, snaps, flips, hydrants, honks, tows, beat, lost, chads, daily, clean, cleanBest; public float hour = 7.5f, meters, time; public string truck = "truck_regret"; public List<OwnedTruck> trucks = new() { new OwnedTruck { id = "truck_regret" } }; public List<string> yard = new(), flags = new(); public List<int> hubcaps = new(); public List<Hire> crew = new();
-        public float sens = 1, sfx = .9f, music = .55f, voice = .9f; public bool invert, mph = true, christmas; public int quality = -1, gfx = -1, gfxAuto = -1; public int keys = -1; public bool fps120, showFps; public List<string> seen = new();
+        public bool blur = true; public float sens = 1, sfx = .9f, music = .55f, voice = .9f; public bool invert, mph = true, christmas; public int quality = -1, gfx = -1, gfxAuto = -1; public int keys = -1; public bool fps120, showFps; public List<string> seen = new();
     }
     /// One save slot, stored as JSON in PlayerPrefs so it works everywhere, browsers included.
     public static class Save

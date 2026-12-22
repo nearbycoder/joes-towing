@@ -11,20 +11,20 @@ half  _InstTint;  // 1 = pick paint from the object position (houses, warehouses
 half  _Alpha;
 CBUFFER_END
 
-TEXTURE2D_ARRAY(_TowDetail); SAMPLER(sampler_TowDetail);
+TEXTURE2D_ARRAY(_TowColor); SAMPLER(sampler_TowColor); TEXTURE2D_ARRAY(_TowSurface); SAMPLER(sampler_TowSurface);   // scanned materials, see blender/make_pbr.py
+TEXTURE2D(_TowNoise); SAMPLER(sampler_TowNoise);
 half _TowWet, _TowNight, _TowSnow, _TowRain;
 
-TEXTURE2D(_TowCloud); SAMPLER(sampler_TowCloud);
+#include "TowAir.hlsl"
 half4 _TowShade;   // shadows of the clouds: how dark, how much of the sky, where they are now
 half CloudShade(float2 xz) { return 1-_TowShade.x*smoothstep(_TowShade.y, _TowShade.y+.20, SAMPLE_TEXTURE2D(_TowCloud, sampler_TowCloud, xz*.0011+_TowShade.zw).r); }
-half3 _TowHazeCol;  // the air glows on the side where the sun is
-half3 TowHaze(float3 away) { half k = saturate(dot(away, _MainLightPosition.xyz)*.5+.5); k *= k; k *= k; return unity_FogColor.rgb+_TowHazeCol*k*k; }
+half3 _TowUp, _TowMid, _TowDown;   // light from above, the sides and the ground, for whoever does not need more than that
 
 float Hash31(float3 p) { p = frac(p*float3(.1031, .1030, .0973)); p += dot(p, p.yzx+33.33); return frac((p.x+p.y)*p.z); }
 float Hash21(float2 p) { return Hash31(float3(p, 7.13)); }
 
-static const half TILE[16] = { 3, 3, 1.6, 5, 5, 7, 1.7, 2.2, 2.0, 3, 3, 2.2, 1.6, 6, .28, 1.6 };
-static const half BUMP[16] = { .4, .05, 1, .8, 1, 1, 1, 1, 1, 1, 0, 1, .7, 1, .8, 1 };
+static const half TILE[16] = { 3, 3, 2.6, 3.2, 2.6, 2.8, 2.4, 3.0, 1.3, 2.4, 3, 2.2, 2.2, 3.0, .30, 1.2 };
+static const half BUMP[16] = { .4, .05, 1.1, 1, 1, 1, 1, 1.1, 1, 1.1, 0, 1, .8, 1, .6, 1.2 };
 static const half3 HOUSE[8] = { half3(.86,.84,.78), half3(.50,.60,.66), half3(.62,.66,.52), half3(.74,.60,.44), half3(.58,.36,.30), half3(.80,.76,.62), half3(.42,.48,.56), half3(.72,.72,.74) };
 
 static const half3 CARS[10] = { half3(.80,.80,.78), half3(.035,.035,.04), half3(.36,.37,.38), half3(.13,.14,.15), half3(.32,.03,.03), half3(.05,.11,.27), half3(.50,.45,.36), half3(.06,.15,.09), half3(.62,.63,.64), half3(.28,.13,.06) };

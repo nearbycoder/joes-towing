@@ -48,9 +48,13 @@ class ModelImport : AssetPostprocessor
     void OnPreprocessTexture()
     {
         var t = (TextureImporter)assetImporter;
-        if (assetPath.EndsWith("Detail.png"))
+        void On(int px, TextureImporterFormat desk, TextureImporterFormat web, TextureImporterFormat phone)
         {
-            t.textureShape = TextureImporterShape.Texture2DArray; t.sRGBTexture = false; t.mipmapEnabled = true; t.wrapMode = TextureWrapMode.Repeat; t.anisoLevel = 6; t.alphaSource = TextureImporterAlphaSource.FromInput; t.alphaIsTransparency = false; t.maxTextureSize = 2048; t.streamingMipmaps = false; t.textureCompression = TextureImporterCompression.Uncompressed; t.filterMode = FilterMode.Trilinear;
+            foreach (var (n, f, s) in new[] { ("Standalone", desk, px), ("WebGL", web, px / 2), ("Android", phone, px / 2), ("iPhone", phone, px / 2) }) t.SetPlatformTextureSettings(new TextureImporterPlatformSettings { name = n, overridden = true, maxTextureSize = s, format = f, compressionQuality = 50 });
+        }
+        if (assetPath.Contains("/Resources/Pbr/"))
+        {
+            t.textureShape = TextureImporterShape.Texture2DArray; t.sRGBTexture = false; t.mipmapEnabled = true; t.wrapMode = TextureWrapMode.Repeat; t.anisoLevel = 6; t.alphaSource = TextureImporterAlphaSource.None; t.maxTextureSize = 4096; t.streamingMipmaps = false; t.filterMode = FilterMode.Trilinear; On(4096, TextureImporterFormat.BC7, TextureImporterFormat.BC7, TextureImporterFormat.ASTC_5x5);
             var s = new TextureImporterSettings(); t.ReadTextureSettings(s); s.flipbookColumns = 4; s.flipbookRows = 4; s.textureShape = TextureImporterShape.Texture2DArray; t.SetTextureSettings(s);
         }
         else if (assetPath.EndsWith("Lite.png"))
@@ -58,6 +62,8 @@ class ModelImport : AssetPostprocessor
             t.textureShape = TextureImporterShape.Texture2DArray; t.sRGBTexture = false; t.mipmapEnabled = true; t.wrapMode = TextureWrapMode.Repeat; t.anisoLevel = 2; t.alphaSource = TextureImporterAlphaSource.FromInput; t.alphaIsTransparency = false; t.maxTextureSize = 2048; t.npotScale = TextureImporterNPOTScale.None; t.textureCompression = TextureImporterCompression.Uncompressed; t.filterMode = FilterMode.Trilinear;
             var s = new TextureImporterSettings(); t.ReadTextureSettings(s); s.flipbookColumns = 4; s.flipbookRows = 5; s.textureShape = TextureImporterShape.Texture2DArray; t.SetTextureSettings(s);
         }
+        else if (assetPath.EndsWith("Sky.hdr")) { t.textureType = TextureImporterType.Default; t.sRGBTexture = false; t.mipmapEnabled = false; t.isReadable = false; t.wrapModeU = TextureWrapMode.Repeat; t.wrapModeV = TextureWrapMode.Clamp; t.npotScale = TextureImporterNPOTScale.None; t.filterMode = FilterMode.Bilinear; t.maxTextureSize = 2048; On(2048, TextureImporterFormat.BC6H, TextureImporterFormat.RGB9E5, TextureImporterFormat.RGB9E5); }
+        else if (assetPath.EndsWith("Noise.png")) { t.textureType = TextureImporterType.Default; t.sRGBTexture = false; t.mipmapEnabled = true; t.isReadable = false; t.wrapMode = TextureWrapMode.Repeat; t.textureCompression = TextureImporterCompression.Uncompressed; t.filterMode = FilterMode.Trilinear; t.alphaSource = TextureImporterAlphaSource.None; }
         else if (assetPath.EndsWith("Leaves.png") || assetPath.EndsWith("Clouds.png")) { t.textureType = TextureImporterType.Default; t.sRGBTexture = false; t.mipmapEnabled = true; t.isReadable = false; t.wrapMode = TextureWrapMode.Repeat; t.anisoLevel = 1; t.npotScale = TextureImporterNPOTScale.None; t.textureCompression = TextureImporterCompression.Uncompressed; t.filterMode = FilterMode.Trilinear; t.alphaSource = TextureImporterAlphaSource.None; }
         else if (assetPath.Contains("/Resources/Load/")) { t.textureType = TextureImporterType.Default; t.mipmapEnabled = false; t.isReadable = false; t.alphaIsTransparency = assetPath.EndsWith("_fg.png"); t.alphaSource = assetPath.EndsWith("_fg.png") ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None; t.npotScale = TextureImporterNPOTScale.None; t.wrapMode = TextureWrapMode.Clamp; t.maxTextureSize = 2048; t.textureCompression = TextureImporterCompression.CompressedHQ; }
         else if (assetPath.Contains("/Portraits/") || assetPath.Contains("/Art/")) { t.textureType = TextureImporterType.Sprite; t.spriteImportMode = SpriteImportMode.Single; t.mipmapEnabled = true; t.alphaIsTransparency = true; }

@@ -26,4 +26,4 @@ ru = sm(fbm(2., 2, 200, 31), .52, .66); L.append(pack(ru*.05+fine*.03, F-ru*.24+
 wv = np.sin(X*2*np.pi*64)*np.sin(Y*2*np.pi*64); L.append(pack(wv*.02+.02*mid, F+wv*.06+(mid-.5)*.10, F, 1)); bk = fbm(1.3, 4, 256, 51); bk = (bk+np.roll(bk, 40, 0)+np.roll(bk, 90, 0))/3; g = np.sin(X*2*np.pi*12+(bk-.5)*18); L.append(pack(g*.05+bk*.1, F+g*.14+(bk-.5)*.4, F))
 W = np.zeros((N*4, N*4, 4))
 for i, l in enumerate(L): W[(i//4)*N:(i//4+1)*N, (i % 4)*N:(i % 4+1)*N] = l
-Image.fromarray((W*255).astype('uint8'), 'RGBA').save(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'game', 'Assets', 'Art', 'Detail.png'))
+O = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'builds', 'pbr'); os.makedirs(O, exist_ok=True); Image.fromarray((W*255).astype('uint8'), 'RGBA').save(os.path.join(O, 'detail.png'))   # make_pbr.py takes the patterns nobody can scan from here

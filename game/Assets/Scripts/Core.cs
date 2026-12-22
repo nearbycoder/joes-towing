@@ -54,8 +54,11 @@ namespace JoesTowing
             Material M(string n) => Resources.Load<Material>("Mats/" + n);
             world = M("World"); house = M("House"); leaf = M("Leaf"); ground = M("Ground"); parked = new Material(house) { enableInstancing = true }; parked.SetFloat("_InstTint", 2); glass = M("Glass"); water = M("Water"); fx = M("Fx"); fxAdd = M("FxAdd"); sky = M("Sky"); text = M("Text");
             fat = Resources.Load<GameRefs>("GameRefs").fat; slim = Resources.Load<GameRefs>("GameRefs").slim; bold = Resources.Load<GameRefs>("GameRefs").bold;
-            var gr = Resources.Load<GameRefs>("GameRefs"); Shader.SetGlobalTexture("_TowDetail", gr.detail); Shader.SetGlobalTexture("_TowLite", gr.lite); Shader.SetGlobalTexture("_TowLeaf", gr.leaf); Shader.SetGlobalTexture("_TowCloud", gr.cloud); Shader.SetGlobalVector("_TowTone", new Vector4(1.25f, 1.25f, 1.25f, 1.12f));
+            var gr = Resources.Load<GameRefs>("GameRefs"); Shader.SetGlobalTexture("_TowNoise", gr.noise); Shader.SetGlobalTexture("_TowSky", gr.sky); Shader.SetGlobalTexture("_TowLite", gr.lite); Shader.SetGlobalTexture("_TowLeaf", gr.leaf); Shader.SetGlobalTexture("_TowCloud", gr.cloud); Shader.SetGlobalVector("_TowTone", new Vector4(1.25f, 1.25f, 1.25f, 1.12f));
         }
+        static bool pbr;
+        /// The scanned materials are big. Computers that never use them never load them.
+        public static void Fancy() { if (pbr) return; pbr = true; Shader.SetGlobalTexture("_TowColor", Resources.Load<Texture2DArray>("Pbr/Color")); Shader.SetGlobalTexture("_TowSurface", Resources.Load<Texture2DArray>("Pbr/Surface")); }
         /// Unpacks people, cars, sounds and faces one at a time while nobody is driving yet. Doing it when the first cow walks on would cost a visible hiccup.
         public static bool stocked; public static System.Collections.IEnumerator Stock()
         {

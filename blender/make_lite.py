@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pictures of things the good graphics levels calculate for every pixel, so the cheap ones only have to look them up.
-Lite.png    4x5 layers of 256: rgb = colour multiplier (.5 = neutral), a = how much a lamp shows. 0-15 as in Detail.png, 10 = curtain wall, 16 = rooms in houses, 17 = shops.
+Lite.png    4x5 layers of 256: rgb = colour multiplier (.5 = neutral), a = how much a lamp shows. 0-15 as in Color.jpg, 10 = curtain wall, 16 = rooms in houses, 17 = shops.
 Leaves.png  8 sprays of leaves, r = inside a leaf above .5, g = which leaf.   Clouds.png  tileable cloud noise."""
 import numpy as np, os
 from PIL import Image
@@ -44,12 +44,12 @@ def tower():
     n = 512; Y, X = np.mgrid[0:n, 0:n]; cx, cy = X/n*8, (1-(Y+.5)/n)*8; ix, iy = np.floor(cx), np.floor(cy); fx, fy = cx-ix, cy-iy; R = np.random.default_rng(4).random((8, 8)); r = R[iy.astype(int), ix.astype(int)]
     pane = (fx > .07) & (fx < .93) & (fy > .12) & (fy < .95); blind = (fy >= 1-r*.55)*1.; m = .5*(.7+.6*r)*(1+blind*.75); m = np.where(pane, m, .66); lit = (r > .60)*(.85-blind*.45)*(.25+.75*frac(r*17))*np.where(fy > .35, 1, .55)*pane; W = np.stack([m, m, m, lit], -1); return W.reshape(256, 2, 256, 2, 4).mean((1, 3))
 
-D = np.asarray(Image.open(os.path.join(ART, 'Detail.png'))).astype(float)/255; L = []
+C = np.asarray(Image.open(os.path.join(ART, '..', 'Resources', 'Pbr', 'Color.jpg'))).astype(float)/255; D = np.asarray(Image.open(os.path.join(ART, '..', 'Resources', 'Pbr', 'Surface.jpg'))).astype(float)/255; L = []
+def small(a): return a.reshape(256, 4, 256, 4, -1).mean((1, 3))
 for i in range(16):
-    b = D[(i//4)*512:(i//4+1)*512, (i % 4)*512:(i % 4+1)*512]; g = b[..., 2].reshape(256, 2, 256, 2).mean((1, 3)); ny = b[..., 1].reshape(256, 2, 256, 2).mean((1, 3))-.5
+    q = np.s_[i//4*1024:i//4*1024+1024, i % 4*1024:i % 4*1024+1024]; g = small(C[q]**2*2); n = small(D[q])-.5
     if i == 1: g = g*0+.5
-    g = g+ny*{2: .30, 6: .35, 7: .35, 8: .0, 9: .35}.get(i, .12); L.append(np.stack([g, g, g, g*0+1], -1))    # a little of the bumps, painted on
-L[8] = L[8]+np.append(np.repeat((D[1024:1536, 0:512, 0].reshape(256, 2, 256, 2).mean((1, 3))-.5)[..., None]*.30, 3, -1), np.zeros((256, 256, 1)), -1)
+    g = .5+(g-.5)*1.0+n[..., 1:2]*{2: .30, 6: .35, 7: .35, 8: .15, 9: .35}.get(i, .12)+n[..., :1]*{8: .30}.get(i, 0); L.append(np.concatenate([g, g[..., :1]*0+1], -1))    # a little of the bumps, painted on
 L[10] = tower(); L += [rooms(False), rooms(True), L[0], L[0]]; W = np.zeros((1280, 1024, 4))
 for i, l in enumerate(L): W[i//4*256:i//4*256+256, i % 4*256:i % 4*256+256] = l
 save(W, 'Lite.png')

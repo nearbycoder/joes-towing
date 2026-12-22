@@ -1,24 +1,25 @@
 // The world with everything on. Same rule as TowLite: whatever can be decided once per corner is decided there.
-// A pixel does one look at the detail texture, one at the clouds, one at the shadow map if the sun can reach it at all,
-// and one at the reflections if there is enough gloss to see any. The rest only happens where it is needed.
+// A pixel looks at the scanned material (colour, then bumps and roughness), at the clouds, at the shadow map if the sun can reach it at all,
+// and at the photographed sky for its reflections. On the best levels also at what TowScreen worked out: contact shadows and what is on screen anyway.
 #ifndef TOW_FULL
 #define TOW_FULL
-half3 _TowUp, _TowMid, _TowDown;   // light from above, the sides and the ground
-half3 Around(half3 n) { return n.y > 0 ? lerp(_TowMid, _TowUp, n.y) : lerp(_TowMid, _TowDown, -n.y); }
-half3 _SkyTop, _SkyHor, _SkyGround;
-// What a shiny thing sees: the sky as it is right now, the ground, and between them the buildings going by. No reflection picture needed, so there is none to draw.
+#if defined(_SCREEN_SPACE_OCCLUSION)
+TEXTURE2D(_TowSsr); SAMPLER(sampler_TowSsr); TEXTURE2D(_TowTouch); SAMPLER(sampler_TowTouch);
+#endif
+// What a shiny thing sees: the sky as it is right now, the ground, and between them the buildings going by.
 half3 Shine(half3 R, half rough, float3 ws)
 {
-    half b = .03+rough*.8, y = R.y; half3 c = lerp(_SkyHor, _SkyTop, sqrt(saturate(y+b*.3)))+_TowNight*lerp(half3(.20,.21,.30), half3(.035,.06,.14), sqrt(saturate(y))); half town = saturate(1-rough*1.8);
+    half b = .03+rough*.8, y = R.y; half3 c = Env(R, rough)+_TowNight*lerp(half3(.10,.10,.14), half3(.015,.025,.055), sqrt(saturate(y))); half town = saturate(1-rough*1.8);
     [branch] if (town > 0 && y < .5)
     {
         float u = R.x/(abs(R.x)+abs(R.z)+.001)*(R.z > 0 ? 7 : -7)+(ws.x+ws.z)*.035, k = floor(u), f = u-k; half h = lerp(.05, .36, Hash21(float2(k, 3))), e = saturate(min(f, 1-f)*(.5/b)+.3), wall = smoothstep(h+b, h-b*.5, y)*e*town, r = Hash21(float2(k, 9));
         half lit = step(.55, Hash21(floor(float2(u*7, y*42))))*_TowNight*saturate(1-rough*5)*step(.02, y); c = lerp(c, _TowMid*lerp(half3(.62,.40,.30), half3(.62,.62,.60), r)+half3(1,.66,.32)*(lit*.8+_TowNight*.05), wall*.85);
     }
-    return lerp(c, _SkyGround*.8, smoothstep(b, -b, y));
+    return c;
 }
 // Big soft patches need no fancy filtering: say which size of the picture to use and it is one cheap look.
-half Patch(float2 p, float size, half dist, int layer) { return SAMPLE_TEXTURE2D_ARRAY_LOD(_TowDetail, sampler_TowDetail, p/size, layer, max(0, log2(dist*4/size))).b; }
+half3 Patches(float2 p, float size, half dist) { return SAMPLE_TEXTURE2D_LOD(_TowNoise, sampler_TowNoise, p/size, max(0, log2(dist*4/size))).rgb; }
+#define Patch(p, size, dist, layer) Patches(p, size, dist)[layer == 3 ? 0 : layer == 13 ? 1 : 2]
 
 // Nothing here is "nointerpolation": Windows browsers emulate that with a geometry shader, for every triangle in town.
 struct Varyings
@@ -55,7 +56,7 @@ half4 frag(Varyings i) : SV_Target
 {
     int surf = (int)(i.n.w+.5), code = (int)(i.t.w+.5); half3 albedo = i.col.rgb, emis = 0, Ng = normalize(i.n.xyz), N = Ng; half smooth = i.uv.z, metal = i.uv.w; float3 toCam = _WorldSpaceCameraPos-i.ws.xyz; half dist = length(toCam); half3 V = toCam/max(dist, .01); float2 uv = i.uv.xy; float3 P = i.x.xyz; float tt = _Time.y;
     half3 sun = _MainLightColor.rgb, L = _MainLightPosition.xyz; bool room = code == 11 || code == 12;
-    half4 d = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, uv/TILE[surf], surf);
+    float2 tuv = uv/TILE[surf]; half3 dc = SAMPLE_TEXTURE2D_ARRAY(_TowColor, sampler_TowColor, tuv, surf).rgb; dc *= dc*4;
     #if _TOW_LEAF
     half2 ls = LeafSpray(i.x.xy);
     #endif
@@ -73,19 +74,23 @@ half4 frag(Varyings i) : SV_Target
     }
     else
     {
-        half k = surf == 1 ? 0 : 1, fade = saturate(1.15-dist/260);
-        albedo *= lerp(1, d.b*2, k*lerp(.45, 1, fade)); smooth = saturate(smooth+(d.a-.5)*1.2*k);
-        half2 nxy = (d.xy*2-1)*(BUMP[surf]*fade*.9*(surf == 4 || surf == 3 ? 1-.75*_TowWet : 1));
+        half k = surf == 1 ? 0 : 1, fade = saturate(1.15-dist/260); half3 ds = half3(.5,.5,.5); [branch] if (fade > 0 && surf != 1) ds = SAMPLE_TEXTURE2D_ARRAY(_TowSurface, sampler_TowSurface, tuv, surf).rgb;
+        albedo *= lerp(half3(1,1,1), dc, k*lerp(.45, 1, fade)); smooth = saturate(smooth-(ds.b-.5)*1.5*k);
+        half2 nxy = (ds.xy*2-1)*(BUMP[surf]*fade*(surf == 4 || surf == 3 ? 1-.75*_TowWet : 1));
         [branch] if (surf == 11)
         {   // ragged leafy edges
             #if _TOW_LEAF
             if (code == 15) { clip(ls.x-.5); albedo *= lerp(.72, 1.25, ls.y); smooth = .34; } else if (dist < 170) clip(saturate(i.x.z)-(1.05-Patch(uv, 1.35, dist*.12, 11)*1.15)*.62*saturate(1.3-dist/170));
             #endif
-            half s = saturate(dot(-V, L)); emis += albedo*sun*(s*s*s*.22);
+            half s = saturate(dot(-V, L)); emis += albedo*sun*(s*s*s*.32);
         }
         else if (surf == 5 || surf == 13)
-        {   // break up tiling on big ground areas
+        {   // no two lawns are the same
             albedo *= lerp(.55, 1.25, Patch(i.ws.xz, 61, dist, 3)); albedo = lerp(albedo, albedo*half3(1.30,1.02,.66), saturate((Patch(i.ws.zx, 173, dist, 13)-.42)*2.4));
+        }
+        else if (surf == 4 || surf == 3 && i.b.w < .5)
+        {   // where the oil dripped and the sun bleached it
+            half3 q = Patches(i.ws.xz, 34, dist); half o = lerp(.80, 1.18, q.r)*lerp(.90, 1.08, q.g); albedo *= o; smooth = saturate(smooth+(1-o)*.35);
         }
         else if (i.b.w > .5 && dist < 200)
         {   // grime: splash-back at the bottom, streaks from the top
@@ -115,11 +120,11 @@ half4 frag(Varyings i) : SV_Target
     [branch] if (_TowWet > .01)
     {
         half up = saturate(N.y*1.4-.3), geoUp = saturate(Ng.y*1.6-.6), pud = Patch(i.ws.xz, 23, dist*.5, 13); bool hard = surf == 4 || surf == 3 || surf == 0;
-        half w = _TowWet*(.35+.65*up)*(hard ? lerp(.55, 1, smoothstep(.42, .62, pud)) : 1); albedo *= lerp(1, hard ? .50 : .72, w*(surf == 1 ? 0 : 1)); smooth = lerp(smooth, max(smooth, hard ? .62 : .45), w);
+        half w = _TowWet*(.35+.65*up)*(hard ? lerp(.55, 1, smoothstep(.42, .62, pud)) : 1); albedo *= lerp(1, hard ? .50 : .72, w*(surf == 1 ? 0 : 1)); smooth = lerp(smooth, max(smooth, hard ? .76 : .5), w);
         if ((surf == 4 || surf == 3) && geoUp > 0)
         {
-            half p = smoothstep(.57, .64, pud)*geoUp*_TowWet; half3 fl = half3(0,1,0);
-            if (dist < 35) { float2 q = i.ws.xz*2.2; float2 c = floor(q); float2 f = frac(q)-.5; float h = Hash21(c); float ph = frac(tt*1.3+h); float rr = length(f+(h-.5)*.4); half rip = sin((rr-ph*.6)*42)*smoothstep(.12, 0, abs(rr-ph*.6))*(1-ph)*_TowRain*saturate(1-dist/35); fl = normalize(half3(f.x*rip*.6, 1, f.y*rip*.6)); }
+            half p = smoothstep(.52, .60, pud)*geoUp*_TowWet; half3 fl = half3(0,1,0);
+            if (dist < 35 && _TowRain > .02) { float2 q = i.ws.xz*2.2; float2 c = floor(q); float2 f = frac(q)-.5; float h = Hash21(c); float ph = frac(tt*1.3+h); float rr = length(f+(h-.5)*.4); half rip = sin((rr-ph*.6)*42)*smoothstep(.12, 0, abs(rr-ph*.6))*(1-ph)*_TowRain*saturate(1-dist/35); fl = normalize(half3(f.x*rip*.6, 1, f.y*rip*.6)); }
             N = normalize(lerp(N, fl, p*.93)); smooth = lerp(smooth, .955, p); albedo *= lerp(1, .62, p);
         }
     }
@@ -132,11 +137,19 @@ half4 frag(Varyings i) : SV_Target
 
     // ---- light: the sky all around, the sun, whatever lamps there are
     half cloud = CloudShade(i.ws.xz); albedo = saturate(albedo*cloud); Stuff s; half pr = 1-smooth, ref = lerp(.04, 1, metal), nv = saturate(dot(N, V)), fr = 1-nv; fr *= fr; fr *= fr; s.diff = albedo*(1-ref); s.spec = lerp(half3(.04,.04,.04), albedo, metal); s.rough = max(pr*pr, .0079); s.r2 = s.rough*s.rough; s.norm = s.rough*4+2;
-    half3 R = reflect(-V, N), env; env = Around(R); [branch] if (smooth > .22) env = lerp(env, Shine(R, pr, i.ws.xyz), saturate((smooth-.22)*4));
-    half3 gi = s.diff*Around(N)+env*lerp(s.spec, saturate(smooth+ref), fr)/(s.r2+1), dir = 0; half nl = dot(N, L), shade = 1;
+    // bumps smaller than a pixel still scatter light: what the normal does between neighbours goes into the roughness, so nothing sparkles
+    half3 dnx = ddx(N), dny = ddy(N); s.r2 = min(1, s.r2+min(.18, .5*(dot(dnx, dnx)+dot(dny, dny)))); s.rough = sqrt(s.r2); s.norm = s.rough*4+2; pr = sqrt(s.rough);
+    half3 R = reflect(-V, N), env = Shine(R, pr, i.ws.xyz); half nl = dot(N, L), shade = 1, occ = 1; half3 dir = 0;
     #if defined(_SCREEN_SPACE_OCCLUSION)
-    AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(GetNormalizedScreenSpaceUV(i.cs)); gi *= ao.indirectAmbientOcclusion; shade = ao.directAmbientOcclusion;
+    float2 suv = GetNormalizedScreenSpaceUV(i.cs); AmbientOcclusionFactor ao = GetScreenSpaceAmbientOcclusion(suv); occ = ao.indirectAmbientOcclusion; shade = ao.directAmbientOcclusion*SAMPLE_TEXTURE2D_LOD(_TowTouch, sampler_TowTouch, suv, 0).r;
+    half4 ssr = 0;
+    #if !_GLASS
+    [branch] if (smooth > .4 && dist < 140) { float2 bend = (mul((float3x3)UNITY_MATRIX_V, N-Ng).xy)*float2(.05, -.05); ssr = SAMPLE_TEXTURE2D_LOD(_TowSsr, sampler_TowSsr, suv+bend, 0); env = env*(1-ssr.a)+ssr.rgb; }
     #endif
+    #endif
+    // how much of what is around a surface of this roughness throws back at this angle (Karis' fit of the real integral)
+    half4 kr = pr*half4(-1, -.0275, -.572, .022)+half4(1, .0425, 1.04, -.04); half a4 = min(kr.x*kr.x, exp2(-9.28*nv))*kr.x+kr.y; half2 ab = half2(-1.04, 1.04)*a4+kr.zw; half so = saturate(pow(abs(nv+occ), exp2(-16*pr-1))-1+occ);   /* corners do not mirror the sky */
+    half3 gi = s.diff*Around(N)*occ+env*(s.spec*ab.x+ab.y)*so;
     [branch] if (nl > 0)
     {
         #if defined(_MAIN_LIGHT_SHADOWS) || defined(_MAIN_LIGHT_SHADOWS_CASCADE)
@@ -154,16 +167,18 @@ half4 frag(Varyings i) : SV_Target
 
     [branch] if (surf == 1 && smooth > .55 && metal < .6 && dist < 90)
     {   // car paint: a wet looking clear coat with the sky in it, and little flakes that catch the sun
-        half f = 1-saturate(dot(Ng, V)); f *= f*f; c += Shine(reflect(-V, Ng), .06, i.ws.xyz)*((.03+.42*f)*saturate(1.6-dist/60));
+        half f = 1-saturate(dot(Ng, V)); f *= f*f; half3 cc = Shine(reflect(-V, Ng), .06, i.ws.xyz); half fc = .04+.96*f*(1-nv)*(1-nv);
+        #if defined(_SCREEN_SPACE_OCCLUSION)
+        half4 sr = SAMPLE_TEXTURE2D_LOD(_TowSsr, sampler_TowSsr, suv, 0); cc = cc*(1-sr.a)+sr.rgb;
+        #endif
+        fc *= saturate(1.6-dist/60)*so; c = c*(1-fc)+cc*fc;
         if (dist < 16 && nl > 0) { float3 q = floor(P*210); half3 fl = normalize(Ng+(half3(Hash31(q), Hash31(q+7), Hash31(q+19))-.5)*.55); half sp = pow(saturate(dot(fl, normalize(V+L))), 70)*saturate(1.3-dist/14); c += (albedo+.08)*sun*(sp*1.6*shade); }
     }
     half alpha = 1;
     #if _GLASS
     half g = 1-nv; alpha = saturate(_Alpha+g*g*g*.75);
     #endif
-    #if defined(FOG_EXP2)
-    float fog = unity_FogParams.x*i.ws.w; c = lerp(TowHaze(-V), c, exp2(-fog*fog));
-    #endif
+    c = lerp(TowHaze(-V), c, TowClear(i.ws.xyz, dist));
     return half4(min(c, 200), alpha);
 }
 #endif
