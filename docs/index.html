@@ -10,134 +10,204 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://nearbycoder.github.io/joes-towing/media/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#b3121d">
+<meta name="theme-color" content="#17121f">
 <link rel="icon" href="media/icon.png">
 <link rel="apple-touch-icon" href="media/icon.png">
 <style>
   @font-face { font-family: Lilita; src: url(media/LilitaOne-Regular.woff) format("woff"); font-display: swap; }
   @font-face { font-family: Barlow; src: url(media/BarlowCondensed-SemiBold.woff) format("woff"); font-display: swap; }
-  :root { --red: #b3121d; --deep: #8a0c15; --lime: #cdf03c; --ink: #1d1613; --paper: #fff; --slate: #344055; }
+  :root { --ink: #17121f; --cream: #fff3dc; --yellow: #ffc933; --red: #b3121d; --hot: #ff5a3c; --storm: #344055; --edge: max(5vw, 18px); --hazard: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #14181f 14px 28px); }
   * { box-sizing: border-box; min-width: 0; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 21px/1.45 Barlow, "Arial Narrow", Arial, sans-serif; overflow-x: clip; }
-  h1, h2, h3 { font-family: Lilita, "Arial Black", sans-serif; font-weight: 400; line-height: 1.02; margin: 0; text-wrap: balance; }
-  h2 { font-size: clamp(34px, 5vw, 58px); }
-  h3 { font-size: 26px; }
-  p { margin: 0; max-width: 34em; text-wrap: pretty; }
+  body { margin: 0; background: var(--ink); color: var(--cream); font: 22px/1.42 Barlow, "Arial Narrow", Arial, sans-serif; overflow-x: clip; }
+  h1, h2, h3 { font-family: Lilita, "Arial Black", sans-serif; font-weight: 400; line-height: .98; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(38px, 6vw, 84px); }
+  h3 { font-size: 28px; }
+  p { margin: 0; max-width: 33em; text-wrap: pretty; }
   a { color: inherit; text-underline-offset: .18em; }
   img, video { display: block; max-width: 100%; }
-  .band { padding: clamp(52px, 7vw, 104px) max(5vw, 18px); }
-  .in { max-width: 1240px; margin: 0 auto; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 28px; border-radius: 12px; background: var(--lime); color: var(--ink); font: 24px/1.1 Lilita, sans-serif; text-decoration: none; transition: transform .12s; }
-  .btn:hover { transform: translateY(-2px); } .btn:active { transform: translateY(1px); }
-  .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 3px #fff; }
-  :focus-visible { outline: 4px solid var(--lime); outline-offset: 3px; border-radius: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .band { padding: clamp(60px, 8vw, 128px) var(--edge); }
+  .in { max-width: 1320px; margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 62px; padding: 8px 30px; border: 3px solid var(--ink); border-radius: 10px; background: var(--yellow); color: var(--ink); font: 25px/1.1 Lilita, sans-serif; text-decoration: none; box-shadow: 0 5px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--ink); } .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+  .btn.alt { background: var(--cream); }
+  :focus-visible { outline: 4px solid var(--yellow); outline-offset: 3px; border-radius: 10px; }
+  .stripe { height: 16px; background: var(--hazard); }
+  .inked { text-shadow: 0 4px 0 var(--ink), 3px 0 0 var(--ink), -3px 0 0 var(--ink), 0 -3px 0 var(--ink), 3px 4px 18px rgb(0 0 0 / .55); }
 
-  .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; background: var(--ink) url(media/hero.webp) center/cover; color: #fff; isolation: isolate; overflow: hidden; }
-  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(29 22 19 / .88), rgb(29 22 19 / .35) 45%, rgb(29 22 19 / 0) 72%); }
-  .hero { padding: 120px max(5vw, 18px) clamp(34px, 5vw, 64px); }
-  .hero .in { width: 100%; display: grid; gap: 18px; }
-  .hero h1 { font-size: clamp(58px, 12vw, 158px); line-height: .88; }
-  .hero p { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.3; }
-  .go { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
-  nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; gap: 26px; justify-content: flex-end; padding: 22px max(5vw, 18px, (100vw - 1240px) / 2); font-size: 22px; background: linear-gradient(rgb(29 22 19 / .6), transparent); }
+  /* A painted loading screen: a background, a cut-out person, and words on the other side. */
+  .poster { position: relative; isolation: isolate; overflow: hidden; container-type: size; height: clamp(620px, 56.25vw, 100vh); background: var(--ink); }
+  .poster .bg, .poster .fg { position: absolute; max-width: none; }
+  .poster .bg { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 64%; scale: 1.12; z-index: -3; }
+  .poster .fg { top: -1.5cqh; left: 27cqw; width: auto; height: 108cqh; translate: -50% 0; z-index: -2; }
+  .poster.flip .fg { left: 76cqw; }
+  .poster::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to left, rgb(23 18 31 / .94), rgb(23 18 31 / .84) 42%, transparent 66%); }
+  .poster.flip::after { background: linear-gradient(to right, rgb(23 18 31 / .94), rgb(23 18 31 / .84) 40%, transparent 64%); }
+  .poster .say { position: absolute; top: 50%; right: var(--edge); translate: 0 -50%; width: min(44cqw, 640px); display: grid; gap: 20px; }
+  .poster.flip .say { right: auto; left: var(--edge); } .poster.flip .say p { max-width: 24em; }
+
+  .hero { height: 100svh; min-height: 620px; max-height: 1200px; }
+  .hero::after { background: linear-gradient(to top, rgb(23 18 31 / .92), transparent 30%), radial-gradient(ellipse 62% 60% at 84% 74%, rgb(23 18 31 / .88), rgb(23 18 31 / .6) 55%, transparent); }
+  .slide { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity .7s; }
+  .slide.on { opacity: 1; }
+  .slide .bg { animation: bg 9.5s linear both; } .slide .fg { animation: fg 9.5s linear both, in 1.1s cubic-bezier(.1, .9, .2, 1) both; animation-composition: add; transform-origin: 50% 0; }
+  @keyframes bg { from { transform: translateX(calc(1.7cqw * var(--d, 1))) scale(1.03); } to { transform: translateX(calc(-1.7cqw * var(--d, 1))); } }
+  @keyframes fg { from { transform: translateX(calc(-2.2cqw * var(--d, 1))); } to { transform: translateX(calc(2.2cqw * var(--d, 1))) scale(1.06); } }
+  @keyframes in { from { transform: translateX(-24cqw); } to { transform: translateX(0); } }
+  nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; gap: 30px; justify-content: flex-end; padding: 22px var(--edge); font-size: 23px; background: linear-gradient(rgb(23 18 31 / .7), transparent); }
   nav a { text-decoration: none; padding: 8px 0; } nav a:hover { text-decoration: underline; }
+  .hero .say { top: auto; bottom: 128px; translate: none; width: min(56cqw, 900px); justify-items: end; text-align: right; }
+  .hero h1 { font-size: min(13.6cqw, 25cqh, 250px); line-height: .84; text-transform: uppercase; } .hero h1 b { display: block; font-weight: 400; color: var(--hot); }
+  .hero .say > p { font-size: clamp(22px, 2vw, 30px); line-height: 1.25; max-width: 25em; } .hero .say > p.motto { font: clamp(25px, 2.6vw, 40px)/1.1 Lilita, sans-serif; color: var(--yellow); max-width: none; }
+  .go { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 16px; margin-top: 6px; }
+  .reel { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: end; gap: 6px; padding: 0 var(--edge) 22px; }
+  .reel button { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; padding: 14px 0 0; font: 19px/1 Barlow, sans-serif; color: var(--cream); opacity: .78; text-shadow: 0 2px 5px #000; white-space: nowrap; }
+  .reel button:hover, .reel button[aria-current="true"] { opacity: 1; } .reel button[aria-current="true"] { color: var(--yellow); }
+  .reel button:focus-visible { outline: 4px solid var(--yellow); outline-offset: 2px; }
+  .reel i { display: block; height: 12px; margin-top: 10px; background: rgb(255 243 220 / .26); overflow: hidden; } .reel i::after { content: ""; display: block; height: 100%; width: 0; background: var(--hazard); }
+  .reel [aria-current="true"] i::after { width: 100%; animation: fill 7.5s linear; } .still .reel i::after, .still .slide * { animation-play-state: paused; }
+  @keyframes fill { from { width: 0; } }
+  .reel .hold { flex: 0 0 44px; height: 44px; padding: 0; margin: 0 6px -8px 0; display: grid; place-items: center; }
+  .hold svg { width: 24px; height: 24px; fill: currentColor; } .hold .p2 { display: none; } .still .hold .p1 { display: none; } .still .hold .p2 { display: block; }
+
+  .open { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(28px, 6vw, 100px); align-items: end; }
+  .open > div { display: grid; gap: 16px; }
+  .film { width: 100%; aspect-ratio: 16/9; margin-top: clamp(32px, 5vw, 64px); border: 5px solid var(--cream); border-radius: 8px; background: #000; }
+
+  .cast { display: flex; gap: 10px; height: clamp(520px, 50vw, 720px); margin-top: clamp(32px, 4vw, 56px); padding: 0 var(--edge); }
+  .cast li { position: relative; flex: 1; overflow: hidden; border: 4px solid var(--cream); border-radius: 8px; isolation: isolate; transition: flex-grow .45s cubic-bezier(.2, .8, .2, 1); container-type: size; }
+  .cast li:hover, .cast li:focus, .cast:not(:hover, :focus-within) li:first-child { flex-grow: 3.4; }
+  .cast .bg { position: absolute; top: 0; left: 50%; translate: -50% 0; height: 100%; width: auto; max-width: none; z-index: -2; }
+  .cast .fg { position: absolute; bottom: -5cqh; left: 50%; translate: -50% 0; height: 92cqh; width: auto; max-width: none; z-index: -1; }
+  .cast div { position: absolute; inset: auto 0 0; padding: 90px min(18px, 9cqw) 18px; background: linear-gradient(transparent, rgb(23 18 31 / .94) 62%); }
+  .cast h3 { font-size: clamp(17px, 17cqw, 34px); color: var(--yellow); white-space: nowrap; }
+  .cast p { width: 17em; height: 2.7em; margin-top: 6px; line-height: 1.3; opacity: 0; transition: opacity .25s; } .cast li:hover p, .cast li:focus p, .cast:not(:hover, :focus-within) li:first-child p { opacity: 1; }
+
+  .wide { position: relative; } .wide img { width: 100%; height: clamp(480px, 52vw, 92vh); object-fit: cover; }
+  .wide .cap { position: absolute; inset: auto 0 0; padding: 140px var(--edge) clamp(28px, 4vw, 60px); background: linear-gradient(transparent, rgb(23 18 31 / .9)); } .cap h2 + p { margin-top: 14px; }
+
+  .paper { background: var(--cream); color: var(--ink); }
+  .calls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 34px 26px; margin-top: clamp(32px, 4vw, 56px); }
+  .calls figure { margin: 0; grid-column: span 3; } .calls figure:first-child { grid-column: span 6; }
+  .calls img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border: 5px solid var(--ink); border-radius: 8px; } .calls figure:first-child img { aspect-ratio: 2.2; object-position: 50% 70%; }
+  .calls h3 { font-size: 34px; margin: 18px 0 4px; }
+  .list { columns: 3; column-gap: 44px; margin-top: 60px; } .list li { break-inside: avoid; padding: 11px 0; border-top: 3px solid var(--ink); }
+
+  .storm { background: var(--storm); }
+  .fleet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 34px; margin-top: clamp(28px, 4vw, 52px); align-items: end; }
+  .fleet figure { margin: 0; } .fleet img { width: 100%; height: auto; transition: transform .25s; } .fleet figure:hover img { transform: translateX(-10px); }
+  .fleet h3 { font-size: 32px; } .fleet small { display: block; font-size: 21px; color: var(--yellow); }
+  .fleet .big { grid-column: span 2; } .fleet .big h3 { font-size: clamp(34px, 4.4vw, 62px); } .fleet > p { align-self: center; }
 
   .red { background: var(--red); color: #fff; }
-  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
-  .two > div { display: grid; gap: 20px; }
-  .two video { width: 100%; border-radius: 14px; background: var(--deep); aspect-ratio: 16/9; }
+  .get { margin-top: 40px; } .get li { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: 8px 34px; align-items: center; padding: 22px 0; border-top: 3px solid rgb(255 255 255 / .35); }
+  .get h3 { font-size: 32px; } .get li.you { background: #7d0a12; margin-inline: calc(-1 * min(22px, 5vw)); padding: 28px 22px; border-radius: 10px; border-top-color: transparent; } .get li.you + li { border-top-color: transparent; }
+  .get .btn { min-width: 220px; } .get p { font-size: 21px; line-height: 1.35; max-width: 40em; }
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 90px); align-items: start; } .two > div { display: grid; gap: 20px; }
+  table { border-collapse: collapse; width: 100%; } th { white-space: nowrap; } td, th { text-align: left; padding: 12px 18px 12px 0; border-top: 3px solid var(--ink); font-weight: 400; vertical-align: top; } th { font-family: Lilita, sans-serif; }
+  .fine { font-size: 20px; } .fine p { max-width: 62em; }
 
-  .calls { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-  .calls figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; grid-column: span 6; background: var(--slate); color: #fff; }
-  .calls figure:first-child { grid-column: span 12; }
-  .calls img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16/9; }
-  .calls figure:first-child img { aspect-ratio: 21/9; }
-  .calls figcaption { position: absolute; inset: auto 0 0; padding: 60px 24px 20px; background: linear-gradient(transparent, rgb(29 22 19 / .86)); }
-  .calls figcaption span { display: block; max-width: 32em; }
-  .list { columns: 3; column-gap: 40px; padding: 0; margin: 40px 0 0; list-style: none; }
-  .list li { break-inside: avoid; padding: 11px 0; border-top: 2px solid var(--ink); }
-
-  .slate { background: var(--slate); color: #fff; }
-  .fleet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 22px; margin-top: 26px; }
-  .fleet figure { margin: 0; } .fleet figure:nth-child(-n+3) { grid-column: span 1; }
-  .fleet img { width: 100%; height: auto; } .fleet figcaption { padding: 0 6px 20px; } .fleet small { display: block; font-size: 19px; color: var(--lime); }
-
-  .crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px 34px; margin-top: 40px; }
-  .crew div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; }
-  .crew img { width: 92px; height: 92px; object-fit: cover; object-position: top; border-radius: 50%; background: #f0c9cc; }
-  .crew p { font-size: 20px; line-height: 1.3; }
-  .posters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 44px; } .posters img { width: 100%; height: auto; border-radius: 10px; }
-  .photo { width: 100%; border-radius: 14px; margin-top: 40px; aspect-ratio: 21/9; object-fit: cover; }
-
-  .get { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 0; }
-  .get li { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) auto; gap: 8px 30px; align-items: center; padding: 20px 0; border-top: 3px solid rgb(255 255 255 / .35); }
-  .get li.you { background: var(--deep); margin-inline: -18px; padding-inline: 18px; border-radius: 14px; border-top-color: transparent; }
-  .get .btn { min-width: 190px; }
-  .get p { font-size: 20px; line-height: 1.35; max-width: 40em; }
-  table { border-collapse: collapse; width: 100%; margin-top: 30px; } th { white-space: nowrap; } td, th { text-align: left; padding: 11px 16px 11px 0; border-top: 2px solid #ddd4d1; font-weight: 400; vertical-align: top; } th { font-family: Lilita, sans-serif; }
-  footer { background: var(--ink); color: #fff; } footer .in { display: grid; gap: 14px; } footer p { max-width: 44em; }
-
-  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .list { columns: 2; } }
-  @media (max-width: 640px) {
-    body { font-size: 20px; } nav { gap: 18px; justify-content: space-between; font-size: 20px; } .hero { min-height: 88svh; } .go .btn { flex: 1 1 100%; }
-    .calls figure, .calls figure:first-child { grid-column: span 12; } .calls figure:first-child img { aspect-ratio: 4/3; } .calls img { aspect-ratio: 4/3; }
-    .get li { grid-template-columns: minmax(0, 1fr); } .get .btn { width: 100%; } .photo { aspect-ratio: 4/3; } .list { columns: 1; } .fleet { gap: 8px 12px; } .fleet h3 { font-size: 22px; }
+  @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+    .drift .bg { animation: dbg linear both; animation-timeline: view(); } .drift .fg { animation: dfg linear both; animation-timeline: view(); }
+    @keyframes dbg { from { transform: translateX(2.6cqw); } to { transform: translateX(-2.6cqw); } } @keyframes dfg { from { transform: translateX(-6cqw); } to { transform: translateX(4cqw); } }
+  } }
+  @media (max-width: 1000px) { .open, .two { grid-template-columns: minmax(0, 1fr); } .list { columns: 2; } .reel button { font-size: 0; } .reel button:not(.hold) { padding-top: 26px; } }
+  @media (max-width: 1000px), (hover: none) {
+    .cast { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--edge); height: 560px; } .cast li, .cast li:hover, .cast li:focus, .cast:not(:hover, :focus-within) li:first-child { flex: 0 0 min(78vw, 360px); scroll-snap-align: start; } .cast p { opacity: 1; width: auto; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .hero video { display: none; } }
+  @media (max-width: 760px) {
+    body { font-size: 21px; } nav { gap: 16px; justify-content: space-between; font-size: 21px; } .btn { width: 100%; }
+    .poster:not(.hero) { height: auto; container-type: inline-size; padding: 96cqw var(--edge) 56px; padding-top: 92vw; } .poster .say, .poster.flip .say { position: static; translate: none; width: auto; }
+    .poster:not(.hero) .bg { height: 118vw; } .poster:not(.hero) .fg, .poster.flip:not(.hero) .fg { left: 50%; top: 5vw; height: 122vw; }
+    .poster::after, .poster.flip::after { background: linear-gradient(transparent 40vw, var(--ink) 108vw); }
+    .hero { height: 100svh; max-height: none; min-height: 660px; } .hero .fg { left: 50cqw; top: 6cqh; height: 74cqh; } .hero::after { background: linear-gradient(to top, var(--ink) 22%, rgb(23 18 31 / .78) 42%, transparent 66%); }
+    .hero .say { position: absolute; left: var(--edge); right: var(--edge); bottom: 74px; width: auto; justify-items: start; text-align: left; gap: 12px; } .hero h1 { font-size: min(20.5cqw, 14cqh); } .hero .say > p { font-size: 21px; } .hero .say > p.motto { font-size: 24px; } .go { width: 100%; gap: 12px; } .hero .btn { min-height: 56px; }
+    .calls figure, .calls figure:first-child { grid-column: span 6; } .calls figure:first-child img { aspect-ratio: 16/9; } .list { columns: 1; }
+    .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; align-items: start; } .fleet h3 { font-size: 24px; } .fleet .big, .fleet > p { grid-column: span 2; }
+    .get li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  }
+  @media (max-height: 640px) and (min-width: 761px) { .hero { min-height: 340px; } nav { padding-block: 6px; } .hero .say { bottom: 62px; gap: 8px; } .hero .say > p:not(.motto) { display: none; } .hero .btn { min-height: 48px; width: auto; font-size: 21px; } .go { flex-wrap: nowrap; } .hero h1 { font-size: min(13cqw, 27cqh); } .reel { padding-bottom: 10px; } .reel button:not(.hold) { font-size: 0; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="poster hero" id="show">
   <nav aria-label="Main"><a href="#calls">The job</a><a href="#fleet">Trucks</a><a href="#download">Download</a><a href="https://github.com/nearbycoder/joes-towing">Source</a></nav>
-  <video src="media/loop.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="in">
-    <h1>Joe's Towing</h1>
-    <p>You break it. You park it wrong. We got it. Start with the worst tow truck in Tulsa and winch your way to a 75-ton rotator.</p>
-    <div class="go"><a class="btn" id="main-get" href="#download">Download free</a><a class="btn line" href="play/">Play in your browser</a></div>
+  <div id="slides"><div class="slide on"><img class="bg" src="play/load/joe_bg.webp" alt="" fetchpriority="high"><img class="fg" src="play/load/joe_fg.webp" alt="" fetchpriority="high"></div></div>
+  <div class="say">
+    <h1 class="inked"><b>Joe's</b> Towing</h1>
+    <p class="motto inked">You break it. You park it wrong. We got it.</p>
+    <p class="inked">A free tow truck game set in Tulsa. Start with the worst truck in town and winch your way up to a 75-ton rotator.</p>
+    <div class="go"><a class="btn" id="main-get" href="#download">Download free</a><a class="btn alt" href="play/">Play in your browser</a></div>
   </div>
+  <div class="reel" id="reel"></div>
 </header>
 
 <main>
-<section class="band red">
-  <div class="in two">
-    <div>
+<section class="band">
+  <div class="in">
+    <div class="open">
       <h2>Somebody has to pick up the hot dog</h2>
-      <p>Joe drives a tow truck. The phone rings, Darlene from dispatch says something alarming, and off you go across Tulsa to deal with it.</p>
-      <p>The trucks, cables and wrecks are all simulated, so every recovery goes a little differently. Some go very differently.</p>
+      <div>
+        <p>Joe drives a tow truck. The phone rings, Darlene from dispatch says something alarming, and off you go across Tulsa to deal with it.</p>
+        <p>The trucks, cables and wrecks are all simulated, so every recovery goes a little differently. Some go very differently.</p>
+      </div>
     </div>
-    <video src="media/trailer.mp4" poster="media/crew.webp" controls preload="none" playsinline aria-label="Joe's Towing trailer, 38 seconds"></video>
+    <video class="film" src="media/trailer.mp4" poster="media/dusk.webp" controls preload="none" playsinline aria-label="Joe's Towing trailer, 38 seconds"></video>
   </div>
 </section>
 
-<section class="band" id="calls">
+<section class="wide">
+  <img src="media/twister.webp" width="1920" height="1080" alt="Joe stands in the rain beside his truck, looking up at a tornado over downtown Tulsa" loading="lazy">
+  <div class="cap"><h2 class="inked">The weather is also a customer</h2><p>Twenty-four story missions, from one broken minivan to the night the sky comes down.</p></div>
+</section>
+<div class="stripe"></div>
+
+<section class="band paper" id="calls">
   <div class="in">
     <h2>Take the call. Hook it up. Try not to make it worse.</h2>
     <div class="calls">
-      <figure><img src="media/roll.webp" alt="A tanker on its side across the highway with Joe's red heavy wrecker parked beside it" loading="lazy"><figcaption><h3>Rollovers</h3><span>Run the cable to the right spot, stand somewhere smart, and pull a semi back onto its wheels while traffic gawks.</span></figcaption></figure>
-      <figure><img src="media/wiener.webp" alt="A hot dog shaped car strapped to a flatbed on a brick-lined Tulsa street" loading="lazy"><figcaption><h3>Specialty vehicles</h3><span>Hot dogs, limos, food trucks, golf carts and one sleigh.</span></figcaption></figure>
-      <figure><img src="media/night.webp" alt="A heavy wrecker driving through downtown Tulsa at night in the rain" loading="lazy"><figcaption><h3>Night shift</h3><span>Rain, ice, storms, and people who chose tonight to test a shortcut.</span></figcaption></figure>
+      <figure><img src="media/roll.webp" width="1920" height="1080" alt="A tanker on its side across the highway with Joe's red heavy wrecker parked beside it" loading="lazy"><figcaption><h3>Rollovers</h3><p>Run the cable to the right spot, stand somewhere smart, and pull a semi back onto its wheels while traffic gawks.</p></figcaption></figure>
+      <figure><img src="media/wiener.webp" width="1600" height="900" alt="A hot dog shaped car strapped to a flatbed on a brick-lined Tulsa street" loading="lazy"><figcaption><h3>Specialty vehicles</h3><p>Hot dogs, limos, food trucks, golf carts and one sleigh.</p></figcaption></figure>
+      <figure><img src="media/night.webp" width="1920" height="1080" alt="A heavy wrecker driving through downtown Tulsa at night in the rain" loading="lazy"><figcaption><h3>Night shift</h3><p>Rain, ice, storms, and people who chose tonight to test a shortcut.</p></figcaption></figure>
     </div>
     <ul class="list">
-      <li>Roadside tows, flats, jump starts</li><li>Cars in the ditch</li><li>Highway rollovers</li><li>Cars in the river</li><li>Repos, done quietly</li><li>Trucks stuck under low bridges</li><li>Crane lifts and rooftop parking mistakes</li><li>Multi-car hauls</li><li>Things that must not spill</li><li>Loose cattle</li><li>24 story missions</li><li>A turf war with a towing startup that has an app</li>
+      <li>Roadside tows, flats, jump starts</li><li>Cars in the ditch</li><li>Highway rollovers</li><li>Cars in the river</li><li>Repos, done quietly</li><li>Trucks stuck under low bridges</li><li>Crane lifts and rooftop parking mistakes</li><li>Multi-car hauls</li><li>Things that must not spill</li><li>Loose cattle</li><li>A 76-foot golden man, lying down</li><li>A turf war with a towing startup that has an app</li>
     </ul>
   </div>
 </section>
 
-<section class="band red" id="training">
-  <div class="in two">
-    <div>
-      <h2>Never hooked a car? Dub will show you</h2>
-      <p>Your first day starts with training in the yard: drive, back up, hook, tow, winch, and use a phone. It takes about five minutes and you can skip it. Uncle Dub made up four of the nine lessons.</p>
-      <p>After that there's a handbook in the pause menu, key hints on screen, and lines on the ground that show where your tail is headed.</p>
-      <p>Slow computer? Slide the graphics down to Potato. It still has shadows, street lights and signs you can read. The game also turns itself down when it needs to.</p>
-    </div>
-    <img class="photo" style="aspect-ratio:16/9;height:auto;margin-top:0" src="media/training.webp" width="1280" height="720" alt="View from above as The Regret reverses toward a sedan, with green guide lines on the ground between them" loading="lazy">
-  </div>
+<section id="crew" class="band" style="padding-inline:0">
+  <div style="padding:0 var(--edge)"><div class="in open"><h2>Your coworkers, unfortunately</h2><p>About a thousand lines of dialogue, all of it spoken out loud. You will learn a lot about Uncle Dub's opinions.</p></div></div>
+  <ul class="cast">
+      <li tabindex="0"><img class="bg" src="play/load/darlene_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/darlene_fg.webp" width="832" height="960" alt="" loading="lazy"><div><h3>Darlene</h3><p>Runs dispatch, the office, and you.</p></div></li>
+      <li tabindex="0"><img class="bg" src="play/load/tater_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/tater_fg.webp" width="832" height="960" alt="" loading="lazy"><div><h3>Tater</h3><p>Is learning. Nobody can say what.</p></div></li>
+      <li tabindex="0"><img class="bg" src="play/load/rhonda_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/rhonda_fg.webp" width="832" height="960" alt="" loading="lazy"><div><h3>Rhonda</h3><p>Can lift the truck. She'd rather not discuss it.</p></div></li>
+      <li tabindex="0"><img class="bg" src="play/load/dub_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/dub_fg.webp" width="832" height="960" alt="" loading="lazy"><div><h3>Uncle Dub</h3><p>Fixes things until they're different.</p></div></li>
+      <li tabindex="0"><img class="bg" src="play/load/gary_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/gary_fg.webp" width="832" height="960" alt="" loading="lazy"><div><h3>Gary</h3><p>Is a customer. Again.</p></div></li>
+      <li tabindex="0"><img class="bg" src="play/load/chad_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/chad_fg.webp" width="832" height="960" alt="" loading="lazy"><div><h3>Chad</h3><p>Runs the other towing company. It has an app.</p></div></li>
+      <li tabindex="0"><img class="bg" src="play/load/goose_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/goose_fg.webp" width="832" height="960" alt="" loading="lazy"><div><h3>The geese</h3><p>Aren't on the payroll. They come to work anyway.</p></div></li>
+  </ul>
 </section>
 
-<section class="band slate" id="fleet">
+<section class="wide">
+  <img src="media/crew.webp" width="1920" height="1080" alt="Joe and the crew lined up in the yard in front of a Christmas tree, with Biscuit the dog out front" loading="lazy" style="object-position:50% 50%">
+  <div class="cap"><h2 class="inked">And Biscuit, the shop foreman</h2><p>He is a dog. You can pet him.</p></div>
+</section>
+
+<section class="poster drift" id="training">
+  <img class="bg" src="play/load/dub_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/dub_fg.webp" width="832" height="960" alt="" loading="lazy">
+  <div class="say">
+    <h2 class="inked">Never hooked a car? Dub will show you</h2>
+    <p>Your first day starts with training in the yard: drive, back up, hook, tow, winch, and use a phone. It takes about five minutes and you can skip it. Uncle Dub made up four of the nine lessons.</p>
+    <p>After that there's a handbook in the pause menu, key hints on screen, and lines on the ground that show where your tail is headed.</p>
+    <p>Slow computer? Slide the graphics down to Potato. The game also turns itself down when it needs to.</p>
+  </div>
+</section>
+<div class="stripe"></div>
+
+<section class="band storm" id="fleet">
   <div class="in">
     <h2>Seven trucks, starting with a mistake</h2>
     <div class="fleet">
@@ -147,33 +217,22 @@
       <figure><img src="media/truck-medium.webp" width="784" height="472" alt="A red medium-duty wrecker" loading="lazy"><figcaption><h3>Medium Dwayne</h3><small>Medium-duty wrecker</small></figcaption></figure>
       <figure><img src="media/truck-hauler.webp" width="784" height="472" alt="A blue semi tractor for pulling a car hauler" loading="lazy"><figcaption><h3>The Long Weekend</h3><small>Three-car hauler</small></figcaption></figure>
       <figure><img src="media/truck-heavy.webp" width="784" height="472" alt="A dark red heavy wrecker with chrome stacks" loading="lazy"><figcaption><h3>Big Red</h3><small>Heavy wrecker</small></figcaption></figure>
-      <figure><img src="media/truck-rotator.webp" width="784" height="472" alt="An orange rotator with a crane boom" loading="lazy"><figcaption><h3>The Golden Retriever</h3><small>75-ton rotator</small></figcaption></figure>
-      <figcaption style="align-self:center;padding:0 6px"><p>Upgrade engines, winches, tires and brakes. Pick the paint. Choose a horn, including goose, cow and tornado.</p></figcaption>
+      <figure class="big"><img src="media/truck-rotator.webp" width="784" height="472" alt="An orange rotator with a crane boom" loading="lazy"><figcaption><h3>The Golden Retriever</h3><small>75-ton rotator</small></figcaption></figure>
+      <p>Upgrade engines, winches, tires and brakes. Pick the paint. Choose a horn, including goose, cow and tornado. Put a fiberglass cow on the roof. Her name is Brenda.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="crew">
-  <div class="in">
-    <h2>Your coworkers, unfortunately</h2>
-    <p>About a thousand lines of dialogue, all of it spoken out loud. You will learn a lot about Uncle Dub's opinions.</p>
-    <img class="photo" src="media/crew.webp" alt="Joe and the crew lined up in the yard with Biscuit the dog" loading="lazy">
-    <div class="crew">
-      <div><img src="media/face-darlene.webp" alt="" width="92" height="92" loading="lazy"><p><b>Darlene</b> runs dispatch, the office, and you.</p></div>
-      <div><img src="media/face-tater.webp" alt="" width="92" height="92" loading="lazy"><p><b>Tater</b> is learning. Nobody can say what.</p></div>
-      <div><img src="media/face-rhonda.webp" alt="" width="92" height="92" loading="lazy"><p><b>Rhonda</b> can lift the truck. She'd rather not discuss it.</p></div>
-      <div><img src="media/face-dub.webp" alt="" width="92" height="92" loading="lazy"><p><b>Uncle Dub</b> fixes things until they're different.</p></div>
-      <div><img src="media/face-dog.webp" alt="" width="92" height="92" loading="lazy"><p><b>Biscuit</b> is the shop foreman. He is a dog.</p></div>
-      <div><img src="media/face-gary.webp" alt="" width="92" height="92" loading="lazy"><p><b>Gary</b> is a customer. Again.</p></div>
-    </div>
-    <div class="posters">
-      <img src="media/poster-joe.webp" width="960" height="540" alt="Painted poster of Joe in front of his truck" loading="lazy">
-      <img src="media/poster-tater.webp" width="960" height="540" alt="Painted poster of Tater" loading="lazy">
-      <img src="media/poster-rhonda.webp" width="960" height="540" alt="Painted poster of Rhonda" loading="lazy">
-      <img src="media/poster-goose.webp" width="960" height="540" alt="Painted poster of a goose" loading="lazy">
-    </div>
+<section class="poster flip drift">
+  <img class="bg" src="play/load/chad_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/chad_fg.webp" width="832" height="960" alt="" loading="lazy">
+  <div class="say">
+    <h2 class="inked">Phone's quiet? Leave something at Chad's</h2>
+    <p>Hook up any parked car in town. Drop it on Chad's lot, where it will upset him, or take it home and charge storage.</p>
+    <p>Or go looking for a ramp. Big air pays. So does knocking down a whole row of mailboxes, briefly.</p>
+    <p>There are 57 golden hubcaps and 17 plaques to collect, and a crew who'll earn money while you do it.</p>
   </div>
 </section>
+<div class="stripe"></div>
 
 <section class="band red" id="download">
   <div class="in">
@@ -189,7 +248,7 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band paper">
   <div class="in two">
     <div>
       <h2>Controls</h2>
@@ -202,15 +261,36 @@
 </section>
 </main>
 
-<footer class="band">
-  <div class="in">
-    <h2>Merry Christmas, Joe</h2>
-    <p>This game is a Christmas present for a real tow truck driver named Joe, from someone who loves him. Everything in it is made up, except how good he is at this.</p>
-    <p>Joe's Towing is open source under the MIT license. The code, the Blender scripts that build every model, and the scripts that make every sound and voice are <a href="https://github.com/nearbycoder/joes-towing">on GitHub</a>. The voices are invented and were made with Qwen3-TTS. The songs have our own words and were made with ACE-Step, and many of the noises with MOSS-SoundEffect. All three are open models. Businesses and people in the game are parodies. If you pass a tow truck working on the shoulder, slow down and move over.</p>
+<footer>
+  <div class="poster drift">
+    <img class="bg" src="play/load/xmas_bg.webp" width="1600" height="900" alt="" loading="lazy"><img class="fg " src="play/load/xmas_fg.webp" width="832" height="960" alt="" loading="lazy">
+    <div class="say">
+      <h2 class="inked" style="color:var(--yellow)">Merry Christmas, Joe</h2>
+      <p>This game is a Christmas present for a real tow truck driver named Joe, from someone who loves him. Everything in it is made up, except how good he is at this.</p>
+    </div>
   </div>
+  <div class="band fine" style="padding-block:44px"><div class="in"><p>Joe's Towing is open source under the MIT license. The code, the Blender scripts that build every model, and the scripts that make every sound and voice are <a href="https://github.com/nearbycoder/joes-towing">on GitHub</a>. The voices are invented and were made with Qwen3-TTS. The songs have our own words and were made with ACE-Step, and many of the noises with MOSS-SoundEffect. All three are open models. Businesses and people in the game are parodies. If you pass a tow truck working on the shoulder, slow down and move over.</p></div></div>
 </footer>
 
 <script>
+{
+  // The top of the page is the game's own loading screen, except nothing is loading.
+  const show = document.getElementById("show"), slides = document.getElementById("slides"), reel = document.getElementById("reel"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cast = [["joe", "Joe"], ["darlene", "Darlene"], ["tater", "Tater"], ["dub", "Uncle Dub"], ["rhonda", "Rhonda"], ["gary", "Gary"], ["chad", "Chad"], ["goose", "The geese"], ["xmas", "Christmas"]];
+  let at = 0, turn = 0, timer = 0, asked = 0; const HOLD = 7500;
+  const pic = async (k, l) => { const i = new Image(); i.className = l; i.alt = ""; i.src = `play/load/${k}_${l}.webp`; await i.decode(); return i; };
+  const mark = () => tabs.forEach((b, i) => b.setAttribute("aria-current", i === at));
+  const next = () => { clearTimeout(timer); if (!show.classList.contains("still")) timer = setTimeout(() => go((at + 1) % cast.length), HOLD); };
+  const go = async i => {
+    const mine = ++asked; clearTimeout(timer); let two; try { two = await Promise.all([pic(cast[i][0], "bg"), pic(cast[i][0], "fg")]); } catch (e) { return next(); } if (mine !== asked) return;
+    const s = document.createElement("div"), old = [...slides.children]; s.className = "slide"; s.style.setProperty("--d", turn++ % 2 ? 1 : -1); s.append(...two); slides.append(s); s.offsetWidth; s.classList.add("on"); setTimeout(() => old.forEach(o => o.remove()), 800); at = i; mark(); next();
+  };
+  const hold = document.createElement("button"); hold.className = "hold"; hold.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M5 3h5v18H5zM14 3h5v18h-5z"/><path class="p2" d="M6 3l15 9-15 9z"/></svg>';
+  const name = () => hold.setAttribute("aria-label", show.classList.contains("still") ? "Play the posters" : "Pause the posters"); hold.onclick = () => { show.classList.toggle("still"); name(); next(); };
+  const tabs = cast.map(([, n], i) => { const b = document.createElement("button"); b.append(n, document.createElement("i")); b.setAttribute("aria-label", "Show the poster: " + n); b.onclick = () => go(i); return b; });
+  reel.append(hold, ...tabs); if (calm) show.classList.add("still"); name(); mark(); next();
+  document.addEventListener("visibilitychange", () => document.hidden ? clearTimeout(timer) : next());
+}
 {
   const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
   const os = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && touch) ? "ios" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "windows" : /Linux/.test(ua) ? "linux" : "";

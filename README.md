@@ -3,13 +3,13 @@
 <p align="center">You break it. You park it wrong. We got it.<br>A free, open source tow truck game set in Tulsa, Oklahoma.</p>
 <p align="center"><a href="https://nearbycoder.github.io/joes-towing/"><b>Website and trailer</b></a> · <a href="https://nearbycoder.github.io/joes-towing/play/"><b>Play in your browser</b></a> · <a href="https://github.com/nearbycoder/joes-towing/releases/latest"><b>Downloads</b></a></p>
 
-![A tanker rollover on the highway](docs/media/roll.webp)
+![Joe's Towing: Joe in front of his truck, painted like a loading screen](docs/media/title.webp)
 
 You are Joe. You own a 1984 pickup with a boom welded to it. Darlene in dispatch has the phone, and the phone is always ringing. Winch cars out of ditches, rivers and drive-through signs, roll semis back onto their wheels, haul cars three at a time, herd cattle, and build the worst tow truck in Tulsa into a fleet with a 75-ton rotator. There's a rival. They have an app.
 
 Everybody talks: about a thousand voiced lines. The radio plays original songs about towing. New drivers get a hands-on training day in the yard with Uncle Dub, and there's a handbook under **How To Play** in the pause menu for everything he forgot.
 
-| ![Joe](docs/media/poster-joe.webp) | ![Tater](docs/media/poster-tater.webp) | ![Rhonda](docs/media/poster-rhonda.webp) |
+| ![A heavy wrecker at sunset](docs/media/dusk.webp) | ![Joe looking up at a tornado](docs/media/twister.webp) | ![A tanker rollover on the highway](docs/media/roll.webp) |
 |---|---|---|
 
 This was made as a Christmas present for a real tow truck driver named Joe.
