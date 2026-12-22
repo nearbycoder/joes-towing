@@ -14,6 +14,12 @@ CBUFFER_END
 TEXTURE2D_ARRAY(_TowDetail); SAMPLER(sampler_TowDetail);
 half _TowWet, _TowNight, _TowSnow, _TowRain;
 
+TEXTURE2D(_TowCloud); SAMPLER(sampler_TowCloud);
+half4 _TowShade;   // shadows of the clouds: how dark, how much of the sky, where they are now
+half CloudShade(float2 xz) { return 1-_TowShade.x*smoothstep(_TowShade.y, _TowShade.y+.20, SAMPLE_TEXTURE2D(_TowCloud, sampler_TowCloud, xz*.0011+_TowShade.zw).r); }
+half3 _TowHazeCol;  // the air glows on the side where the sun is
+half3 TowHaze(float3 away) { half k = saturate(dot(away, _MainLightPosition.xyz)*.5+.5); k *= k; k *= k; return unity_FogColor.rgb+_TowHazeCol*k*k; }
+
 float Hash31(float3 p) { p = frac(p*float3(.1031, .1030, .0973)); p += dot(p, p.yzx+33.33); return frac((p.x+p.y)*p.z); }
 float Hash21(float2 p) { return Hash31(float3(p, 7.13)); }
 
@@ -27,11 +33,12 @@ struct Attributes {
     float3 positionOS : POSITION; float3 normalOS : NORMAL; half4 color : COLOR; float2 uv0 : TEXCOORD0; float2 uv1 : TEXCOORD1;
     UNITY_VERTEX_INPUT_INSTANCE_ID
 };
-struct Varyings {
-    float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 positionOS : TEXCOORD1; half3 normalWS : TEXCOORD2; half3 normalOS : TEXCOORD3;
-    half4 color : COLOR; half4 data : TEXCOORD4; half fog : TEXCOORD5; nointerpolation float3 origin : TEXCOORD6;
-    UNITY_VERTEX_INPUT_INSTANCE_ID UNITY_VERTEX_OUTPUT_STEREO
-};
+// The colour that is not in the mesh: paint, or the house and car colours that come from the instance itself.
+half3 TowPaint(int code, float3 org)
+{
+    half3 c = half3(1,1,1); if (code == 20) c = _InstTint > 1.5 ? CARS[(int)clamp(round((length(UNITY_MATRIX_M._m00_m10_m20)-1)*2000), 0, 9)] : _InstTint > .5 ? HOUSE[(int)(Hash31(floor(org)+.5)*7.99)] : _Paint.rgb;
+    else if (code == 21) c = _Paint2.rgb; return c;
+}
 
 // ---- things that move in the Oklahoma wind
 float3 Sway(float3 ws, float3 os, float2 uv1)
@@ -43,16 +50,18 @@ float3 Sway(float3 ws, float3 os, float2 uv1)
     return ws;
 }
 
-// ---- a spray of leaves on a quad. uv.x also carries which of 8 sprays. returns >0 inside a leaf, y = leaf id
-float2 LeafSpray(float2 uv, float dist)
-{
-    float k = floor(uv.x*.5+.001); float2 p = float2(uv.x-k*2, uv.y)-.5; float best = -1, idx = 0; if (dist > 110) return float2(.46-length(p)+.10*sin(atan2(p.y, p.x)*5+k), .5);
-    for (int i = 0; i < 11; i++) { float a = i*2.39996+k*1.7, r = .37*sqrt((i+.35)/11); float2 c = r*float2(cos(a), sin(a)); float b = a+sin(i*5.1+k*3)*.9; float2 u = float2(cos(b), sin(b)); float2 q = p-c; float x = dot(q, u)/.165, y = dot(q, float2(-u.y, u.x))/.082; float v = 1-x*x-abs(y); if (v > best) { best = v; idx = frac(i*.37+k*.21); } }
-    return float2(best, idx);
-}
-#define LEAF_VARY float3 leaf : TEXCOORD5; float3 lws : TEXCOORD6;
-#define LEAF_VERT(o, v, ws) o.leaf = float3(v.uv0, v.uv1.y); o.lws = ws;
-#define LEAF_CLIP(i) if (i.leaf.z > 14.5 && i.leaf.z < 15.5) clip(LeafSpray(i.leaf.xy, distance(i.lws, _WorldSpaceCameraPos)).x);
+// ---- sprays of leaves on quads. uv.x also carries which of the 8 sprays (blender/make_lite.py draws them). r > .5 inside a leaf, g = which leaf
+#if _TOW_LEAF
+TEXTURE2D(_TowLeaf); SAMPLER(sampler_TowLeaf);
+half2 LeafSpray(float2 uv) { float k = floor(uv.x*.5+.001); return SAMPLE_TEXTURE2D(_TowLeaf, sampler_TowLeaf, (float2(fmod(k, 4), floor(k/4))+float2(uv.x-k*2, uv.y))*float2(.25, .5)).rg; }
+#define LEAF_VARY float3 leaf : TEXCOORD5;
+#define LEAF_VERT(o, v) o.leaf = float3(v.uv0, v.uv1.y);
+#define LEAF_CLIP(i) half lf = LeafSpray(i.leaf.xy).r; if (i.leaf.z > 14.5 && i.leaf.z < 15.5) clip(lf-.5);
+#else
+#define LEAF_VARY
+#define LEAF_VERT(o, v)
+#define LEAF_CLIP(i)
+#endif
 
 // ---- fake rooms behind the glass. u, v in metres from the pane's corner; d = view ray (right, up, into the wall)
 half3 Interior(float2 uv, float2 sz, float3 d, float r, bool shop, half night, half3 amb, out half cover)

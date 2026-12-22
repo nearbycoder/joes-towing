@@ -40,7 +40,7 @@ namespace JoesTowing
         [Serializable] class Box { public float[] c, s; }
         [Serializable] class Boxes { public Box[] boxes; }
 
-        public static Material parked, world, house, glass, fx, fxAdd, sky, text;
+        public static Material parked, world, house, leaf, ground, glass, water, fx, fxAdd, sky, text;
         public static Font fat, slim, bold;
         static readonly Dictionary<string, GameObject> models = new();
         static readonly Dictionary<string, Mesh> meshes = new();
@@ -52,13 +52,23 @@ namespace JoesTowing
         {
             if (world) return;
             Material M(string n) => Resources.Load<Material>("Mats/" + n);
-            world = M("World"); house = M("House"); parked = new Material(house) { enableInstancing = true }; parked.SetFloat("_InstTint", 2); glass = M("Glass"); fx = M("Fx"); fxAdd = M("FxAdd"); sky = M("Sky"); text = M("Text");
+            world = M("World"); house = M("House"); leaf = M("Leaf"); ground = M("Ground"); parked = new Material(house) { enableInstancing = true }; parked.SetFloat("_InstTint", 2); glass = M("Glass"); water = M("Water"); fx = M("Fx"); fxAdd = M("FxAdd"); sky = M("Sky"); text = M("Text");
             fat = Resources.Load<GameRefs>("GameRefs").fat; slim = Resources.Load<GameRefs>("GameRefs").slim; bold = Resources.Load<GameRefs>("GameRefs").bold;
-            Shader.SetGlobalTexture("_TowDetail", Resources.Load<GameRefs>("GameRefs").detail);
+            var gr = Resources.Load<GameRefs>("GameRefs"); Shader.SetGlobalTexture("_TowDetail", gr.detail); Shader.SetGlobalTexture("_TowLite", gr.lite); Shader.SetGlobalTexture("_TowLeaf", gr.leaf); Shader.SetGlobalTexture("_TowCloud", gr.cloud); Shader.SetGlobalVector("_TowTone", new Vector4(1.25f, 1.25f, 1.25f, 1.12f));
+        }
+        /// Unpacks people, cars, sounds and faces one at a time while nobody is driving yet. Doing it when the first cow walks on would cost a visible hiccup.
+        public static bool stocked; public static System.Collections.IEnumerator Stock()
+        {
+            var t = Resources.Load<TextAsset>("stock"); if (!t) yield break; foreach (var s in t.text.Split('\n'))
+            {
+                if (s.Length < 3) continue; int k = s.LastIndexOf('/'); string n = s[(k + 1)..], d = s[..k]; if (d == "Audio" ? clips.ContainsKey(n) : d == "Portraits" ? faces.ContainsKey(n) : models.ContainsKey(s[7..])) continue;
+                if (Game.I.playing) yield return new WaitForSecondsRealtime(.5f); var q = d == "Audio" ? Resources.LoadAsync<AudioClip>(s) : d == "Portraits" ? Resources.LoadAsync<Sprite>(s) : Resources.LoadAsync<GameObject>(s); yield return q; if (d == "Audio") Clip(n); else if (d == "Portraits") Face(n); else Prefab(s[7..]); yield return null;
+            }
+            stocked = true;
         }
         public static GameObject Prefab(string path)
         {
-            if (!models.TryGetValue(path, out var g)) { g = Resources.Load<GameObject>("Models/" + path); if (!g) Debug.LogError("Missing model " + path); models[path] = g; }
+            if (!models.TryGetValue(path, out var g)) { g = Resources.Load<GameObject>("Models/" + path); if (!g) Debug.LogError("Missing model " + path); models[path] = g; var fs = g ? g.GetComponent<Fars>() : null; if (fs) foreach (var s in fs.sets) { leafKind[s.near] = (s.card, s.soft); fars[(s.near, false)] = s.far ? s.far : s.near; fars[(s.near, true)] = s.mini ? s.mini : s.far ? s.far : s.near; } if (fs && fs.flatFar) flats[path] = (fs.flatFar, fs.flatMini ? fs.flatMini : fs.flatFar); }
             return g;
         }
         /// Instantiate a model with the shared shader; returns the material instance so callers can repaint it.
@@ -69,29 +79,40 @@ namespace JoesTowing
             {
                 bool gl = r.name == "glass" || r.name == "lens"; r.sharedMaterial = gl ? glass : mat;
                 r.shadowCastingMode = shadows && !gl ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
-                r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+                r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off; r.reflectionProbeUsage = UnityEngine.Rendering.ReflectionProbeUsage.Off;     // there is one reflection for all of Tulsa: Sky hands it out
             }
             return g;
         }
         /// Squash a car (body, wheels, glass) into one mesh so a whole parking lot costs one draw call.
-        static Mesh Flatten(GameObject g)
+        public static Mesh Flatten(GameObject g, Func<Mesh, Mesh> pick = null)
         {
-            var mb = new MB(); var gl = new Color32(17, 23, 29, 255); foreach (var f in g.GetComponentsInChildren<MeshFilter>()) { var m = f.sharedMesh; int b = mb.v.Count; var x = g.transform.worldToLocalMatrix * f.transform.localToWorldMatrix; bool glass = f.name is "glass" or "lens"; var v = m.vertices; var n = m.normals; var c = m.colors32; var a = m.uv; var u = m.uv2; for (int i = 0; i < v.Length; i++) { mb.v.Add(x.MultiplyPoint3x4(v[i])); mb.n.Add(x.MultiplyVector(n[i])); mb.c.Add(glass ? gl : c[i]); mb.a.Add(glass ? new Vector2(.95f, .1f) : a[i]); mb.b.Add(glass ? Vector2.zero : u[i]); } foreach (var t in m.triangles) mb.t.Add(b + t); } return mb.Build(g.name);
+            var mb = new MB(); var gl = new Color32(17, 23, 29, 255); foreach (var f in g.GetComponentsInChildren<MeshFilter>()) { var m = pick == null ? f.sharedMesh : pick(f.sharedMesh); if (!m) continue; int b = mb.v.Count; var x = g.transform.worldToLocalMatrix * f.transform.localToWorldMatrix; bool glass = f.name is "glass" or "lens"; var v = m.vertices; var n = m.normals; var c = m.colors32; var a = m.uv; var u = m.uv2; for (int i = 0; i < v.Length; i++) { mb.v.Add(x.MultiplyPoint3x4(v[i])); mb.n.Add(x.MultiplyVector(n[i])); mb.c.Add(glass ? gl : c[i]); mb.a.Add(glass ? new Vector2(.95f, .1f) : a[i]); mb.b.Add(glass ? Vector2.zero : u[i]); } foreach (var t in m.triangles) mb.t.Add(b + t); } return mb.Build(g.name);
         }
-        /// Cheap distance LOD: snap vertices to a grid and throw away what collapses.
-        static readonly Dictionary<Mesh, Mesh> fars = new();
-        public static Mesh Far(Mesh m)
+        /// Cheap distance LOD: snap vertices to a grid and throw away what collapses. mini = for things that are a few dozen pixels tall.
+        static readonly Dictionary<(Mesh, bool), Mesh> fars = new();
+        static readonly Dictionary<string, (Mesh far, Mesh mini)> flats = new();
+        /// A whole car or person as one mesh, for when it is too far away to see anything move.
+        public static Mesh Flat(string path, bool mini) => flats.TryGetValue(path, out var f) ? mini ? f.mini : f.far : null;
+        public static void ForgetFars() => fars.Clear();
+        public static int made; public static double madeMs;
+        public static Mesh Far(Mesh m, bool mini = false) { if (fars.TryGetValue((m, mini), out var r)) return r; var sw = System.Diagnostics.Stopwatch.StartNew(); r = Simpler(m, mini); made++; madeMs += sw.Elapsed.TotalMilliseconds; return r; }
+        static Mesh Simpler(Mesh m, bool mini)
         {
-            if (fars.TryGetValue(m, out var r)) return r; if (m.triangles.Length < 1500) return fars[m] = m; var v = m.vertices; var n = m.normals; var c = m.colors32; var a = m.uv; var b = m.uv2; var t = m.triangles; float cell = Mathf.Clamp(m.bounds.size.magnitude / 75, .07f, 1.1f); var o = m.bounds.min; var mb = new MB(); var map = new Dictionary<(int, int, int), int>(); var id = new int[v.Length]; var cl = new int[v.Length]; var cells = new Dictionary<int, int>();
-            for (int i = 0; i < v.Length; i++) { var q = (v[i] - o) / cell; int k = Mathf.RoundToInt(q.x) * 73856093 ^ Mathf.RoundToInt(q.y) * 19349663 ^ Mathf.RoundToInt(q.z) * 83492791; cl[i] = k; var nn = n[i]; int nk = (Mathf.RoundToInt(nn.x * 1.4f) + 2) * 25 + (Mathf.RoundToInt(nn.y * 1.4f) + 2) * 5 + Mathf.RoundToInt(nn.z * 1.4f) + 2; int ck = c[i].r | c[i].g << 8 | c[i].b << 16; bool pane = b[i].y is > 10.5f and < 12.5f or > 14.5f and < 15.5f; if (pane) ck = i; var key = (k, nk, ck ^ (int)b[i].x * 7919 ^ (int)b[i].y * 104729); if (!map.TryGetValue(key, out int w)) { w = mb.v.Count; map[key] = w; mb.v.Add(v[i]); mb.n.Add(nn); mb.c.Add(c[i]); mb.a.Add(a[i]); mb.b.Add(b[i]); } id[i] = w; }
-            for (int i = 0; i < t.Length; i += 3) { int x = cl[t[i]], y = cl[t[i + 1]], z = cl[t[i + 2]]; if (x == y || y == z || x == z) continue; mb.t.Add(id[t[i]]); mb.t.Add(id[t[i + 1]]); mb.t.Add(id[t[i + 2]]); } r = mb.Build(m.name + " far"); r.UploadMeshData(true); return fars[m] = r;
+            if (fars.TryGetValue((m, mini), out var r)) return r; var t = m.triangles; if (t.Length < (mini ? 400 : 1500)) return fars[(m, mini)] = m; var v = m.vertices; var n = m.normals; var c = m.colors32; var a = m.uv; var b = m.uv2; float size = m.bounds.size.magnitude, cell = mini ? Mathf.Clamp(size / 26, Mathf.Min(.16f, size / 9), 2.2f) : Mathf.Clamp(size / 75, Mathf.Min(.07f, size / 14), 1.1f); var o = m.bounds.min; var mb = new MB(); var map = new Dictionary<(int, int, int), int>(); var spot = new Dictionary<(int, int), Vector3>(); /* all of one piece that lands in one cell meets in one point: no cracks */ var id = new int[v.Length]; var cl = new int[v.Length];
+            // small loose pieces, like the letters on a sign, keep more of their corners or nobody can read them. Sprays of leaves: fewer and bigger.
+            var up = new int[v.Length]; var at = new Dictionary<Vector3, int>(v.Length); int Root(int i) { while (up[i] != i) i = up[i] = up[up[i]]; return i; } bool Card(int i) => b[i].y is > 14.5f and < 15.5f; for (int i = 0; i < v.Length; i++) up[i] = Card(i) ? i : at.TryGetValue(v[i], out int w0) ? w0 : at[v[i]] = i; for (int i = 0; i < t.Length; i += 3) { int x = Root(t[i]); up[Root(t[i + 1])] = x; up[Root(t[i + 2])] = x; }
+            var lo = new Dictionary<int, (Vector3 a, Vector3 b)>(); for (int i = 0; i < v.Length; i++) { int r0 = Root(i); lo[r0] = lo.TryGetValue(r0, out var bb) ? (Vector3.Min(bb.a, v[i]), Vector3.Max(bb.b, v[i])) : (v[i], v[i]); } var fine = new HashSet<int>(); var gone = new HashSet<int>(); int card = 0; foreach (var kv in lo) { if (Card(kv.Key)) { if (mini && card++ % 3 != 0) gone.Add(kv.Key); continue; } var sz = kv.Value.b - kv.Value.a; float big = Mathf.Max(sz.x, Mathf.Max(sz.y, sz.z)), mn = Mathf.Min(sz.x, Mathf.Min(sz.y, sz.z)); if (!mini && big > cell * .9f && big < Mathf.Max(cell * 12, 2.4f) && mn < .13f && sz.y > .22f) fine.Add(kv.Key); else if (mn < .06f && big < cell * (mini ? 3.2f : 2.6f) && sz.y > .04f) gone.Add(kv.Key); }
+            for (int i = 0; i < v.Length; i++) { int rt = Root(i); if (Card(i)) { cl[i] = i; if (gone.Contains(rt)) { id[i] = -1; continue; } id[i] = mb.v.Count; var bb = lo[rt]; var mid = (bb.a + bb.b) * .5f; mb.v.Add(mini ? mid + (v[i] - mid) * 1.62f : v[i]); mb.n.Add(n[i]); mb.c.Add(c[i]); mb.a.Add(a[i]); mb.b.Add(b[i]); continue; } if (fine.Contains(rt)) { cl[i] = i; id[i] = mb.v.Count; mb.v.Add(v[i]); mb.n.Add(n[i]); mb.c.Add(c[i]); mb.a.Add(a[i]); mb.b.Add(b[i]); continue; } if (gone.Contains(rt)) { cl[i] = i; id[i] = -1; continue; } float cs = cell; var q = (v[i] - o) / cs; int k = Mathf.RoundToInt(q.x) * 73856093 ^ Mathf.RoundToInt(q.y) * 19349663 ^ Mathf.RoundToInt(q.z) * 83492791; cl[i] = k; var nn = n[i]; int nk = (Mathf.RoundToInt(nn.x * 1.4f) + 2) * 25 + (Mathf.RoundToInt(nn.y * 1.4f) + 2) * 5 + Mathf.RoundToInt(nn.z * 1.4f) + 2; int ck = c[i].r | c[i].g << 8 | c[i].b << 16; bool pane = b[i].y is > 10.5f and < 12.5f; if (pane) ck = i; var key = (k, nk, ck ^ (int)b[i].x * 7919 ^ (int)b[i].y * 104729); if (!map.TryGetValue(key, out int w)) { w = mb.v.Count; map[key] = w; var pk = (k, rt); if (!spot.TryGetValue(pk, out var sp)) spot[pk] = sp = v[i]; mb.v.Add(sp); mb.n.Add(nn); mb.c.Add(c[i]); mb.a.Add(a[i]); mb.b.Add(b[i]); } id[i] = w; }
+            for (int i = 0; i < t.Length; i += 3) { if (id[t[i]] < 0) continue; int x = cl[t[i]], y = cl[t[i + 1]], z = cl[t[i + 2]]; if (x == y || y == z || x == z) continue; mb.t.Add(id[t[i]]); mb.t.Add(id[t[i + 1]]); mb.t.Add(id[t[i + 2]]); } if (mb.t.Count == 0 || mb.t.Count > t.Length * .85f) return fars[(m, mini)] = mini ? Far(m) : m; r = mb.Build(m.name + (mini ? " mini" : " far")); r.UploadMeshData(false); return fars[(m, mini)] = r;
         }
         public static Mesh PropMesh(string n)
         {
-            if (!meshes.TryGetValue(n, out var m) && n.StartsWith("pk_")) { m = meshes[n] = Flatten(Prefab(Cars.All[n[3..]].model)); }
+            if (!meshes.TryGetValue(n, out var m) && n.StartsWith("pk_")) { var pf = Prefab(Cars.All[n[3..]].model); m = meshes[n] = Flatten(pf); if (pf.TryGetComponent<Fars>(out var fs) && fs.flatFar) { fars[(m, false)] = fs.flatFar; fars[(m, true)] = fs.flatMini ? fs.flatMini : fs.flatFar; } }
             if (!m && !meshes.ContainsKey(n)) { var p = Prefab("World/" + n); m = p ? p.GetComponentInChildren<MeshFilter>().sharedMesh : null; meshes[n] = m; }
             return m;
         }
+        /// Does this mesh have leaves that need cutting out? Everything else is solid, and solid things are a lot cheaper.
+        static readonly Dictionary<Mesh, (bool card, bool soft)> leafKind = new(); public static bool Leafy(Mesh m, bool any) => leafKind.TryGetValue(m, out var k) && (k.card || any && k.soft);
         public static Bounds[] Cols(string n)
         {
             if (cols.TryGetValue(n, out var b)) return b;
@@ -149,6 +170,25 @@ namespace JoesTowing
                 Quad(A(i, p), A(i + 1, p), A(i + 1, q), A(i, q), m);
             }
         }
+        /// Pour another one into this one, leaving behind the points it does not use.
+        public void Add(MB o)
+        {
+            int need = o.v.Count; if (ids.Length < need) ids = new int[need * 2]; else System.Array.Clear(ids, 0, need); var id = ids; foreach (int i in o.t) { if (id[i] == 0) { v.Add(o.v[i]); n.Add(o.n[i]); c.Add(o.c[i]); a.Add(o.a[i]); b.Add(o.b[i]); id[i] = v.Count; } t.Add(id[i] - 1); }
+        }
+        // The same scrap paper every time. In a browser nothing is thrown away until the frame is over, and the whole street map is a lot of paper.
+        static int[] ids = new int[4096]; static readonly MB scrap = new(); void Clear() { v.Clear(); n.Clear(); c.Clear(); a.Clear(); b.Clear(); t.Clear(); }
+        /// Only the shape, for the physics, and what it is made of.
+        public Mesh Shape(string name) { var o = scrap; o.Clear(); o.Add(this); var m = new Mesh { name = name }; if (o.v.Count > 65000) m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; m.SetVertices(o.v); m.SetUVs(1, o.b); m.SetTriangles(o.t, 0); return m; }
+        struct Slim { public Vector3 p; public short nx, ny, nz, nw; public Color32 c; public ushort u0, v0, u1, v1; }
+        /// 32 bytes a point instead of 44, and gone from main memory once the graphics chip has it.
+        public Mesh Packed(string name, int first = 0)
+        {
+            var d = new Unity.Collections.NativeArray<Slim>(v.Count, Unity.Collections.Allocator.Persistent, Unity.Collections.NativeArrayOptions.UninitializedMemory); short S(float x) => (short)Mathf.RoundToInt(Mathf.Clamp(x, -1, 1) * 32767); ushort H(float x) => Mathf.FloatToHalf(x);
+            for (int i = 0; i < v.Count; i++) d[i] = new Slim { p = v[i], nx = S(n[i].x), ny = S(n[i].y), nz = S(n[i].z), c = c[i], u0 = H(a[i].x), v0 = H(a[i].y), u1 = H(b[i].x), v1 = H(b[i].y) };
+            var m = new Mesh { name = name }; if (v.Count > 65000) m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; UnityEngine.Rendering.VertexAttributeDescriptor D(UnityEngine.Rendering.VertexAttribute at, UnityEngine.Rendering.VertexAttributeFormat f, int k) => new(at, f, k);
+            m.SetVertexBufferParams(v.Count, D(UnityEngine.Rendering.VertexAttribute.Position, UnityEngine.Rendering.VertexAttributeFormat.Float32, 3), D(UnityEngine.Rendering.VertexAttribute.Normal, UnityEngine.Rendering.VertexAttributeFormat.SNorm16, 4), D(UnityEngine.Rendering.VertexAttribute.Color, UnityEngine.Rendering.VertexAttributeFormat.UNorm8, 4), D(UnityEngine.Rendering.VertexAttribute.TexCoord0, UnityEngine.Rendering.VertexAttributeFormat.Float16, 2), D(UnityEngine.Rendering.VertexAttribute.TexCoord1, UnityEngine.Rendering.VertexAttributeFormat.Float16, 2));
+            m.SetVertexBufferData(d, 0, 0, v.Count); m.SetTriangles(t, 0); if (first > 0) { m.subMeshCount = 2; m.SetSubMesh(1, new UnityEngine.Rendering.SubMeshDescriptor(0, first)); } m.RecalculateBounds(); m.UploadMeshData(true); d.Dispose(); return m;
+        }
         public Mesh Build(string name = "mb")
         {
             var me = new Mesh { name = name }; if (v.Count > 65000) me.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
@@ -157,7 +197,7 @@ namespace JoesTowing
         public GameObject Spawn(string name, Transform parent, bool collide, bool shadows = false)
         {
             var g = new GameObject(name) { layer = Lay.World }; g.transform.SetParent(parent, false); var me = Build(name);
-            g.AddComponent<MeshFilter>().sharedMesh = me; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = Lib.world; r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
+            g.AddComponent<MeshFilter>().sharedMesh = me; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = Lib.ground; r.lightProbeUsage = UnityEngine.Rendering.LightProbeUsage.Off;
             r.shadowCastingMode = shadows ? UnityEngine.Rendering.ShadowCastingMode.On : UnityEngine.Rendering.ShadowCastingMode.Off;
             if (collide) g.AddComponent<MeshCollider>().sharedMesh = me; return g;
         }

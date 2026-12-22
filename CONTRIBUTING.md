@@ -16,7 +16,11 @@ New jokes, jobs, vehicles and fixes are welcome. Open a pull request.
 | `blender/` | Python scripts that build every model. No hand-made files to lose |
 | `game/Assets/Scripts/Training.cs` | The first day: Uncle Dub's lessons, key cards, how-to cards, the reversing lines |
 | `game/Assets/Scripts/Gfx.cs` | The graphics levels and the thing that picks one |
-| `audio/make_audio.py` | Every sound and song, generated |
+| `game/Assets/Scripts/Lite.cs`, `Shaders/TowLite.hlsl` | How POTATO and LOW are drawn: light worked out per corner, almost nothing per pixel |
+| `game/Assets/Scripts/Lod.cs`, `Lib.Far` in `Core.cs` | Simpler versions of every model for far away, made while loading |
+| `game/Assets/Shaders/TowFull.hlsl`, `TowLite.hlsl` | How everything is painted: the full version, and the one for slow computers |
+| `game/Assets/Scripts/Glow.cs` | Lamp halos, wet street reflections, tyre marks, grass |
+| `audio/make_audio.py`, `sounds.py`, `songs.py` | The noises (synthesized, then recorded over with MOSS-SoundEffect) and the radio (ACE-Step) |
 | `audio/cast.py`, `lines.py`, `voice.py` | Who sounds like what, finding every spoken line in the code, and recording it |
 | `docs/` | The website, plus the browser build in `docs/play` |
 
@@ -28,7 +32,7 @@ New lines need a recording. `python3 audio/lines.py` finds them and `python audi
 
 ## Before you send it
 
-Run the robot over the kinds of jobs you touched, with a few seeds: `./play.sh "JOBS=roll SEED=1" "JOBS=roll SEED=2"`. It is not a great driver and fails now and then, so look at the screenshot in `builds/shots` before you blame yourself. `TEST=school` takes the training, `TEST=winch` flips and drags cars from every angle, and `TEST=bench Q=2` measures drawing speed.
+Run the robot over the kinds of jobs you touched, with a few seeds: `./play.sh "JOBS=roll SEED=1" "JOBS=roll SEED=2"`. It is not a great driver and fails now and then, so look at the screenshot in `builds/shots` before you blame yourself. `TEST=school` takes the training, `TEST=winch` flips and drags cars from every angle, and `TEST=bench Q=2` measures drawing speed. In a browser, add `?bench=0` to the address for the same thing.
 
 ## House rules
 

@@ -7,8 +7,8 @@ namespace JoesTowing
     /// Everybody else on the road. They are all worse drivers than Joe.
     public class Traffic : MonoBehaviour
     {
-        class Car { public Vehicle v; public Edge e, next; public float s, sp, lane, laneW, stuck, honk, skill, curve = -1, curveLen, wait, laneNow; public Vector3 c0, c1, c2, c3; public bool wrecked; public float life; public string why; public float ghost; }
-        public static Traffic I; readonly List<Car> cars = new(); readonly List<Person> peds = new(); readonly Dictionary<Person, (Edge e, float s, int side, int dir)> walk = new(); public bool on = true; public int max; float spawnT, pedT; public List<Bounds> keepOut = new(); Mesh disc; Material[] lamp; readonly List<Matrix4x4>[] lampM = { new(), new(), new() }; readonly List<Light> street = new(); float lightT; public readonly HashSet<Vehicle> hits = new();
+        class Car { public Vehicle v; public Edge e, next; public float s, sp, lane, laneW, stuck, honk, skill, curve = -1, curveLen, wait, laneNow; public Vector3 c0, c1, c2, c3; public bool wrecked; public float life; public string why; public float ghost, calm; public System.Action<float, Collision> hit; }
+        public static Traffic I; readonly List<Car> cars = new(); readonly List<Person> peds = new(); readonly Dictionary<Person, (Edge e, float s, int side, int dir)> walk = new(); public bool on = true; public int max; float spawnT, pedT; public List<Bounds> keepOut = new(); Mesh disc; Material[] lamp; public readonly List<Matrix4x4>[] lampM = { new(), new(), new() }; readonly List<Light> street = new(); float lightT; public readonly HashSet<Vehicle> hits = new();
         void Awake()
         {
             I = this; max = Gfx.Cur.cars; var mb = new MB(); var w = new Mt("#ffffff"); for (int i = 0; i < 14; i++) { float a = i * Mathf.PI * 2 / 14, b = (i + 1) * Mathf.PI * 2 / 14; mb.Quad(Vector3.zero, new Vector3(Mathf.Cos(b), Mathf.Sin(b)) * .14f, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * .14f, Vector3.zero, w); } disc = mb.Build("lamp");
@@ -36,7 +36,7 @@ namespace JoesTowing
         void FixedUpdate() { double t0 = Bench.Now; FixedUpdate_(); Bench.Took("traffic fixed", t0); }
         void FixedUpdate_()
         {
-            if (!World.I || !on) return; float dt = Time.fixedDeltaTime; for (int i = cars.Count - 1; i >= 0; i--) { var c = cars[i]; if (!c.v) { cars.RemoveAt(i); continue; } float q = U.FlatDist(c.v.transform.position, Focus); if (q > 330 || c.v.transform.position.y < -30) { Destroy(c.v.gameObject); cars.RemoveAt(i); continue; } if (!c.wrecked) Drive(c, dt); else { c.life += dt; c.v.blink = 2; if (c.life > 9 && c.v.Upright && c.v.speed < .5f && q > 45 && !(TowTruck.Cur && TowTruck.Cur.Has(c.v))) { Destroy(c.v.gameObject); cars.RemoveAt(i); } } }
+            if (!World.I || !on) return; float dt = Time.fixedDeltaTime; for (int i = cars.Count - 1; i >= 0; i--) { var c = cars[i]; if (!c.v) { cars.RemoveAt(i); continue; } float q = U.FlatDist(c.v.transform.position, Focus); if (q > 330 || c.v.transform.position.y < -30) { Destroy(c.v.gameObject); cars.RemoveAt(i); continue; } if (!c.wrecked) Drive(c, dt); else { c.life += dt; c.v.blink = 2; c.calm = c.v.speed is < .3f and > -.3f ? c.calm + dt : 0; if (c.calm > 2.6f && Recover(c)) continue; if (c.life > 9 && c.v.Upright && c.v.speed < .5f && q > 45 && !(TowTruck.Cur && TowTruck.Cur.Has(c.v))) { Destroy(c.v.gameObject); cars.RemoveAt(i); } } }
         }
         public string Why(Vehicle v) { var c = cars.Find(x => x.v == v); return c == null ? "not traffic" : $"wrecked {c.wrecked} left {c.e.len - c.s:0} curve {c.curve:0.0} lane {c.lane:0.0} stuck {c.stuck:0} wait {c.wait:0.0} why {c.why} sig {(c.e.b.signal ? Signal(c.e.b.p, Ns(v.transform.forward)) : -1)}"; }
         static bool Ns(Vector3 d) => Mathf.Abs(d.z) > Mathf.Abs(d.x);
@@ -63,7 +63,23 @@ namespace JoesTowing
             var tt = TowTruck.Cur; if (tt) { Check(c, tt.v); if (tt.load) Check(c, tt.load); if (tt.trailer) Check(c, tt.trailer); }
         }
         void Check(Car c, Vehicle o) { var d = o.Pos - c.v.Pos; if (d.sqrMagnitude > 420) return; var l = Quaternion.Inverse(c.v.transform.rotation) * d; float ez = Mathf.Abs(Vector3.Dot(o.transform.forward, c.v.transform.forward)) * o.half.z + Mathf.Abs(Vector3.Dot(o.transform.right, c.v.transform.forward)) * o.half.x, ex = Mathf.Abs(Vector3.Dot(o.transform.forward, c.v.transform.right)) * o.half.z + Mathf.Abs(Vector3.Dot(o.transform.right, c.v.transform.right)) * o.half.x; if (Mathf.Abs(l.y) < o.half.y + c.v.half.y + .3f && Mathf.Abs(l.z) < ez + c.v.half.z + .35f + Mathf.Max(0, o.rb.linearVelocity.magnitude + c.sp) * .03f && Mathf.Abs(l.x) < ex + c.v.half.x + .2f) Wake(c); }
-        void Wake(Car c) { if (c.wrecked) return; c.wrecked = true; var v = c.v; var vel = v.transform.forward * c.sp; v.kinematicAI = false; v.rb.isKinematic = false; v.rb.linearVelocity = vel; v.handbrake = true; v.brake = 0; v.onCrash += (imp, col) => { var o = col.rigidbody ? col.rigidbody.GetComponent<Vehicle>() : null; if (o && (o.driven || TowTruck.Cur && (o == TowTruck.Cur.load || o == TowTruck.Cur.trailer))) Hit(v, imp); }; foreach (var w in v.wheels) w.comp = v.def.susp * .45f; }
+        void Wake(Car c) { if (c.wrecked) return; c.wrecked = true; var v = c.v; var vel = v.transform.forward * c.sp; v.kinematicAI = false; v.rb.isKinematic = false; v.rb.linearVelocity = vel; v.handbrake = true; v.brake = 0; v.onCrash += c.hit = (imp, col) => { var o = col.rigidbody ? col.rigidbody.GetComponent<Vehicle>() : null; if (o && (o.driven || TowTruck.Cur && (o == TowTruck.Cur.load || o == TowTruck.Cur.trailer))) Hit(v, imp); }; foreach (var w in v.wheels) w.comp = v.def.susp * .45f; }
+        /// It was only a nudge: sigh, honk, find the lane again and carry on to work.
+        bool Recover(Car c)
+        {
+            c.calm = 1.4f; var v = c.v; if (!v.Upright || v.damage > .12f || v.rb.angularVelocity.sqrMagnitude > .05f) return false; var pos = v.transform.position; var fwd = v.transform.forward;
+            var tt = TowTruck.Cur; if (tt) { if (tt.Has(v)) return false; foreach (var l in tt.lines) if (l.load == v) return false; if (Close(c, tt.v) || tt.load && Close(c, tt.load) || tt.trailer && Close(c, tt.trailer)) return false; }
+            if (c.curve >= 0)
+            {   // half way round a corner: draw a new corner from here
+                float L = Vector3.Distance(pos, c.c3); var d1 = Dir(c.next); if (L < 2 || Vector3.Angle(fwd, c.c3 - pos) > 50) return false; c.c0 = pos; c.c1 = pos + fwd * L * .45f; c.c2 = c.c3 - d1 * L * .45f; c.curve = 0; c.curveLen = L * 1.06f;
+            }
+            else
+            {
+                float s = c.s; Vector3 np = default, nd = fwd; for (int i = 0; i < 3; i++) { np = Map.Along(c.e, s, out nd); s = Mathf.Clamp(s + Vector3.Dot(pos - np, nd.normalized), 0, c.e.len - .3f); } np = Map.Along(c.e, s, out nd); float side = Vector3.Dot(pos - np, Vector3.Cross(Vector3.up, nd).normalized); if (Mathf.Abs(side) > 5 || Vector3.Angle(fwd.Flat(), nd.Flat()) > 32 || Mathf.Abs(pos.y - np.y) > 1) return false; c.s = s; c.laneNow = side; c.lane = c.laneW == 0 ? 0 : side < 0 ? -c.laneW : c.laneW;
+            }
+            v.onCrash -= c.hit; c.hit = null; c.wrecked = false; c.life = c.calm = c.stuck = c.sp = 0; v.kinematicAI = true; v.rb.linearVelocity = v.rb.angularVelocity = Vector3.zero; v.rb.isKinematic = true; v.handbrake = false; v.blink = 0; if (Random.value < .6f) Au.At(v.def.cls == 3 ? "horn_air" : "horn_small", pos, .5f, Random.Range(.75f, 1.25f)); return true;
+        }
+        bool Close(Car c, Vehicle o) { var l = Quaternion.Inverse(c.v.transform.rotation) * (o.Pos - c.v.Pos); float f = Mathf.Abs(Vector3.Dot(o.transform.forward, c.v.transform.forward)), r = Mathf.Abs(Vector3.Dot(o.transform.right, c.v.transform.forward)); return Mathf.Abs(l.z) < f * o.half.z + r * o.half.x + c.v.half.z + .7f && Mathf.Abs(l.x) < r * o.half.z + f * o.half.x + c.v.half.x + .3f; }
         void Hit(Vehicle v, float imp) { if (!hits.Add(v)) return; Game.I.OnFender(v, imp); }
         public void Bumped(Vehicle v, Collision col) { var c = cars.Find(x => x.v == v); if (c != null) { Wake(c); var o = col.rigidbody ? col.rigidbody.GetComponent<Vehicle>() : null; if (o && o.driven) Hit(v, col.impulse.magnitude / v.def.mass); } }
         static Vector3 Dir(Edge e) => (e.pts[1] - e.pts[0]).normalized;

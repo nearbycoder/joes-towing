@@ -64,8 +64,9 @@ namespace JoesTowing
         void Dot(VertexHelper vh, Vector2 p, float r, Color32 c, int n = 14, float a0 = 0) { int s = vh.currentVertCount; var v = UIVertex.simpleVert; v.color = c; v.position = p; vh.AddVert(v); for (int i = 0; i < n; i++) { float a = a0 + i * Mathf.PI * 2 / n; v.position = p + new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * r; vh.AddVert(v); } for (int i = 0; i < n; i++) vh.AddTriangle(s, s + 1 + i, s + 1 + (i + 1) % n); }
         protected override void OnPopulateMesh(VertexHelper vh)
         {
-            vh.Clear(); if (Map.streets.Count == 0) return; if (hwy == null) { hwy = new(); for (int i = 0; i <= 90; i++) { Map.LoopAt(i / 90f * Map.LoopLen, out var p, out _); hwy.Add(new Vector2(p.x, p.z)); } } float k = scale; var r = Map.RiverPts; for (int i = 0; i + 1 < r.Length; i++) { Seg(vh, M(r[i].x, r[i].y), M(r[i + 1].x, r[i + 1].y), 125 * k, new Color32(60, 110, 150, 255)); Dot(vh, M(r[i].x, r[i].y), 62 * k, new Color32(60, 110, 150, 255)); }
-            var ew = Mathf.Max(1.5f, 10 * k); foreach (var s in Map.streets) Seg(vh, s.ns ? M(s.c, s.a) : M(s.a, s.c), s.ns ? M(s.c, s.b) : M(s.b, s.c), Mathf.Max(big ? 1.5f : 2.5f, (s.major ? 15 : 9) * k), s.major ? new Color32(150, 162, 182, 255) : new Color32(92, 104, 126, 255)); for (int i = 0; i + 1 < hwy.Count; i++) Seg(vh, M(hwy[i].x, hwy[i].y), M(hwy[i + 1].x, hwy[i + 1].y), Mathf.Max(4, 26 * k), new Color32(214, 150, 62, 255));
+            vh.Clear(); if (Map.streets.Count == 0) return; if (hwy == null) { hwy = new(); for (int i = 0; i <= 90; i++) { Map.LoopAt(i / 90f * Map.LoopLen, out var p, out _); hwy.Add(new Vector2(p.x, p.z)); } } float k = scale; var r = Map.RiverPts; float W = big ? 1e9f : rectTransform.rect.width * .75f / k; bool In(float ax, float az, float bx, float bz, float pad) => Mathf.Min(ax, bx) - pad < center.x + W && Mathf.Max(ax, bx) + pad > center.x - W && Mathf.Min(az, bz) - pad < center.y + W && Mathf.Max(az, bz) + pad > center.y - W;      // the rest of Tulsa is behind the frame anyway
+            for (int i = 0; i + 1 < r.Length; i++) { if (!In(r[i].x, r[i].y, r[i + 1].x, r[i + 1].y, 70)) continue; Seg(vh, M(r[i].x, r[i].y), M(r[i + 1].x, r[i + 1].y), 125 * k, new Color32(60, 110, 150, 255)); Dot(vh, M(r[i].x, r[i].y), 62 * k, new Color32(60, 110, 150, 255)); }
+            var ew = Mathf.Max(1.5f, 10 * k); foreach (var s in Map.streets) if (s.ns ? In(s.c, s.a, s.c, s.b, 12) : In(s.a, s.c, s.b, s.c, 12)) Seg(vh, s.ns ? M(s.c, s.a) : M(s.a, s.c), s.ns ? M(s.c, s.b) : M(s.b, s.c), Mathf.Max(big ? 1.5f : 2.5f, (s.major ? 15 : 9) * k), s.major ? new Color32(150, 162, 182, 255) : new Color32(92, 104, 126, 255)); for (int i = 0; i + 1 < hwy.Count; i++) if (In(hwy[i].x, hwy[i].y, hwy[i + 1].x, hwy[i + 1].y, 20)) Seg(vh, M(hwy[i].x, hwy[i].y), M(hwy[i + 1].x, hwy[i + 1].y), Mathf.Max(4, 26 * k), new Color32(214, 150, 62, 255));
             if (route != null) for (int i = 0; i + 1 < route.Count; i++) Seg(vh, M(route[i].x, route[i].z), M(route[i + 1].x, route[i + 1].z), big ? 5 : 6.5f, new Color32(86, 196, 255, 255)); var half = rectTransform.rect.size / 2 - Vector2.one * 14;
             foreach (var b in blips) { var p = M(b.p.x, b.p.z); if (!big && b.kind > 0) { float R = Mathf.Min(half.x, half.y); if (p.magnitude > R) p = p.normalized * R; } float z = b.kind == 2 ? 11 : b.kind == 1 ? 8 : 5; Dot(vh, p, z + 2.5f, new Color32(10, 14, 20, 255), b.kind == 2 ? 4 : 14); Dot(vh, p, z, b.c, b.kind == 2 ? 4 : 14); }
             var me = World.I ? World.I.focus : Vector3.zero; float yaw = Hud.Heading * Mathf.Deg2Rad; var c = M(me.x, me.z); float a = yaw - rot; Vector2 D(float an, float l) => c + new Vector2(Mathf.Sin(a + an), Mathf.Cos(a + an)) * l; int st = vh.currentVertCount; foreach (var (sz, col) in new[] { (1.45f, new Color32(10, 14, 20, 255)), (1f, new Color32(255, 80, 60, 255)) }) { st = vh.currentVertCount; var v = UIVertex.simpleVert; v.color = col; v.position = D(0, 14 * sz); vh.AddVert(v); v.position = D(2.5f, 11 * sz); vh.AddVert(v); v.position = D(Mathf.PI, 4 * sz); vh.AddVert(v); v.position = D(-2.5f, 11 * sz); vh.AddVert(v); vh.AddTriangle(st, st + 1, st + 2); vh.AddTriangle(st, st + 2, st + 3); }
@@ -76,7 +77,7 @@ namespace JoesTowing
     /// Everybody talking. Lines are "who: what they said"; press Use to hurry them along.
     public class Talk : MonoBehaviour
     {
-        public static Talk I; class Ln { public string who, text; public string[] parts; public AudioClip[] voice; public float[] at, len; public int[] from; public int saying = -1; public bool any; } readonly Queue<Ln> q = new(); Ln cur; float t, dur, wait; int shown; bool reveal, held; public bool Speaking => cur != null || q.Count > 0 || picking; float late; RectTransform box, opts; Image face, bg; Text name_, body, hint; CanvasGroup cg; bool picking; public int picked = -1; float autoPick; public static bool fast;
+        public static Talk I; class Ln { public string who, text; public string[] parts; public AudioClip[] voice; public int[] from; } readonly Queue<Ln> q = new(); Ln cur; bool reveal, held; public bool Speaking => cur != null || q.Count > 0 || picking; RectTransform box, opts; Image face, bg; Text name_, body, hint; CanvasGroup cg; bool picking; public int picked = -1; float autoPick; public static bool fast;
         public static Talk Make(Transform ui)
         {
             var r = Ui.Box(ui, "talk").At(.5f, 0, 0, 34, 860, 132); var k = I = r.gameObject.AddComponent<Talk>(); k.box = r; k.cg = r.gameObject.AddComponent<CanvasGroup>(); k.cg.blocksRaycasts = true; k.bg = Ui.Img(r, Ui.Panel, Ui.Round); k.bg.rectTransform.Fill(58); var f = Ui.Img(r, Ui.Panel2, Ui.Circle); f.rectTransform.At(0, .5f, -8, 6, 142, 142); k.face = Ui.Img(f.transform, Color.white); k.face.rectTransform.Fill(4, 4, 4, 4); k.face.preserveAspect = true; k.name_ = Ui.Txt(r, "", 25, Ui.Yellow, Lib.fat); k.name_.rectTransform.At(0, 1, 148, -9, 600, 32); k.body = Ui.Txt(r, "", 26, Ui.Cream, Lib.slim, TextAnchor.UpperLeft); k.body.rectTransform.Fill(148, 8, 22, 42); k.body.lineSpacing = .92f; k.hint = Ui.Txt(r, "", 17, Ui.Dim, Lib.bold, TextAnchor.LowerRight); k.hint.rectTransform.At(1, 0, -14, 6, 200, 22);
@@ -84,11 +85,13 @@ namespace JoesTowing
         }
         public static void Say(string script) { if (!I) return; foreach (var raw in script.Split('\n')) { var s = raw.Trim(); if (s.Length == 0) continue; int c = s.IndexOf(':'); if (c < 1 || c > 9) { I.q.Enqueue(I.New("you", s)); continue; } I.q.Enqueue(I.New(s.Substring(0, c).Trim(), s.Substring(c + 1).Trim())); } }
         /// A bar in a script splits a line into pieces that were recorded separately, so "Got a sedan down.| Outside KwikTrek." needs no recording of its own.
-        Ln New(string who, string text) { var l = new Ln { who = who, parts = text.Split('|') }; l.text = string.Concat(l.parts); int n = l.parts.Length; l.voice = new AudioClip[n]; l.at = new float[n]; l.len = new float[n]; l.from = new int[n]; foreach (var p in l.parts) Voice.Warm(who, p); return l; }
+        Ln New(string who, string text) { var l = new Ln { who = who, parts = text.Split('|') }; l.text = string.Concat(l.parts); int n = l.parts.Length; l.voice = new AudioClip[n]; l.from = new int[n]; int ch = 0; for (int i = 0; i < n; i++) { l.from[i] = ch; ch += l.parts[i].Length; } foreach (var p in l.parts) Voice.Warm(who, p); return l; }
         /// A throwaway line: only shown if nobody else is talking.
         public static void Bark(string who, string text) { if (I && !I.Speaking) Say(who + ": " + text); }
-        public static void Hush() { if (!I) return; I.q.Clear(); if (I.cur != null) I.End(); }
-        void End() { foreach (var p in Person.all) if (p.id == cur.who) p.talking = false; Au.Shut(); foreach (var v in cur.voice) if (v) Voice.Done(v); cur = null; if (q.Count == 0) t = 0; }
+        /// Stop talking. Whoever was mid-word fades out, and there is a breath before anybody else starts.
+        public static void Hush() { if (!I) return; I.q.Clear(); if (I.cur != null) I.End(true); }
+        /// Something new to say that matters more than the lines still waiting. Nobody gets cut off for it unless they have a lot left.
+        public static void Next(string script) { if (!I) return; I.q.Clear(); if (I.cur != null) { if (I.Left > 3.2f || I.reveal) I.End(true); else I.last = true; } Say(script); }
         public static IEnumerator Run(string script) { Say(script); while (I.Speaking) yield return null; }
         public static IEnumerator Choose(params string[] o)
         {
@@ -98,16 +101,38 @@ namespace JoesTowing
         }
         void Update()
         {
-            float dt = Time.unscaledDeltaTime; bool still = Time.timeScale == 0 && !fast; if (still != held) Au.Hold(held = still); if (still) return; if (cur == null && q.Count > 0 && (fast || Voice.Ready(q.Peek().who, q.Peek().parts) || (late += dt) > 2.5f)) { late = 0; cur = q.Dequeue(); t = 0; shown = 0; reveal = false; wait = 0; float at = 0; int ch = 0; for (int i = 0; i < cur.parts.Length; i++) { var p = cur.parts[i]; var v = cur.voice[i] = Voice.Get(cur.who, p); cur.any |= v; cur.at[i] = at; cur.from[i] = ch; cur.len[i] = v ? v.length : p.Length / 46f + (i == cur.parts.Length - 1 ? 0 : .1f); at += cur.len[i] + (v ? .06f : 0); ch += p.Length; } dur = at + (cur.any ? .32f : 1.15f + cur.text.Length * .022f); if (fast) dur = .15f; var c = Cast.All.TryGetValue(cur.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1; name_.color = U.Hex(c.Item3); var fs = Lib.Face(cur.who == "santa" ? "joe" : cur.who); face.transform.parent.gameObject.SetActive(fs && cur.who != "santa"); face.sprite = fs; if (cur.who is "cow" or "goose" or "dog") Au.Play(cur.who == "cow" ? "moo" : cur.who == "dog" ? "bark" : "goose", .5f); }
-            if (cur != null)
-            {
-                // browsers unpack sound in their own time: give them a moment before the first word
-                if (cur.any && t == 0 && wait < 1.2f && !fast && Array.Exists(cur.voice, v => v && v.loadState == AudioDataLoadState.Loading)) { wait += dt; return; }
-                t += dt; int k = 0; while (k + 1 < cur.parts.Length && t >= cur.at[k + 1]) k++; if (k != cur.saying) { cur.saying = k; if (cur.voice[k] && !fast) Au.Speak(cur.voice[k]); }
-                float into = t - cur.at[k]; int n = reveal ? cur.text.Length : Mathf.Min(cur.text.Length, cur.from[k] + (int)Mathf.Min(cur.parts[k].Length, cur.voice[k] ? cur.parts[k].Length * into / Mathf.Max(.3f, cur.len[k] * .86f) + 2 : into * 46)); if (n > shown) { if (!cur.voice[k] && cur.who != "you" && char.IsLetter(cur.text[n - 1]) && !(cur.who is "cow" or "goose" or "dog") && Voice.Spoken(cur.parts[k]).Length > 0) Au.Babble(Cast.All.TryGetValue(cur.who, out var c) ? c.pitch : 1); shown = n; } body.text = cur.text.Substring(0, n) + (n < cur.text.Length ? "<color=#00000000>" + cur.text.Substring(n) + "</color>" : ""); bool full = n >= cur.text.Length, mute = cur.voice[k] ? into > cur.len[k] - .08f : full; foreach (var p in Person.all) if (p.id == cur.who) p.talking = !mute; hint.text = In.touch ? "tap ▸" : In.Key(Act.Use) + " ▸";
-                if (t > .15f && !picking && (In.Down(Act.Next) || In.Down(Act.Use) && !Hud.HasPrompt)) { if (!full) reveal = true; else t = dur + 1; In.Eat = true; } if (t > dur) End();
-            }
+            float dt = Mathf.Min(Time.unscaledDeltaTime, .1f); bool still = Time.timeScale == 0 && !fast; if (still != held) Au.Hold(held = still); if (still) return; rest -= dt;
+            if (cur == null && q.Count > 0 && rest <= 0) { Sweep(); if (fast || Voice.Ready(q.Peek().who, q.Peek().parts) || (late += dt) > 5) Begin(q.Dequeue()); }
+            if (cur != null) Speak(dt);
             cg.alpha = Mathf.MoveTowards(cg.alpha, cur != null ? 1 : 0, dt * 8); box.anchoredPosition = new Vector2(0, Mathf.Lerp(14, 34, cg.alpha));
         }
+
+        // One voice at a time. What happens next hangs on the sound itself having ended, not on a stopwatch: slow computers, late downloads and
+        // hiccups all used to let the next line start on top of the last one.
+        int k; float into, len, rest, late; bool gap, last, any; readonly List<AudioClip> done = new(); int shown; public static int overlaps;
+        float Left => cur == null ? 0 : Mathf.Max(0, len - into) + (last || k + 1 >= cur.parts.Length ? 0 : 9);
+        void Sweep() { foreach (var c in done) if (c) Voice.Done(c); done.Clear(); }
+        void Begin(Ln l)
+        {
+            late = 0; cur = l; k = -1; shown = 0; gap = last = reveal = any = false; for (int i = 0; i < l.parts.Length; i++) { l.voice[i] = fast ? null : Voice.Get(l.who, l.parts[i]); any |= l.voice[i]; }
+            var c = Cast.All.TryGetValue(l.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1; name_.color = U.Hex(c.Item3); var fs = Lib.Face(l.who == "santa" ? "joe" : l.who); face.transform.parent.gameObject.SetActive(fs && l.who != "santa"); face.sprite = fs; hint.text = In.touch ? "tap ▸" : In.Key(Act.Use) + " ▸"; body.text = ""; Part(0);
+        }
+        /// How long people wait after saying this.
+        static float Breath(string s) { s = s.TrimEnd(' ', '"', '\'', '*', ')'); return s.Length == 0 ? .1f : s.EndsWith("...") ? .42f : s[^1] is '.' or '!' or '?' ? .30f : s[^1] is ',' or ':' or ';' or '-' ? .14f : .06f; }
+        void Part(int i)
+        {
+            k = i; into = 0; gap = false; var v = cur.voice[i]; string who = cur.who, p = cur.parts[i]; if (v && !fast) { len = v.length; if (Au.Talking) { overlaps++; Debug.Log("INFO overlap"); } Au.Speak(v); foreach (var x in Person.all) if (x.id == who) x.talking = true; return; }
+            string snd = who is "cow" ? "moo" : who == "dog" ? "bark" : who == "goose" ? "goose" : null; if (snd != null && i == 0) Au.Play(snd, .5f); bool end = i == cur.parts.Length - 1; len = fast ? .1f : p.Length / 46f + (!end ? .1f : any ? .1f : .85f + cur.text.Length * .022f); if (snd != null && !fast) len = Mathf.Max(len, Lib.Clip(snd).length); foreach (var x in Person.all) if (x.id == who) x.talking = snd == null;
+        }
+        void Speak(float dt)
+        {
+            into += dt; var v = cur.voice[k]; string p = cur.parts[k]; bool over;
+            if (gap) over = into >= len; else if (v && !fast) { float at = Au.Heard; if (at > 0) into = at; over = into > .2f && !Au.Talking || into > len + 1.2f; } else over = into >= len;
+            if (!gap) { int n = reveal ? cur.text.Length : Mathf.Min(cur.text.Length, cur.from[k] + (int)Mathf.Min(p.Length, v ? p.Length * into / Mathf.Max(.3f, len * .9f) + 2 : into * 46)); if (n > shown) { if (!v && !any && !fast && cur.who != "you" && char.IsLetter(cur.text[n - 1]) && !(cur.who is "cow" or "goose" or "dog") && Voice.Spoken(p).Length > 0) Au.Babble(Cast.All.TryGetValue(cur.who, out var c) ? c.pitch : 1); shown = n; body.text = cur.text.Substring(0, n) + (n < cur.text.Length ? "<color=#00000000>" + cur.text.Substring(n) + "</color>" : ""); } if (!v && into * 46 > p.Length || v && into > len - .1f) Quiet(); }
+            if (!picking && (into > .15f || k > 0) && (In.Down(Act.Next) || In.Down(Act.Use) && !Hud.HasPrompt)) { In.Eat = true; if (shown < cur.text.Length) { reveal = true; shown = 0; } else { End(true); return; } }
+            if (!over) return; if (gap) { Part(k + 1); return; } Quiet(); if (k + 1 >= cur.parts.Length || last) { End(false); return; } gap = true; into = 0; len = fast ? 0 : Breath(p);
+        }
+        void Quiet() { foreach (var x in Person.all) if (x.id == cur.who) x.talking = false; }
+        void End(bool cut) { Quiet(); foreach (var v in cur.voice) if (v) done.Add(v); Au.Shut(cut); string who = cur.who; cur = null; rest = fast ? 0 : cut ? .34f : q.Count > 0 && q.Peek().who == who ? .36f : .48f; }
     }
 }

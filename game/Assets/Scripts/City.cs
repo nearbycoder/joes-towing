@@ -13,7 +13,7 @@ namespace JoesTowing
         static Vector2Int Key(float x, float z) => new(Mathf.FloorToInt(x / Chunk), Mathf.FloorToInt(z / Chunk));
         MB Solid(float x, float z) { var k = Key(x, z); if (!solid.TryGetValue(k, out var m)) solid[k] = m = new MB(); return m; }
         MB Paint(float x, float z) { var k = Key(x, z); if (!paint.TryGetValue(k, out var m)) paint[k] = m = new MB(); return m; }
-        void FlushGround() { foreach (var m in solid.Values) m.Spawn("lots", root, true); foreach (var m in paint.Values) m.Spawn("paint", root, false); solid.Clear(); paint.Clear(); }
+        System.Collections.IEnumerator FlushGround() { int k = 0; foreach (var m in solid.Values) { Lay_(m, "lots", Pour.Flat); if (++k % 24 == 0) yield return null; } solid.Clear(); foreach (var m in paint.Values) { Add(m, Pour.Paint); if (++k % 24 == 0) yield return null; } paint.Clear(); }
 
         void Lot(float x0, float z0, float x1, float z1, in Mt m, bool stripes = false, bool alongX = true, float y = .05f)
         {
@@ -28,7 +28,9 @@ namespace JoesTowing
             public Vector3 P(float along, float depth, float y = 0) => k == 0 ? new(along, y, line + depth) : k == 1 ? new(along, y, line - depth) : k == 2 ? new(line + depth, y, along) : new(line - depth, y, along);
         }
         void Pad(Side s, float a0, float d0, float a1, float d1, in Mt m, float y = .05f) { var p = s.P(a0, d0); var q = s.P(a1, d1); var a = Vector3.Min(p, q); var b = Vector3.Max(p, q); Lot(a.x, a.z, b.x, b.z, m, false, true, y); }
-        void Line(Side s, float a0, float d0, float a1, float d1, in Mt m, float y = .07f) { var p = s.P(a0, d0); var q = s.P(a1, d1); var a = Vector3.Min(p, q); var b = Vector3.Max(p, q); Paint(a.x, a.z).Rect(a.x, a.z, b.x, b.z, y, m); }
+        void Line(Side s, float a0, float d0, float a1, float d1, in Mt m, float y = .07f) { var p = s.P(a0, d0); var q = s.P(a1, d1); var a = Vector3.Min(p, q); var b = Vector3.Max(p, q); Paint(a.x, a.z).Rect(a.x, a.z, b.x, b.z, y, m); for (int i = Mathf.FloorToInt(a.x * 2); i <= Mathf.FloorToInt(b.x * 2); i++) for (int j = Mathf.FloorToInt(a.z * 2); j <= Mathf.FloorToInt(b.z * 2); j++) Bare.Add(new(i, j)); }
+        /// Half-metre squares where nothing grows: garden paths and other things painted on the lawn.
+        public readonly HashSet<Vector2Int> Bare = new();
         static readonly Mt[] Lawns = { new("#5f7a3a", .08f, 5), new("#74803f", .08f, 5), new("#8a8448", .08f, 5), new("#577238", .08f, 5), new("#968a55", .08f, 5), new("#6a7b41", .08f, 5) };
         static readonly Mt Tar = new("#202124", .28f, 4), Oil = new("#2c2b2c", .5f, 4), Scuff = new("#303135", .3f, 4), LotTar = new("#4c4d50", .2f, 4), LotOld = new("#64635f", .15f, 4), Wire = new("#121316", .2f), Mulch = new("#4a3226", .1f, 13), Red = new("#b7382c", .35f), Blue = new("#2d62a8", .35f), Brick = new("#7d4a38", .2f, 2);
 
@@ -105,7 +107,7 @@ namespace JoesTowing
                 q0 -= 6; q1b += 6; float e = hw + w; foreach (var g in new[] { -1f, 1f }) { var p0 = SP(s, q0, g * e, -1.3f); var p1 = SP(s, q1b, g * (e + .4f), 1.05f); mb.Box(Vector3.Min(p0, p1), Vector3.Max(p0, p1), Mt.Barrier, true); }
                 mb.Quad(SP(s, q0, e, -1.2f), SP(s, q1b, e, -1.2f), SP(s, q1b, -e, -1.2f), SP(s, q0, -e, -1.2f), Mt.Barrier); for (float q = q0 + 14; q < q1b - 6; q += 22) { var p0 = SP(s, q - 1, -e + 1, -9); var p1 = SP(s, q + 1, e - 1, -1.2f); mb.Box(Vector3.Min(p0, p1), Vector3.Max(p0, p1), Mt.Concrete); }
             }
-            mb.Spawn(s.name, root, true);
+            Lay_(mb, s.name, Pour.Flat);
         }
         /// Sagging cable, drawn as two crossed ribbons.
         void Cable(Vector3 a, Vector3 b, float sag, float th = .017f)

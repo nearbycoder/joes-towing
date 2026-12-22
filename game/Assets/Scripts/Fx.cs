@@ -40,24 +40,62 @@ namespace JoesTowing
     public class Au : MonoBehaviour
     {
         public static Au I; public static float sfx = .9f, music = .55f, voice = .9f; readonly List<AudioSource> pool = new(); int next; AudioSource ui, mus, vox, rain, wind; float voxT; int station; public string forced;
-        public static readonly (string clip, string name, string tag)[] Stations = { ("music_hook", "K-TOW 98.5 \"The Hook\"", "Bluegrass for people who back up for a living"), ("music_reddirt", "Red Dirt 104", "Songs about trucks, by trucks"), ("music_wreck", "The Wreck 66.6", "Loud guitars, louder ads for Brad"), ("music_smooth", "Smooth Traffic 88.1", "You are number 47 in the queue"), ("music_jingle", "The Jingle Hook", "All Christmas. All banjo. No mercy."), (null, "Radio Off", "Just you and your thoughts. Uh oh.") };
-        void Awake() { I = this; for (int i = 0; i < 18; i++) { var a = new GameObject("a").AddComponent<AudioSource>(); a.transform.SetParent(transform); a.spatialBlend = 1; a.rolloffMode = AudioRolloffMode.Linear; a.minDistance = 4; a.maxDistance = 90; a.dopplerLevel = 0; a.playOnAwake = false; pool.Add(a); } ui = Src(); mus = Src(); mus.loop = true; vox = Src(); rain = Src(); rain.clip = Lib.Clip("rain"); rain.loop = true; rain.volume = 0; rain.Play(); wind = Src(); wind.clip = Lib.Clip("wind"); wind.loop = true; wind.volume = 0; wind.Play(); }
+        public static readonly (string[] songs, string name, string tag)[] Stations = { (new[] { "hook_theme", "hook_backin", "hook_breakdown" }, "K-TOW 98.5 \"The Hook\"", "Bluegrass for people who back up for a living"), (new[] { "red_neutral", "red_porch", "red_shiny" }, "Red Dirt 104", "Songs about trucks, by trucks"), (new[] { "wreck_dent", "wreck_floor" }, "The Wreck 66.6", "Loud guitars, louder ads for Brad"), (new[] { "smooth_hold", "smooth_call" }, "Smooth Traffic 88.1", "You are number 47 in the queue"), (new[] { "jingle_ditch", "jingle_porch" }, "The Jingle Hook", "All Christmas. All banjo. No mercy."), (null, "Radio Off", "Just you and your thoughts. Uh oh.") };
+        static readonly Dictionary<string, string> Titles = new() { ["hook_theme"] = "Joe's Towing", ["hook_backin"] = "Beep Beep Beep (I'm Backin' Up)", ["hook_breakdown"] = "Breakdown on the Breakdown Lane", ["red_neutral"] = "She Left Me in Neutral", ["red_porch"] = "Tater's Day Off", ["red_shiny"] = "Shiny Side Up", ["wreck_dent"] = "Dent in My Heart", ["wreck_floor"] = "Totaled", ["smooth_hold"] = "Hold Music No. 9", ["smooth_call"] = "Your Call Is Important to Us", ["jingle_ditch"] = "Santa's in the Ditch", ["jingle_porch"] = "Snow Chains" };
+        void Awake() { I = this; for (int i = 0; i < 18; i++) { var a = new GameObject("a").AddComponent<AudioSource>(); a.transform.SetParent(transform); a.spatialBlend = 1; a.rolloffMode = AudioRolloffMode.Linear; a.minDistance = 4; a.maxDistance = 90; a.dopplerLevel = 0; a.playOnAwake = false; pool.Add(a); } ui = Src(); mus = Src(); mus.loop = true; vox = Src(); rain = Src(); rain.clip = Lib.Clip("rain"); rain.loop = true; rain.volume = 0; rain.Play(); wind = Src(); wind.clip = Lib.Clip("wind"); wind.loop = true; wind.volume = 0; wind.Play(); day = Amb("amb_day"); eve = Amb("amb_night"); }
+        AudioSource day, eve; AudioSource Amb(string n) { var a = Src(); a.clip = Lib.Clip(n); a.loop = true; a.volume = 0; if (a.clip) { a.time = Random.value * a.clip.length * .9f; a.Play(); } return a; }
         AudioSource Src() { var a = gameObject.AddComponent<AudioSource>(); a.playOnAwake = false; return a; }
-        public static void Play(string n, float v = 1, float pitch = 1) { if (!I) return; I.ui.pitch = pitch; I.ui.PlayOneShot(Lib.Clip(n), v * sfx); }
-        public static void At(string n, Vector3 p, float v = 1, float pitch = 0) { if (!I) return; var a = I.pool[I.next++ % I.pool.Count]; a.transform.position = p; a.pitch = pitch == 0 ? Random.Range(.92f, 1.08f) : pitch; a.PlayOneShot(Lib.Clip(n), v * sfx); }
+        public static void Play(string n, float v = 1, float pitch = 1) { if (!I) return; var c = Lib.Clip(n); if (!c) return; I.ui.pitch = pitch; I.ui.PlayOneShot(c, v * sfx); }
+        public static void At(string n, Vector3 p, float v = 1, float pitch = 0) { if (!I) return; var c = Lib.Clip(n); if (!c) return; var a = I.pool[I.next++ % I.pool.Count]; a.transform.position = p; a.pitch = pitch == 0 ? Random.Range(.92f, 1.08f) : pitch; a.PlayOneShot(c, v * sfx); }
         public static void Later(string n, float t, float v) { if (I) I.StartCoroutine(I.L(n, t, v)); } System.Collections.IEnumerator L(string n, float t, float v) { yield return new WaitForSecondsRealtime(t); Play(n, v); }
         public static AudioSource Loop(Transform t, string n, float max = 70) { var a = t.gameObject.AddComponent<AudioSource>(); a.clip = Lib.Clip(n); a.loop = true; a.spatialBlend = 1; a.rolloffMode = AudioRolloffMode.Linear; a.minDistance = 5; a.maxDistance = max; a.dopplerLevel = .2f; a.volume = 0; a.time = Random.value * a.clip.length * .9f; a.Play(); return a; }
         public int Station { get => station; set { station = (value + Stations.Length) % Stations.Length; Save.D.station = station; } }
         public static void Babble(float pitch, float v = .5f) { if (!I || I.voxT > 0) return; I.vox.pitch = pitch * Random.Range(.90f, 1.12f); I.vox.PlayOneShot(Lib.Clip("v" + Random.Range(0, 24)), v * voice); I.voxT = .085f / Mathf.Clamp(pitch, .7f, 1.4f); }
         /// Somebody says a recorded line. How far their mouth is open comes from the sound itself, where the platform lets us listen.
-        public static void Speak(AudioClip c) { if (!I) return; I.vox.Stop(); I.vox.clip = c; I.vox.pitch = 1; I.vox.volume = voice; I.vox.Play(); } public static void Hold(bool on) { if (!I || !I.vox.clip) return; if (on) I.vox.Pause(); else I.vox.UnPause(); } public static void Shut() { if (I && I.vox.clip) { I.vox.Stop(); I.vox.clip = null; } I.gab = -1; }
+        public static void Speak(AudioClip c) { if (!I) return; I.fade = 0; I.vox.Stop(); I.vox.clip = c; I.vox.pitch = 1; I.vox.volume = voice; I.vox.time = 0; I.vox.Play(); }
+        /// Still making noise, and how far into the recording we are.
+        public static bool Talking => I && I.vox.clip && I.vox.isPlaying; public static float Heard => I && I.vox.clip && I.vox.isPlaying ? I.vox.time : 0;
+        public static void Hold(bool on) { if (!I || !I.vox.clip) return; if (on) I.vox.Pause(); else I.vox.UnPause(); }
+        /// Quiet, please. Cut in the middle of a word it fades instead of clicking.
+        public static void Shut(bool soft = false) { if (!I) return; if (soft && Talking) I.fade = 1; else if (I.vox.clip) { I.vox.Stop(); I.vox.clip = null; } I.gab = -1; } float fade;
         float gab = -1; readonly float[] ear = new float[256]; public static float Gab => I ? I.gab : -1;
         void Listen() { if (Application.platform == RuntimePlatform.WebGLPlayer || !vox.clip || !vox.isPlaying || voice < .02f) { gab = -1; return; } vox.GetOutputData(ear, 0); float s = 0; foreach (var x in ear) s += x * x; float l = Mathf.Clamp01(Mathf.Sqrt(s / ear.Length) / voice * 5.5f); gab = Mathf.Lerp(Mathf.Max(0, gab), l, l > gab ? .7f : .35f); }
+        // ---- the radio: a station has a few songs and plays them in turn, starting somewhere in the middle of one, like radios do
+        string song; int tuned = -1, track; bool seek;
+        string Want() { if (forced != null) return forced; if (!radioOn || Stations[station].songs is not { } l) { tuned = -1; return null; } if (tuned != station) { tuned = station; track = Random.Range(0, l.Length); seek = true; } return l[track % l.Length]; }
+        void Radio()
+        {
+            string want = Want(); float tv = want == null ? 0 : music * (forced != null ? .8f : muffled ? .22f : .5f); if (Talk.I && Talk.I.Speaking) tv *= .30f;
+            if (song != want) { mus.volume = Mathf.MoveTowards(mus.volume, 0, Time.unscaledDeltaTime * 1.6f); if (mus.volume > .01f && mus.isPlaying) return; mus.Stop(); mus.clip = null; Tunes.Drop(song); song = want; if (song != null) Tunes.Ask(song); return; }
+            if (song == null) return; if (!mus.clip) { var c = Tunes.Get(song); if (!c) return; mus.clip = c; mus.loop = forced != null; mus.volume = 0; mus.time = seek && forced == null ? Random.value * c.length * .6f : 0; seek = false; mus.Play(); if (forced == null && !muffled && Game.I && Game.I.playing && Titles.TryGetValue(song, out var t)) Hud.Toast("<size=20>\u266a</size> " + t, Ui.Cream); return; }
+            mus.volume = Mathf.MoveTowards(mus.volume, tv, Time.unscaledDeltaTime * .8f); if (forced == null && !mus.isPlaying && Application.isFocused && !AudioListener.pause) { track++; if (Stations[station].songs.Length == 1) mus.Play(); }
+        }
         public bool radioOn = true, muffled; float dl;
         void Update()
         {
-            Listen(); if (vox.clip) vox.volume = voice; voxT -= Time.unscaledDeltaTime; string want = forced ?? (radioOn ? Stations[station].clip : null); var c = want == null ? null : Lib.Clip(want); float tv = c ? music * (forced != null ? .8f : muffled ? .16f : .5f) : 0; if (Talk.I && Talk.I.Speaking) tv *= .32f; if (mus.clip != c) { mus.volume = Mathf.MoveTowards(mus.volume, 0, Time.unscaledDeltaTime * 1.6f); if (mus.volume < .01f) { mus.clip = c; if (c) { mus.time = forced == null ? Random.value * c.length * .8f : 0; mus.Play(); } } } else mus.volume = Mathf.MoveTowards(mus.volume, tv, Time.unscaledDeltaTime * .8f);
+            Listen(); if (fade > 0 && (fade -= Time.unscaledDeltaTime * 5.5f) <= 0) { fade = 0; vox.Stop(); vox.clip = null; } if (vox.clip) vox.volume = voice * (fade > 0 ? fade : 1); voxT -= Time.unscaledDeltaTime; Radio();
+            if (Sky.I && World.I && World.I.ready) { float o = (Player.I && Player.I.inCar ? .22f : 1) * (1 - .8f * Sky.I.rain) * (1 - .7f * Sky.I.snow) * sfx * (Talk.I && Talk.I.Speaking ? .5f : 1); day.volume = Mathf.MoveTowards(day.volume, o * .30f * (1 - Sky.I.night), Time.unscaledDeltaTime * .3f); eve.volume = Mathf.MoveTowards(eve.volume, o * .26f * Sky.I.night, Time.unscaledDeltaTime * .3f); }
             if (Sky.I) { rain.volume = Sky.I.rain * .5f * sfx; wind.volume = Mathf.Max(Sky.I.wx == Wx.Tornado ? .9f : 0, Sky.I.cloud * .10f) * sfx; }
         }
+    }
+
+    /// Songs are big, so only the one that is playing is kept. The browser version streams them from beside the game.
+    public static class Tunes
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        static readonly Dictionary<string, AudioClip> got = new(); static readonly HashSet<string> asked = new();
+        public static void Ask(string n)
+        {
+            if (!asked.Add(n)) return; var rq = UnityEngine.Networking.UnityWebRequestMultimedia.GetAudioClip(Application.streamingAssetsPath + "/song/" + n + ".mp3", AudioType.MPEG); ((UnityEngine.Networking.DownloadHandlerAudioClip)rq.downloadHandler).compressed = true;
+            rq.SendWebRequest().completed += _ => { if (rq.result == UnityEngine.Networking.UnityWebRequest.Result.Success && asked.Contains(n)) got[n] = UnityEngine.Networking.DownloadHandlerAudioClip.GetContent(rq); rq.Dispose(); };
+        }
+        public static AudioClip Get(string n) { Ask(n); return got.TryGetValue(n, out var c) && c.loadState == AudioDataLoadState.Loaded ? c : null; }
+        public static void Drop(string n) { if (n == null) return; asked.Remove(n); if (got.Remove(n, out var c)) Object.Destroy(c); }
+#else
+        static ResourceRequest rq; static string name;
+        public static void Ask(string n) { if (name == n) return; name = n; rq = Resources.LoadAsync<AudioClip>("Song/" + n); }
+        public static AudioClip Get(string n) { Ask(n); return rq.isDone ? rq.asset as AudioClip : null; }
+        public static void Drop(string n) { if (n == null || name != n) return; if (rq.isDone && rq.asset) Resources.UnloadAsset(rq.asset); name = null; rq = null; }
+#endif
     }
 }

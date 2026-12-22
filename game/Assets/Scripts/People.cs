@@ -21,7 +21,7 @@ namespace JoesTowing
     public class Person : MonoBehaviour
     {
         public static readonly List<Person> all = new(); public string id; public Pose pose; public bool talking; public Transform look; public float speed; public Transform handL, handR, head; public Action onTalk; public string prompt; public Func<bool> canTalk; public Vector3? goal; public float goalSpeed = 1.4f; public Action onArrive; public bool scripted, ragdoll;
-        class J { public Transform t; public Quaternion l0, w0; public Vector3 p0; } readonly Dictionary<string, J> j = new(); Transform model, eyes, mouth, jaw; float phase, blink = 2, talkT, open, tumT; Vector3 vel; float swing, yawV; Material mat; Quaternion headQ = Quaternion.identity; float seed; float hipDrop;
+        class J { public Transform t; public Quaternion l0, w0; public Vector3 p0; } readonly Dictionary<string, J> j = new(); Transform model, eyes, mouth, jaw; float phase, blink = 2, talkT, open, tumT; Vector3 vel; float swing, yawV; Material mat; Quaternion headQ = Quaternion.identity; float seed; float hipDrop; Lod lod;
 
         public static Person Spawn(string id, Vector3 p, float yaw)
         {
@@ -29,8 +29,8 @@ namespace JoesTowing
         }
         void Init(string id)
         {
-            all.Add(this); this.id = id; seed = UnityEngine.Random.value * 99; mat = new Material(Lib.world); mat.SetFloat("_InstTint", -1); model = Lib.Spawn("People/p_" + id, mat, transform).transform; U.SetLayer(model.gameObject, Lay.Person); foreach (var n in new[] { "pelvis", "torso", "head", "armU_L", "armU_R", "armL_L", "armL_R", "legU_L", "legU_R", "legL_L", "legL_R", "foot_L", "foot_R", "eyes", "mouth", "jaw" }) { var t = U.Find(model, n); if (t) j[n] = new J { t = t, l0 = t.localRotation, w0 = Quaternion.Inverse(transform.rotation) * t.rotation, p0 = t.localPosition }; }
-            head = j["head"].t; eyes = j.TryGetValue("eyes", out var e) ? e.t : null; mouth = j.TryGetValue("mouth", out var m) ? m.t : null; jaw = j.TryGetValue("jaw", out var jw) ? jw.t : null; handL = U.Find(model, "hand_L"); handR = U.Find(model, "hand_R");
+            all.Add(this); this.id = id; seed = UnityEngine.Random.value * 99; mat = new Material(Lib.world) { renderQueue = 1980 }; mat.SetFloat("_InstTint", -1); model = Lib.Spawn("People/p_" + id, mat, transform).transform; U.SetLayer(model.gameObject, Lay.Person); foreach (var n in new[] { "pelvis", "torso", "head", "armU_L", "armU_R", "armL_L", "armL_R", "legU_L", "legU_R", "legL_L", "legL_R", "foot_L", "foot_R", "eyes", "mouth", "jaw" }) { var t = U.Find(model, n); if (t) j[n] = new J { t = t, l0 = t.localRotation, w0 = Quaternion.Inverse(transform.rotation) * t.rotation, p0 = t.localPosition }; }
+            head = j["head"].t; eyes = j.TryGetValue("eyes", out var e) ? e.t : null; mouth = j.TryGetValue("mouth", out var m) ? m.t : null; jaw = j.TryGetValue("jaw", out var jw) ? jw.t : null; handL = U.Find(model, "hand_L"); handR = U.Find(model, "hand_R"); lod = Lod.Add(model.gameObject, 1.8f); lod.keep = id == "joe";
         }
         void OnDestroy() { all.Remove(this); Destroy(mat); }
         void Rot(string n, float x, float y = 0, float z = 0) { if (j.TryGetValue(n, out var q)) q.t.localRotation = q.l0 * (Quaternion.Inverse(q.w0) * Quaternion.Euler(x, y, z) * q.w0); }
@@ -43,9 +43,9 @@ namespace JoesTowing
 
         void Update()
         {
-            float dt = Time.deltaTime; if (dt <= 0) return; if (ragdoll) { Tumble(dt); return; }
+            float dt = Time.deltaTime; if (dt <= 0) return; lod.apart = ragdoll || pose != Pose.Stand; if (ragdoll) { Tumble(dt); return; }
             if (goal is Vector3 g) { var d = (g - transform.position).Flat(); if (d.magnitude < .35f) { goal = null; speed = 0; var a = onArrive; onArrive = null; a?.Invoke(); } else { speed = goalSpeed; Face(g); var p = transform.position + d.normalized * Mathf.Min(speed * dt, d.magnitude); p.y = Floor(p); transform.position = p; } } else if (!scripted) speed = 0;
-            Animate(dt); talkT -= dt;
+            if (!lod.Whole) Animate(dt); talkT -= dt;
         }
         public void Animate(float dt)
         {
@@ -89,7 +89,7 @@ namespace JoesTowing
         public static Critter Spawn(string id, Vector3 p) { var g = new GameObject("critter " + id) { layer = Lay.Person }; g.transform.SetPositionAndRotation(p, Quaternion.Euler(0, UnityEngine.Random.value * 360, 0)); var c = g.AddComponent<Critter>(); c.id = id; c.Init(); return c; }
         void Init()
         {
-            all.Add(this); home = transform.position; mat = new Material(Lib.world); mat.SetFloat("_InstTint", -1); var m = Lib.Spawn("People/a_" + id, mat, transform).transform; for (int i = 0; i < 4; i++) { leg[i] = U.Find(m, "leg" + i); if (leg[i]) { l0[i] = leg[i].localRotation; w0[i] = Quaternion.Inverse(transform.rotation) * leg[i].rotation; } } head = U.Find(m, "head"); h0 = head.localRotation; hw = Quaternion.Inverse(transform.rotation) * head.rotation; tail = U.Find(m, "tail"); if (tail) { t0 = tail.localRotation; tw = Quaternion.Inverse(transform.rotation) * tail.rotation; } noise = UnityEngine.Random.Range(2, 12);
+            all.Add(this); home = transform.position; mat = new Material(Lib.world); mat.SetFloat("_InstTint", -1); var m = Lib.Spawn("People/a_" + id, mat, transform).transform; for (int i = 0; i < 4; i++) { leg[i] = U.Find(m, "leg" + i); if (leg[i]) { l0[i] = leg[i].localRotation; w0[i] = Quaternion.Inverse(transform.rotation) * leg[i].rotation; } } head = U.Find(m, "head"); h0 = head.localRotation; hw = Quaternion.Inverse(transform.rotation) * head.rotation; tail = U.Find(m, "tail"); Lod.Add(m.gameObject, 1.6f); if (tail) { t0 = tail.localRotation; tw = Quaternion.Inverse(transform.rotation) * tail.rotation; } noise = UnityEngine.Random.Range(2, 12);
             U.SetLayer(g: gameObject, Lay.Person); if (id == "cow") { var b = gameObject.AddComponent<CapsuleCollider>(); b.direction = 2; b.height = 2.3f; b.radius = .45f; b.center = new Vector3(0, 1, 0); b.isTrigger = true; }
         }
         void OnDestroy() { all.Remove(this); Destroy(mat); }

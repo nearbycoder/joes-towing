@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Every sound in Joe's Towing is synthesised here with numpy. No samples, no licences, no lawyers (sorry, Brad).
-usage: make_audio.py [group ...]    groups: sfx voice music1 music2 music3 music4 music5 music6"""
+"""The first version of every noise, synthesised with numpy. sounds.py then records most of them over with something more real.
+usage: make_audio.py [group ...]    groups: sfx voice"""
 import numpy as np, os, sys, wave
 SR = 44100
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'game', 'Assets', 'Resources', 'Audio')
@@ -114,44 +114,6 @@ def g_voice():
             if c == 'n': x[:900] = filt(x, 80, 500)[:900]
             if c == 'b': x[:200] += np.abs(x).max()*.6*np.hanning(200)
             save(f'v{i}', x, .7); i += 1
-def g_music1():  # title + K-TOW
-    ch = 'G G C G G G D D G G C G G D G G'.split()+'Em Em C G Em C D D G G C G G D G G'.split()
-    m = []; a = [(0, 71, .5), (.5, 74, .5), (1, 79, 1), (2, 76, .5), (2.5, 74, .5), (3, 71, 1), (4, 69, .5), (4.5, 71, .5), (5, 67, 2), (8, 76, .5), (8.5, 79, .5), (9, 81, 1), (10, 79, .5), (10.5, 76, .5), (11, 74, 1), (12, 71, .5), (12.5, 69, .5), (13, 67, 2.5)]
-    b = [(0, 71, .5), (.5, 74, .5), (1, 79, 1), (2, 76, .5), (2.5, 74, .5), (3, 71, 1), (4, 74, 1.5), (5.5, 76, .5), (6, 74, 1), (8, 71, .5), (8.5, 69, .5), (9, 67, 1), (10, 69, 1), (11, 66, 1), (12, 67, 3)]; c = [(0, 76, 1.5), (1.5, 79, .5), (2, 83, 2), (4, 81, .5), (4.5, 79, .5), (5, 76, 1), (6, 74, 2), (8, 76, 1), (9, 79, 1), (10, 76, 1), (11, 74, 1), (12, 72, .5), (12.5, 74, .5), (13, 69, 3)]
-    for o, p in ((0, a), (16, b), (32, a), (48, b), (64, c), (96, a), (112, b)): m += [(o+t, n, d) for t, n, d in p]
-    bluegrass('music_hook', ch, m, 152)
-def g_music2():  # red dirt shuffle
-    ch = 'A A D A E D A E'.split()*2+'D D A A D D E E'.split(); s = Song(92, len(ch)*4, .16)
-    for b, c in enumerate(ch):
-        r, tn = CH[c]; [s.at(b*4+i, bass(m, s.b*.9), .8) for i, m in enumerate((r, r+4 if c in 'ADE' else r+3, r+7 if r < 46 else r-5, r+9 if r < 46 else r-3))]
-        for i in range(4): s.at(b*4+i, hat(.8)); s.at(b*4+i+.5, hat(.5))
-        s.at(b*4, kick(.9)); s.at(b*4+2, kick(.7)); s.at(b*4+1, snare(.55)); s.at(b*4+3, snare(.6)); [s.at(b*4+i+.5, guitar(n, .3), .22) for i in (0, 1, 2, 3) for n in tn[1:]]
-        [s.at(b*4+x, steel(n+12, s.b*y, slide=sl), .42) for x, n, y, sl in (((0, tn[2], 2.5, 2), (2.5, tn[1], 1.4, -1)) if b % 2 == 0 else ((.5, tn[3], 1.4, 2), (2, tn[2], 2, 1)))]
-    s.save('music_reddirt', .22)
-def g_music3():  # the wreck: garage rock
-    ch = 'E E E E A A E E B7 A E E'.split()*2; s = Song(138, len(ch)*4)
-    for b, c in enumerate(ch):
-        r = CH[c][0]; r = r if r < 46 else r-0; [s.at(b*4+t, dgtr((r+dn, r+7+dn), s.b*d), .42) for t, dn, d in ((0, 0, .9), (1, 0, .4), (1.5, 3, .4), (2, 5, .9), (3, 3, .45), (3.5, 0, .45))]; [s.at(b*4+i*.5, bass(r, s.b*.5), .6) for i in range(8)]; [s.at(b*4+i*.5, hat(.7, i == 7)) for i in range(8)]; [s.at(b*4+t, kick()) for t in (0, 1.5, 2)]; [s.at(b*4+t, snare(.9)) for t in (1, 3)]
-        if b % 4 == 3: [s.at(b*4+2+i*.25, snare(.4+.12*i)) for i in range(8)]
-        if b >= 12: [s.at(b*4+t, dgtr((n+24,), s.b*d), .30) for t, n, d in ((0, 40, .5), (.5, 43, .5), (1, 45, 1), (2, 46, .5), (2.5, 45, .5), (3, 43, .5), (3.5, 40, .5))]
-    s.save('music_wreck', .10)
-def g_music4():  # smooth traffic: hold-music bossa
-    ch = 'Am Dm G C F Dm E Am'.split()*2; s = Song(118, len(ch)*4); ep = lambda m, d, v=1.: v*.35*(np.sin(2*np.pi*hz(m)*T(d)+1.4*np.exp(-T(d)*6)*np.sin(2*np.pi*hz(m)*2*T(d))))*np.exp(-T(d)*2.2)*np.minimum(1, (d-T(d))/.03); fl = lambda m, d, v=1.: v*.4*(np.sin(2*np.pi*np.cumsum(hz(m)*(1+.006*np.sin(2*np.pi*5*T(d))*np.minimum(1, T(d)*3)))/SR)+.08*filt(rng.uniform(-1, 1, int(d*SR)), 1500, 5000))*np.minimum(1, T(d)/.05)*np.minimum(1, (d-T(d))/.06)
-    ml = [76, 74, 72, 69, 77, 76, 74, 71, 72, 74, 76, 79, 77, 76, 72, 69]
-    for b, c in enumerate(ch):
-        r, tn = CH[c]; [s.at(b*4+t, bass(r+x, s.b*1.2), .6) for t, x in ((0, 0), (1.5, 7 if r < 46 else -5), (2, 7 if r < 46 else -5), (3.5, 0))]; [s.at(b*4+t, ep(n+0, .8), .5) for t in (0, 1.5, 3) for n in tn]; [s.at(b*4+i*.5, brush(.5 if i % 2 else .8)) for i in range(8)]; [s.at(b*4+t, .4*np.sin(2*np.pi*1700*T(.03))*np.exp(-T(.03)*150)) for t in (0, 1.5, 3)]
-        s.at(b*4+.5, fl(ml[b], s.b*1.4)); s.at(b*4+2, fl(ml[b]+(2 if b % 3 else -2), s.b*.5)); s.at(b*4+2.5, fl(ml[b], s.b*1.3))
-    s.save('music_smooth', .25)
-def g_music5():  # banjo jingle bells (1857, public domain, still slaps)
-    v = [(0, 71, 1), (1, 71, 1), (2, 71, 2), (4, 71, 1), (5, 71, 1), (6, 71, 2), (8, 71, 1), (9, 74, 1), (10, 67, 1.5), (11.5, 69, .5), (12, 71, 4), (16, 72, 1), (17, 72, 1), (18, 72, 1.5), (19.5, 72, .5), (20, 72, 1), (21, 71, 1), (22, 71, 1), (23, 71, .5), (23.5, 71, .5)]
-    e1 = [(24, 71, 1), (25, 69, 1), (26, 69, 1), (27, 71, 1), (28, 69, 2), (30, 74, 2)]; e2 = [(24, 74, 1), (25, 74, 1), (26, 72, 1), (27, 69, 1), (28, 67, 4)]; ver = [(0, 62, 1), (1, 71, 1), (2, 69, 1), (3, 67, 1), (4, 62, 3), (7, 62, .5), (7.5, 62, .5), (8, 62, 1), (9, 71, 1), (10, 69, 1), (11, 67, 1), (12, 64, 4), (16, 64, 1), (17, 72, 1), (18, 71, 1), (19, 69, 1), (20, 66, 4), (24, 74, 1), (25, 74, 1), (26, 72, 1), (27, 69, 1), (28, 71, 4)]
-    m = [(t, n, d) for t, n, d in v+e1]+[(32+t, n, d) for t, n, d in v+e2]+[(64+t, n+12, d) for t, n, d in ver]; ch = 'G G G G C G A D'.split()+'G G G G C G D G'.split()+'G G G C C D D G'.split(); bluegrass('music_jingle', ch, m, 168, True)
-def g_music6():  # recovery tension
-    ch = ['Em', 'Em', 'C', 'B7']*2; s = Song(112, len(ch)*4)
-    for b, c in enumerate(ch):
-        r, tn = CH[c]; [s.at(b*4+i*.5, bass(r, s.b*.45), .8 if i % 2 == 0 else .5) for i in range(8)]; [s.at(b*4+i*.25, brush(.7 if i % 4 == 0 else .3)) for i in range(16)]; s.at(b*4, kick()); s.at(b*4+2.5, kick(.7)); s.at(b*4+2, snare(.3)); [s.at(b*4+t, banjo(tn[k], .6), .4) for t, k in ((0, 0), (.75, 2), (1.5, 3), (2.25, 1), (3, 2), (3.5, 3))]
-        if b % 2: s.at(b*4, steel(tn[2]+12, s.b*3.5, slide=-1), .3)
-    s.save('music_tension', .3)
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); G = {k[2:]: v for k, v in list(globals().items()) if k.startswith('g_')}
     for g in (sys.argv[1:] or G): G[g]()

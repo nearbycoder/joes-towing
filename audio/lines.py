@@ -34,7 +34,7 @@ def literals(s):
 
 lines = {}; radio = set()                                      # (who, text) -> where
 def spoken(t): return re.sub(r'\s+', ' ', re.sub(r'\*[^*]*\*|\([^)]*\)', ' ', t)).strip()
-PHONE = re.compile(r'over radio|anonymous caller|from somewhere')
+PHONE = re.compile(r'over radio|anonymous caller')
 def add(who, text, where, call=False):
     """call: this is coming out of Joe's headset, not somebody's face."""
     if text.rstrip().endswith('('): return

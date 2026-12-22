@@ -1,0 +1,15 @@
+{
+ "hook_theme": 0,
+ "hook_backin": 1,
+ "hook_breakdown": 2,
+ "red_neutral": 0,
+ "red_shiny": 0,
+ "red_porch": 0,
+ "wreck_dent": 0,
+ "wreck_floor": 0,
+ "smooth_hold": 2,
+ "smooth_call": 0,
+ "jingle_ditch": 2,
+ "jingle_porch": 2,
+ "tension": 1
+}

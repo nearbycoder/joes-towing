@@ -201,7 +201,7 @@
 "who": "chad",
 "text": "Too slow, Joseph! Premium Elite Towing Solutions wins again! We offer a complimentary mint!",
 "at": "Jobs.cs:51",
-"radio": false
+"radio": true
 },
 {
 "who": "chad",
@@ -266,7 +266,7 @@
 {
 "who": "cowboy",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -284,7 +284,7 @@
 {
 "who": "cowboy",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -344,7 +344,7 @@
 {
 "who": "cowboy",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -410,7 +410,7 @@
 {
 "who": "cowboy",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -506,7 +506,7 @@
 {
 "who": "cowboy",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -524,13 +524,13 @@
 {
 "who": "cowboy",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -607,7 +607,7 @@
 },
 {
 "who": "cowboy",
-"text": "It overheated, so I poured my Route 44 cherry limeade in it.",
+"text": "It overheated, so I poured my giant cherry limeade in it.",
 "at": "Jobs.cs:32",
 "radio": false
 },
@@ -621,12 +621,6 @@
 "who": "cowboy",
 "text": "It's ALIVE! Wait, no it isn't.",
 "at": "Jobs.cs:71",
-"radio": false
-},
-{
-"who": "cowboy",
-"text": "It's Grandma's gravy, unlidded. If anything happens to it I will simply lie down in this road.",
-"at": "Jobs.cs fragile",
 "radio": false
 },
 {
@@ -662,6 +656,12 @@
 {
 "who": "cowboy",
 "text": "It's a sleeping baby alpaca. If anything happens to it I will simply lie down in this road.",
+"at": "Jobs.cs fragile",
+"radio": false
+},
+{
+"who": "cowboy",
+"text": "It's an open pot of Grandma's gravy. If anything happens to it I will simply lie down in this road.",
 "at": "Jobs.cs fragile",
 "radio": false
 },
@@ -716,7 +716,7 @@
 {
 "who": "cowboy",
 "text": "My emotional support bumper!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -739,7 +739,7 @@
 },
 {
 "who": "cowboy",
-"text": "My wife said 'let's take a drive by the river'. She said BY. I know that now.",
+"text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
 "at": "Jobs.cs:93",
 "radio": false
 },
@@ -776,7 +776,7 @@
 {
 "who": "cowboy",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -788,7 +788,7 @@
 {
 "who": "cowboy",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -902,7 +902,7 @@
 {
 "who": "cowboy",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -957,12 +957,6 @@
 "who": "darlene",
 "text": "And Chad's scanner is on, so move your buns.",
 "at": "Jobs.cs",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "And then it rained.",
-"at": "Jobs.cs cargo",
 "radio": true
 },
 {
@@ -1039,7 +1033,7 @@
 },
 {
 "who": "darlene",
-"text": "Customer's waiting. So is his mama.",
+"text": "Customer's waiting. So is their mama.",
 "at": "Jobs.cs:45",
 "radio": true
 },
@@ -1066,12 +1060,6 @@
 "text": "Every time Tater says 'watch this' I pre-dial the nine and the one.",
 "at": "Game.cs:32",
 "radio": false
-},
-{
-"who": "darlene",
-"text": "Everybody on I-44 got first place.",
-"at": "Jobs.cs cargo",
-"radio": true
 },
 {
 "who": "darlene",
@@ -1334,7 +1322,7 @@
 {
 "who": "darlene",
 "text": "I'll tell 'em you were abducted. Again.",
-"at": "Game.cs:74",
+"at": "Game.cs:76",
 "radio": true
 },
 {
@@ -1357,6 +1345,42 @@
 },
 {
 "who": "darlene",
+"text": "It was hauling bowling balls. They're still rolling. One's in Sapulpa.",
+"at": "Jobs.cs cargo",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "It was hauling bubble bath. And then it rained.",
+"at": "Jobs.cs cargo",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "It was hauling live crickets. You can hear it from here. Don't open your mouth.",
+"at": "Jobs.cs cargo",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "It was hauling mattresses. Safest wreck I ever saw. Three people are napping.",
+"at": "Jobs.cs cargo",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "It was hauling queso. The fire department brought chips.",
+"at": "Jobs.cs cargo",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "It was hauling trophies. Everybody on I-44 got first place.",
+"at": "Jobs.cs cargo",
+"radio": true
+},
+{
+"who": "darlene",
 "text": "It's him.",
 "at": "Story.cs:56",
 "radio": true
@@ -1364,7 +1388,7 @@
 {
 "who": "darlene",
 "text": "It's okay, hon. Everybody drops one. Usually not on a mailbox, but still.",
-"at": "Game.cs:74",
+"at": "Game.cs:76",
 "radio": true
 },
 {
@@ -1591,20 +1615,8 @@
 },
 {
 "who": "darlene",
-"text": "Safest wreck I ever saw. Three people are napping.",
-"at": "Jobs.cs cargo",
-"radio": true
-},
-{
-"who": "darlene",
 "text": "She says it's QUIETER now.",
 "at": "Story.cs:74",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "So drive like there's Grandma's gravy, unlidded on board.",
-"at": "Jobs.cs fragile",
 "radio": true
 },
 {
@@ -1634,6 +1646,12 @@
 {
 "who": "darlene",
 "text": "So drive like there's a sleeping baby alpaca on board.",
+"at": "Jobs.cs fragile",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "So drive like there's an open pot of Grandma's gravy on board.",
 "at": "Jobs.cs fragile",
 "radio": true
 },
@@ -1795,12 +1813,6 @@
 },
 {
 "who": "darlene",
-"text": "The fire department brought chips.",
-"at": "Jobs.cs cargo",
-"radio": true
-},
-{
-"who": "darlene",
 "text": "The good news is it's beans. The bad news is it's ALL beans.",
 "at": "Jobs.cs cargo",
 "radio": true
@@ -1867,18 +1879,6 @@
 },
 {
 "who": "darlene",
-"text": "They're still rolling. One's in Sapulpa.",
-"at": "Jobs.cs cargo",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "This one's delicate. There's Grandma's gravy, unlidded on board.",
-"at": "Jobs.cs fragile",
-"radio": true
-},
-{
-"who": "darlene",
 "text": "This one's delicate. There's a decorative nitroglycerin museum exhibit on board.",
 "at": "Jobs.cs fragile",
 "radio": true
@@ -1904,6 +1904,12 @@
 {
 "who": "darlene",
 "text": "This one's delicate. There's a sleeping baby alpaca on board.",
+"at": "Jobs.cs fragile",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "This one's delicate. There's an open pot of Grandma's gravy on board.",
 "at": "Jobs.cs fragile",
 "radio": true
 },
@@ -1959,12 +1965,6 @@
 "who": "darlene",
 "text": "Yes.",
 "at": "Story.cs:51",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "You can hear it from here. Don't open your mouth.",
-"at": "Jobs.cs cargo",
 "radio": true
 },
 {
@@ -2042,7 +2042,7 @@
 {
 "who": "dub",
 "text": "Fifty bucks. And I ain't seen nothin'.",
-"at": "Game.cs:73",
+"at": "Game.cs:75",
 "radio": false
 },
 {
@@ -2084,7 +2084,7 @@
 {
 "who": "dub",
 "text": "How'd you... no. No, I don't wanna know.",
-"at": "Game.cs:73",
+"at": "Game.cs:75",
 "radio": false
 },
 {
@@ -2102,7 +2102,7 @@
 {
 "who": "dub",
 "text": "I had to bring the other truck to bring this truck. Think about that.",
-"at": "Game.cs:73",
+"at": "Game.cs:75",
 "radio": false
 },
 {
@@ -2191,7 +2191,7 @@
 },
 {
 "who": "dub",
-"text": "That's close enough to smell. Hook her.",
+"text": "That's close enough to smell. Hook it up.",
 "at": "Training.cs:49",
 "radio": false
 },
@@ -2210,7 +2210,7 @@
 {
 "who": "dub",
 "text": "The road's the GRAY part, Joe.",
-"at": "Game.cs:73",
+"at": "Game.cs:75",
 "radio": false
 },
 {
@@ -2258,7 +2258,7 @@
 {
 "who": "dub",
 "text": "You know who else drove like that? Nobody. Nobody's ever drove like that.",
-"at": "Game.cs:73",
+"at": "Game.cs:75",
 "radio": false
 },
 {
@@ -2295,7 +2295,7 @@
 "who": "gary",
 "text": "Hey Joe! I can see my house!",
 "at": "Story.cs:56",
-"radio": true
+"radio": false
 },
 {
 "who": "gary",
@@ -2887,7 +2887,7 @@
 },
 {
 "who": "joe",
-"text": "It's the engine, sir.",
+"text": "It's the engine.",
 "at": "Jobs.cs chats",
 "radio": false
 },
@@ -3097,12 +3097,6 @@
 },
 {
 "who": "joe",
-"text": "Sir, take your time.",
-"at": "Jobs.cs:117",
-"radio": false
-},
-{
-"who": "joe",
 "text": "So where's the customer's car?",
 "at": "Story.cs:91",
 "radio": false
@@ -3123,6 +3117,12 @@
 "who": "joe",
 "text": "Somebody's gotta. People slide off stuff.",
 "at": "Story.cs:122",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Take your time.",
+"at": "Jobs.cs:117",
 "radio": false
 },
 {
@@ -3295,7 +3295,7 @@
 },
 {
 "who": "joe",
-"text": "What do you mean, same time tomorr--",
+"text": "What do you mean, same time tomorrow?",
 "at": "Story.cs:69",
 "radio": false
 },
@@ -3494,7 +3494,7 @@
 {
 "who": "kid",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -3518,7 +3518,7 @@
 {
 "who": "kid",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -3572,7 +3572,7 @@
 {
 "who": "kid",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -3638,7 +3638,7 @@
 {
 "who": "kid",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -3734,7 +3734,7 @@
 {
 "who": "kid",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -3752,13 +3752,13 @@
 {
 "who": "kid",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -3829,7 +3829,7 @@
 },
 {
 "who": "kid",
-"text": "It overheated, so I poured my Route 44 cherry limeade in it.",
+"text": "It overheated, so I poured my giant cherry limeade in it.",
 "at": "Jobs.cs:32",
 "radio": false
 },
@@ -3843,12 +3843,6 @@
 "who": "kid",
 "text": "It's ALIVE! Wait, no it isn't.",
 "at": "Jobs.cs:71",
-"radio": false
-},
-{
-"who": "kid",
-"text": "It's Grandma's gravy, unlidded. If anything happens to it I will simply lie down in this road.",
-"at": "Jobs.cs fragile",
 "radio": false
 },
 {
@@ -3884,6 +3878,12 @@
 {
 "who": "kid",
 "text": "It's a sleeping baby alpaca. If anything happens to it I will simply lie down in this road.",
+"at": "Jobs.cs fragile",
+"radio": false
+},
+{
+"who": "kid",
+"text": "It's an open pot of Grandma's gravy. If anything happens to it I will simply lie down in this road.",
 "at": "Jobs.cs fragile",
 "radio": false
 },
@@ -3938,7 +3938,7 @@
 {
 "who": "kid",
 "text": "My emotional support bumper!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -3961,7 +3961,7 @@
 },
 {
 "who": "kid",
-"text": "My wife said 'let's take a drive by the river'. She said BY. I know that now.",
+"text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
 "at": "Jobs.cs:93",
 "radio": false
 },
@@ -3986,7 +3986,7 @@
 {
 "who": "kid",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -4004,7 +4004,7 @@
 {
 "who": "kid",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -4100,7 +4100,7 @@
 {
 "who": "kid",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -4154,7 +4154,7 @@
 {
 "who": "lady",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -4172,7 +4172,7 @@
 {
 "who": "lady",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -4226,7 +4226,7 @@
 {
 "who": "lady",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -4298,7 +4298,7 @@
 {
 "who": "lady",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -4400,7 +4400,7 @@
 {
 "who": "lady",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -4418,13 +4418,13 @@
 {
 "who": "lady",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -4495,7 +4495,7 @@
 },
 {
 "who": "lady",
-"text": "It overheated, so I poured my Route 44 cherry limeade in it.",
+"text": "It overheated, so I poured my giant cherry limeade in it.",
 "at": "Jobs.cs:32",
 "radio": false
 },
@@ -4509,12 +4509,6 @@
 "who": "lady",
 "text": "It's ALIVE! Wait, no it isn't.",
 "at": "Jobs.cs:71",
-"radio": false
-},
-{
-"who": "lady",
-"text": "It's Grandma's gravy, unlidded. If anything happens to it I will simply lie down in this road.",
-"at": "Jobs.cs fragile",
 "radio": false
 },
 {
@@ -4550,6 +4544,12 @@
 {
 "who": "lady",
 "text": "It's a sleeping baby alpaca. If anything happens to it I will simply lie down in this road.",
+"at": "Jobs.cs fragile",
+"radio": false
+},
+{
+"who": "lady",
+"text": "It's an open pot of Grandma's gravy. If anything happens to it I will simply lie down in this road.",
 "at": "Jobs.cs fragile",
 "radio": false
 },
@@ -4604,7 +4604,7 @@
 {
 "who": "lady",
 "text": "My emotional support bumper!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -4633,7 +4633,7 @@
 },
 {
 "who": "lady",
-"text": "My wife said 'let's take a drive by the river'. She said BY. I know that now.",
+"text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
 "at": "Jobs.cs:93",
 "radio": false
 },
@@ -4664,7 +4664,7 @@
 {
 "who": "lady",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -4682,7 +4682,7 @@
 {
 "who": "lady",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -4772,7 +4772,7 @@
 {
 "who": "lady",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -4867,7 +4867,7 @@
 },
 {
 "who": "pickle",
-"text": "I'm not crying. It's the beans.",
+"text": "I'm not crying. It's the diesel.",
 "at": "Jobs.cs:87",
 "radio": false
 },
@@ -5113,7 +5113,7 @@
 },
 {
 "who": "rhonda",
-"text": "You're takin' Big Red? They grow up so fast.",
+"text": "You're taking Big Red? They grow up so fast.",
 "at": "Story.cs:51",
 "radio": true
 },
@@ -5137,7 +5137,7 @@
 },
 {
 "who": "santa",
-"text": "Ho ho-- oh thank goodness. Nicholas. S. Nicholas.",
+"text": "Ho ho-- oh, thank goodness. The name is Nicholas. Just... Nicholas.",
 "at": "Story.cs:122",
 "radio": false
 },
@@ -5204,7 +5204,7 @@
 {
 "who": "suit",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -5222,7 +5222,7 @@
 {
 "who": "suit",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -5276,7 +5276,7 @@
 {
 "who": "suit",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -5342,7 +5342,7 @@
 {
 "who": "suit",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -5444,7 +5444,7 @@
 {
 "who": "suit",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -5462,13 +5462,13 @@
 {
 "who": "suit",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -5539,7 +5539,7 @@
 },
 {
 "who": "suit",
-"text": "It overheated, so I poured my Route 44 cherry limeade in it.",
+"text": "It overheated, so I poured my giant cherry limeade in it.",
 "at": "Jobs.cs:32",
 "radio": false
 },
@@ -5553,12 +5553,6 @@
 "who": "suit",
 "text": "It's ALIVE! Wait, no it isn't.",
 "at": "Jobs.cs:71",
-"radio": false
-},
-{
-"who": "suit",
-"text": "It's Grandma's gravy, unlidded. If anything happens to it I will simply lie down in this road.",
-"at": "Jobs.cs fragile",
 "radio": false
 },
 {
@@ -5594,6 +5588,12 @@
 {
 "who": "suit",
 "text": "It's a sleeping baby alpaca. If anything happens to it I will simply lie down in this road.",
+"at": "Jobs.cs fragile",
+"radio": false
+},
+{
+"who": "suit",
+"text": "It's an open pot of Grandma's gravy. If anything happens to it I will simply lie down in this road.",
 "at": "Jobs.cs fragile",
 "radio": false
 },
@@ -5648,7 +5648,7 @@
 {
 "who": "suit",
 "text": "My emotional support bumper!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -5671,7 +5671,7 @@
 },
 {
 "who": "suit",
-"text": "My wife said 'let's take a drive by the river'. She said BY. I know that now.",
+"text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
 "at": "Jobs.cs:93",
 "radio": false
 },
@@ -5690,7 +5690,7 @@
 {
 "who": "suit",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {
@@ -5702,7 +5702,7 @@
 {
 "who": "suit",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:68",
+"at": "Game.cs:70",
 "radio": false
 },
 {
@@ -5810,7 +5810,7 @@
 {
 "who": "suit",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:69",
+"at": "Game.cs:71",
 "radio": false
 },
 {

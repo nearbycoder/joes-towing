@@ -16,8 +16,12 @@ MonoBehaviour:
   slim: {fileID: 12800000, guid: c272637aac5a64691a831de51a2f8238, type: 3}
   bold: {fileID: 12800000, guid: 879b8188063b04970a8b109a59b2e0a3, type: 3}
   detail: {fileID: 18700000, guid: b76b77ab96f4244fa97ba86cbbe48051, type: 3}
+  lite: {fileID: 18700000, guid: 10505e3b7cab24a239a8997bf3ff7e6f, type: 3}
+  leaf: {fileID: 2800000, guid: d309ee6ca33ea45e1bc02f454cff868a, type: 3}
+  cloud: {fileID: 2800000, guid: 37b49ae3b61ba4643ab6992f3c5e586d, type: 3}
   shaders:
   - {fileID: 4800000, guid: 2ff26c38c08d947b2b3d581be8bda467, type: 3}
   - {fileID: 4800000, guid: 87ccffa23831b420891f3c8ec9d9afe2, type: 3}
   - {fileID: 4800000, guid: 9e54ccef9d53b460481cbdb44348436f, type: 3}
   - {fileID: 4800000, guid: 6df3a1e9530cf477dae8aa3a76d148fa, type: 3}
+  - {fileID: 4800000, guid: 8c05bbff73ed945a19117a4d5081d9bf, type: 3}
