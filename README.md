@@ -9,6 +9,9 @@ You are Joe. You own a 1984 pickup with a boom welded to it. Darlene in dispatch
 
 Everybody talks: about a thousand voiced lines. The radio plays original songs about towing. New drivers get a hands-on training day in the yard with Uncle Dub, and there's a handbook under **How To Play** in the pause menu for everything he forgot.
 
+| ![Joe](docs/media/poster-joe.webp) | ![Tater](docs/media/poster-tater.webp) | ![Rhonda](docs/media/poster-rhonda.webp) |
+|---|---|---|
+
 This was made as a Christmas present for a real tow truck driver named Joe.
 
 ## Get it
@@ -49,7 +52,9 @@ You need Unity **6000.3.29f1** (with the modules for whatever you want to build)
 ./play.sh "JOBS=tow,roll" "JOBS=story FROM=0 TO=5"   # a robot plays the jobs and prints PASS or FAIL
 ./build-all.sh Mac Web         # release builds, in parallel, into builds/
 ./play.sh "TEST=school"        # the robot takes the training
+./play.sh "TEST=swing CAR=boat" # swing a boat into the crane and measure the damage
 ./blender/run.sh people.py joe # rebuild a model
+(cd blender && ./run.sh posters.py joe) && python3 assets/posters.py joe   # repaint a loading screen
 python3 audio/lines.py && python audio/voice.py   # record any new dialogue (Apple silicon)
                                # songs.py and sounds.py in the same folder make the radio and the noises
 ```

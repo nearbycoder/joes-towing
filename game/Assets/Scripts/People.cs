@@ -54,6 +54,13 @@ namespace JoesTowing
             sitU = -86; sitL = 78; sitF = 0; if (!j.TryGetValue("legU_L", out var u) || !j.TryGetValue("legL_L", out var k) || !j.TryGetValue("foot_L", out var f)) return; float sc = Mathf.Max(.01f, transform.lossyScale.y), up = Vector3.Distance(u.t.position, k.t.position) / sc, low = Vector3.Distance(k.t.position, f.t.position) / sc, hip = (u.t.position.y - transform.position.y) / sc - .86f, sole = .13f; room += hip; if (room > up * .07f + low + sole) return;
             for (float a = 2; a <= 42; a += 2) { float c = (room + up * Mathf.Sin(a * Mathf.Deg2Rad) - sole) / low; if (c < .42f && a < 42) continue; float phi = Mathf.Acos(Mathf.Clamp(c, .05f, .99f)) * Mathf.Rad2Deg; sitU = -(90 + a); sitL = 90 + a - phi; sitF = phi - 22; return; }
         }
+        public Transform wheel; public float turned; public void Show(bool on) => model.gameObject.SetActive(on);
+        /// Put a hand on something, elbow down and out.
+        void Reach(string n, Transform hand, Vector3 to)
+        {
+            if (!hand || !j.TryGetValue("armU_" + n, out var uj) || !j.TryGetValue("armL_" + n, out var lj)) return; Transform u = uj.t, l = lj.t; float a = Vector3.Distance(u.position, l.position), b = Vector3.Distance(l.position, hand.position); var d = to - u.position; float D = Mathf.Clamp(d.magnitude, Mathf.Abs(a - b) + .01f, (a + b) * .995f); d = d.normalized; float x = (a * a - b * b + D * D) / (2 * D), y = Mathf.Sqrt(Mathf.Max(0, a * a - x * x)); var pole = -transform.up + transform.right * (n == "L" ? -.55f : .55f); pole = (pole - Vector3.Dot(pole, d) * d).normalized; var el = u.position + d * x + pole * y; var end = u.position + d * D;
+            u.rotation = Quaternion.FromToRotation(l.position - u.position, el - u.position) * u.rotation; l.rotation = Quaternion.FromToRotation(hand.position - l.position, end - l.position) * l.rotation;
+        }
         public void Animate(float dt)
         {
             float s = Mathf.Abs(speed); bool run = s > 3.2f; phase += dt * (run ? 2.1f + s * .9f : s * 3.6f); float w = Mathf.Clamp01(s / 1.2f); swing = U.Damp(swing, w, 10, dt); float t = Time.time + seed; float sn = Mathf.Sin(phase), amp = (run ? 48 : 28) * swing; float bre = Mathf.Sin(t * 1.7f) * 1.2f; hipDrop = 0;
@@ -74,6 +81,7 @@ namespace JoesTowing
             }
             Rot("legU_L", lU); Rot("legU_R", rU); Rot("legL_L", lL); Rot("legL_R", rL); Rot("foot_L", pose == Pose.Crouch ? 0 : pose == Pose.Sit && sitF != 0 ? sitF : -lU * .15f); Rot("foot_R", pose == Pose.Sit && sitF != 0 ? sitF : -rU * .15f); Rot("armU_L", aL + bre, 0, -outL); Rot("armU_R", aR + bre, 0, -outR); Rot("armL_L", eL); Rot("armL_R", eR); Rot("torso", lean + bre * .5f, ty, tz); Rot("pelvis", 0, -ty * .6f, 0);
             var pv = j["pelvis"]; float bob = Mathf.Abs(Mathf.Cos(phase)) * (run ? .07f : .025f) * swing; pv.t.localPosition = pv.p0; pv.t.position += transform.up * (bob - hipDrop);
+            if (wheel && pose == Pose.Sit) { float q = transform.lossyScale.y * .17f; var at = wheel.position + transform.up * q * .35f - transform.forward * q * .3f; float r = Mathf.Clamp(turned, -32, 32) * Mathf.Deg2Rad; var hx = transform.right * (Mathf.Cos(r) * q); var hy = transform.up * (Mathf.Sin(r) * q * .9f); Reach("L", handL, at - hx + hy); Reach("R", handR, at + hx - hy); }
             // head: look at things, nod while talking
             var want = Quaternion.identity; if (look) { var d = transform.InverseTransformDirection(look.position - head.position); var e = Quaternion.LookRotation(d).eulerAngles; float yy = Mathf.DeltaAngle(0, e.y), xx = Mathf.DeltaAngle(0, e.x); if (Mathf.Abs(yy) < 100) want = Quaternion.Euler(Mathf.Clamp(xx, -28, 28), Mathf.Clamp(yy, -62, 62), 0); }
             if (talk) want *= Quaternion.Euler(Mathf.Sin(t * 7.3f) * 4, Mathf.Sin(t * 3.7f) * 5, Mathf.Sin(t * 2.9f) * 4); headQ = Quaternion.Slerp(headQ, want, 1 - Mathf.Exp(-7 * dt)); var h = headQ.eulerAngles; Rot("head", Mathf.DeltaAngle(0, h.x) - lean * .6f, Mathf.DeltaAngle(0, h.y) - ty, Mathf.DeltaAngle(0, h.z));

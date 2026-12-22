@@ -41,6 +41,25 @@ namespace JoesTowing
                 P.Warp(c.Pos + new Vector3(.3f, -.5f, .2f), 0); at = c.Pos; float v = 0; t = 0; while (t < 1.5f) { t += Time.deltaTime; v = Mathf.Max(v, c.rb.linearVelocity.magnitude); yield return null; } Debug.Log($"{(deep > -.12f && (P.Pos - c.Pos).Flat().magnitude > .9f && a < .1f && v < 1 ? "PASS" : "FAIL")} wall yaw {y}: closest {deep:0.00} m, on top {over}, car moved {a:0.00} m; stood inside it: top speed {v:0.0}, moved {(c.Pos - at).magnitude:0.00}, joe {P.transform.position}, out by {(P.Pos - c.Pos).Flat().magnitude:0.0}"); UnityEngine.Object.Destroy(c.gameObject); yield return null;
             }
         }
+        /// Hang a car off the rotator and throw it at the truck: it has to knock and come back, not pass through.  ./play.sh "TEST=swing CAR=hatch"
+        public static IEnumerator Swings(Bot b)
+        {
+            Setup(); CamRig.Cam.enabled = true; Save.D.story = 99; Menu.I.Close(); Game.I.Begin(); Sky.I.frozen = true; Sky.I.hour = 11; Sky.I.Set(Wx.Clear, true); yield return null; Talk.Hush(); string car = Env("CAR", "hatch"); var fix = new WaitForFixedUpdate();
+            foreach (var (n, turn, push) in new[] { ("tail", 0f, new Vector3(0, 0, 5)), ("side", 70f, new Vector3(6, 0, 0)), ("cab", 125f, new Vector3(5, 0, -2)), ("sweep", 90f, Vector3.zero), ("hoist", 0f, Vector3.zero) })
+            {
+                Game.I.SpawnTruck("truck_rotator", new Vector3(236, .3f, -30), 0); P.Warp(new Vector3(236, .3f, -56), 0); T.v.handbrake = true; yield return Secs(1); for (float t = 0; t < 14 && (T.boomA < 38 || Mathf.Abs(T.turn - turn) > 1); t += .02f) { T.Boom(T.boomA < 38 ? 1 : 0, Mathf.Clamp((turn - T.turn) / 3, -1, 1), 0, .02f); yield return fix; }
+                yield return fix; var tip = (T.lines[0].src.position + T.lines[1].src.position) / 2; var c = Vehicle.Spawn(car, new Vector3(tip.x, 2.2f, tip.z), turn > 50 ? 0 : 90); for (int i = 0; i < 2; i++) { float z = c.center.z + c.half.z * (i == 0 ? .4f : -.4f); T.Attach(T.lines[i], c, new Vector3(0, c.Top(z), z), "lifting eye"); T.lines[i].len = T.lines[i].Dist - .1f; } T.sel = 2; yield return Secs(2);
+                float deep = 0, back = 0, top = 0, tt = 0; int k = 0, shots = 0; Bot.wild = 0; c.rb.linearVelocity = T.transform.TransformVector(push); var mine = T.GetComponentsInChildren<Collider>(); var his = c.GetComponentsInChildren<Collider>(); CamRig.I.fixedPos = T.transform.TransformPoint(new Vector3(turn > 0 ? 15 : 13, 5.5f, turn > 100 ? 13 : -15)); CamRig.I.fixedLook = T.transform.TransformPoint(new Vector3(0, 3, -1)); CamRig.I.snap = true; bool pic = false;
+                while (tt < 9)
+                {
+                    tt += .02f; if (n == "sweep") T.Boom(0, tt < 7 ? 1 : 0, 0, .02f); if (n == "hoist") T.Winch(1, .02f); yield return fix; top = Mathf.Max(top, c.rb.linearVelocity.magnitude);
+                    foreach (var x in mine) if (x.enabled && !x.isTrigger) foreach (var y in his) if (Physics.ComputePenetration(x, x.transform.position, x.transform.rotation, y, y.transform.position, y.transform.rotation, out _, out float d)) deep = Mathf.Max(deep, d);
+                    if (c.bonks > k) { k = c.bonks; pic = shots < 2; } if (k > 0) back = Mathf.Max(back, -Vector3.Dot(c.rb.linearVelocity, T.transform.TransformVector(push).normalized)); if (pic) { pic = false; yield return b.Shot($"swing_{car}_{n}_{shots++}"); }
+                }
+                yield return b.Shot($"swing_{car}_{n}_end"); Debug.Log($"{(deep < .2f && Bot.wild == 0 && top < 9 && (k > 0 || n == "sweep") && T.lines[0].Attached ? "PASS" : "FAIL")} swing {car} {n}: knocks {k}, deepest overlap {deep:0.00} m, comes back at {back:0.0} m/s, top speed {top:0.0}, wild {Bot.wild}, ends {T.transform.InverseTransformPoint(c.Pos)} spin {c.rb.angularVelocity.magnitude:0.0}"); UnityEngine.Object.Destroy(c.gameObject); yield return null;
+            }
+            CamRig.I.fixedPos = null;
+        }
         /// A whole first day: start a new game, take the training, then answer the phone.  ./play.sh "TEST=school"
         public static IEnumerator School(Bot b)
         {
@@ -98,7 +117,7 @@ namespace JoesTowing
         static float Ground(Vector3 p) => Physics.Raycast(new Vector3(p.x, p.y + 2.6f, p.z), Vector3.down, out var h, 30, 1 << Lay.World) ? h.point.y : Map.Height(p.x, p.z);
         static void WarpNear(Vector3 p, float back) { var e = Map.NearestEdge(p, out float s, out _); var q = Map.Along(e, Mathf.Clamp(s - back, 6, Mathf.Max(6, e.len - 6)), out var d); World.I.focus = q; World.I.Stream(); Physics.SyncTransforms(); Park(q, Quaternion.LookRotation(d)); if (!P.inCar) P.Enter(T.v, true); CamRig.I.Behind(T.transform.eulerAngles.y); }
         static string blocked; static bool Free(Vector3 p, Quaternion q, Vehicle ignore) { var h = T.v.half + new Vector3(.2f, -.15f, .3f); p.y = Ground(p); if (ignore && Mathf.Abs(p.y - Ground(ignore.Pos)) > .8f) return false; foreach (var c in Physics.OverlapBox(p + q * T.v.center + Vector3.up * .22f, h, q, 1 << Lay.World | 1 << Lay.Vehicle)) { var v = c.GetComponentInParent<Vehicle>(); if (v && (v == T.v || v == T.trailer)) continue; blocked = c.name + " of " + c.transform.parent?.name + " " + " " + c.bounds.center + (v ? " car" : ""); return false; } return true; }
-        public static void DriveAt(Vector3 p, float top) { var v = T.v; var l = v.transform.InverseTransformPoint(p); float a = Mathf.Atan2(l.x, Mathf.Max(.5f, l.z)) * Mathf.Rad2Deg; In.bMove.x = Mathf.Clamp(a / 25, -1, 1); In.bMove.y = v.speed < top ? 1 : v.speed > top + 2 ? -1 : 0; }
+        public static void DriveAt(Vector3 p, float top) { var v = T.v; var l = v.transform.InverseTransformPoint(p); float a = Mathf.Atan2(l.x, Mathf.Max(.5f, l.z)) * Mathf.Rad2Deg; In.bMove.x = Mathf.Clamp(a / (v.speed > 12 ? 12 : 25), -1, 1); In.bMove.y = v.speed < top ? 1 : v.speed > top + 2 ? -1 : 0; }
         static IEnumerator Go(Vector3 p, float r)
         {
             act = "go"; yield return In_(); if (U.FlatDist(P.Pos, p) > 75) { WarpNear(p, 48); yield return Secs(.6f); } float t = 0; while (J.marker != null && J.phase == "go" && t < 14 && !J.done && U.FlatDist(P.Pos, p) > Mathf.Max(6, r - 6)) { t += Time.deltaTime; var e = Map.NearestEdge(P.Pos, out float s, out _); var ahead = Map.Along(e, s + 8, out var d); DriveAt(U.FlatDist(P.Pos, p) < 28 ? p : ahead, 9); yield return null; }
@@ -176,15 +195,15 @@ namespace JoesTowing
             float slot = new[] { 4.25f, -.3f, -4.85f }[Mathf.Min(2, T.strapped.Count)]; var tr = T.trailer.transform; next.Teleport(tr.TransformPoint(new Vector3(UnityEngine.Random.Range(-.15f, .15f), 0, -16)) + Vector3.up * .3f, tr.rotation); yield return Secs(.6f); float w = 0; while (w < 25) { w += Time.deltaTime; var l = tr.InverseTransformPoint(next.Pos); if (l.z > slot - .4f) break; var aim = tr.TransformPoint(new Vector3(0, 0, l.z + 6)); var a = next.transform.InverseTransformPoint(aim); In.bMove = new Vector2(Mathf.Clamp(Mathf.Atan2(a.x, a.z) * 2.2f, -1, 1), next.speed < 3.2f ? .8f : 0); yield return null; }
             Idle(); In.bBrake = true; w = 0; while (Mathf.Abs(next.speed) > .3f && w < 3) { w += Time.deltaTime; In.bMove.y = next.speed > 1 ? -1 : 0; yield return null; } var lz = tr.InverseTransformPoint(next.Pos); act = $"strap {next.def.id} at {lz} up {next.transform.up.y:0.00} prompt {Hud.Prompt}"; for (int i = 0; i < 20 && !T.Has(next); i++) { if (Hud.Prompt == "Park it here and strap it") yield return Press(Act.Use); else yield return null; } if (!T.Has(next)) Debug.Log("INFO " + act); Idle(); if (P.inCar) yield return Out();
         }
-        static IEnumerator Crane(Job j)
+        static float near; static IEnumerator Crane(Job j)
         {
             var c = j.main; if (!T.lines.Exists(l => l.load == c))
             {
-                act = "crane: park"; yield return In_(); Map.NearestEdge(c.Pos, out float s, out var on); Map.Along(Map.NearestEdge(c.Pos, out _, out _), s, out var al); var outw = (c.Pos - on).Flat(); Park(on + outw.normalized * 3.2f + al * 3, Quaternion.LookRotation(al)); yield return Secs(1);
+                act = "crane: park"; yield return In_(); Map.NearestEdge(c.Pos, out float s, out var on); Map.Along(Map.NearestEdge(c.Pos, out _, out _), s, out var al); var outw = (c.Pos - on).Flat(); near = near == 0 || U.FlatDist(T.v.Pos, c.Pos) > 25 ? 3.2f : Mathf.Min(near + 1.6f, Mathf.Max(3.2f, outw.magnitude - 6)); Park(on + outw.normalized * near + al * 3, Quaternion.LookRotation(al)); yield return Secs(1);
                 act = "crane: swing"; yield return Swing(c.Pos, 12, 0); yield return Cable(c, n => n.StartsWith("lifting eye, front")); yield return Cable(c, n => n.StartsWith("lifting eye, rear")); T.sel = 2; if (!T.lines.Exists(l => l.load == c)) yield break;
             }
             act = "crane: lift"; if (P.inCar) yield return Out(); float t = 0; float y0 = c.transform.position.y; while (t < 14 && c.transform.position.y < y0 + 1.0f) { t += Time.deltaTime; In.bWinch = 1; if (T.boomA < 50) In.bBoomEl = 1; act = $"crane: lift y {c.transform.position.y:0.0} boom {T.boomA:0} tens {T.lines[0].tension:0}"; yield return null; } Idle();
-            act = "crane: over the road"; var target = T.transform.TransformPoint(new Vector3(0, 0, T.v.Rear - 6)); yield return Swing(target, 14, 1); act = "crane: lower"; t = 0; while (t < 12 && j.objective.StartsWith("Lift") && c.transform.position.y > .9f) { t += Time.deltaTime; In.bWinch = -1; yield return null; } Idle(); yield return Secs(2);
+            act = "crane: over the road"; var target = T.transform.TransformPoint(new Vector3(0, 0, T.v.Rear - 6)); if (c.Pos.y > 1.9f && U.FlatDist(c.Pos, T.v.Pos) < 7) for (float up = 0; up < 5; up += Time.deltaTime) { In.bWinch = 1; yield return null; } yield return Swing(target, 14, 1); act = "crane: lower"; t = 0; while (t < 12 && j.objective.StartsWith("Lift") && c.transform.position.y > .9f) { t += Time.deltaTime; In.bWinch = -1; yield return null; } Idle(); yield return Secs(2); if (!j.done && j.objective.StartsWith("Lift")) Debug.Log($"INFO lowered: middle {c.Pos.y:0.00} up {c.transform.up.y:0.00} lines {T.lines.FindAll(l => l.load == c).Count} speed {c.rb.linearVelocity.magnitude:0.00} bonks {c.bonks} from the truck {T.transform.InverseTransformPoint(c.Pos)} half {c.half}");
         }
         /// Swing the boom until its tip is over a point.
         static IEnumerator Swing(Vector3 p, float secs, int keep)
@@ -202,7 +221,7 @@ namespace JoesTowing
         // ------------------------------------------------------------------ real driving, no shortcuts
         public static IEnumerator Roads(Bot b)
         {
-            B = b; Setup(); Save.D.story = 99; foreach (var d in Fleet.All) if (Save.Truck(d.id) == null) Save.D.trucks.Add(new OwnedTruck { id = d.id }); Menu.I.Close(); Game.I.Begin(); yield return null; Talk.Hush(); var tr = Env("TRUCKS", ""); foreach (var d in Fleet.All)
+            B = b; Setup(); Save.D.story = 99; foreach (var d in Fleet.All) if (Save.Truck(d.id) == null) Save.D.trucks.Add(new OwnedTruck { id = d.id }); Menu.I.Close(); Game.I.Begin(); yield return null; Talk.Hush(); if (Env("SNOW", "") != "") { Sky.I.frozen = true; Sky.I.Set(Wx.Snow, true); } var tr = Env("TRUCKS", ""); foreach (var d in Fleet.All)
             {
                 if (tr != "" && Array.IndexOf(tr.Split(','), d.id) < 0) continue; for (int pass = 0; pass < 2; pass++)
                 {

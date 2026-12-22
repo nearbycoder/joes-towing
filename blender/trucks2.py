@@ -91,7 +91,7 @@ def light():
         m.box((.16, 1.4, .05), (hw-.02, .68, .52), 'chrome', .015)
     m.pair(f)
     bumper(m, 3.14, .64, hw+.03, .24, .10, 'chrome', .22); license_plate(m, 0, 3.225, .62, 'HOOKD')
-    mirror_big(m, hw, 1.30, 1.58, .34, 'gloss')
+    mirror_big(m, hw, 1.30, 1.58, .34, 'gloss', (.06, .20), (.01, .02))
     locker_side(m, bw, -2.95, -.28, .58, 1.36, [(ry, R)], R+.11, 'paint', .50, 4)
     m.box((bw*2-.9, 2.66, .06), (0, -1.62, 1.08), 'alu'); m.box((bw*2, .06, .78), (0, -.28, .97), 'paint', .02)
     m.box((bw*2-.02, .05, .30), (0, -2.95, 1.0), 'paint', .015)
@@ -125,7 +125,7 @@ def rollback():
         m.box((.13, .04, .09), (.68, 5.48, .72), 'head', .015); m.box((.10, .03, .04), (.3, 5.32, 1.30), 'strobeA' if s > 0 else 'strobeB', .01)
     m.pair(f)
     bumper(m, 5.38, .70, hw+.06, .30, .10, 'chrome', .26); license_plate(m, 0, 5.465, .68, 'SLIDE')
-    mirror_big(m, hw, 3.65, 1.98, .46, 'chrome'); step_tank(m, 1.10, 2.35, .62, 1.0, .24)
+    mirror_big(m, hw, 3.65, 1.98, .46, 'chrome', (.15, .32), (.07, .15)); step_tank(m, 1.10, 2.35, .62, 1.0, .24)
     stack(m, 1.0, 1.70, .8, 2.75, .07); lightbar(m, 2.75, 2.32, 1.5, 10)
     door_sign(m, hw, 3.22, 1.25, ["Joe's", 'TOWING', 'TULSA, OK'], [.30, .13, .08], ['paint2']*3, SIGN)
     # tool boxes under the deck
@@ -189,7 +189,7 @@ def hauler():
     def f(s):
         m.pair if False else None
         fender(m, ry1, R, R+.09, R+.13, .98, .62, 'chrome', 8, 172, .01); fender(m, ry2, R, R+.09, R+.13, .98, .62, 'chrome', 8, 172, .01)
-        for i in range(4): m.box((.05, .05, .05), (1.04, .2+i*.25, 2.92), 'marker', .015)
+        for i in range(4): m.box((.05, .05, .05), (.90, .2+i*.25, 2.87), 'marker', .015)
     m.pair(f)
     m.cyl(.46, .10, (0, -1.6, 1.16), 'black', seg=20, bevel=.02); m.box((.8, .9, .10), (0, -1.6, 1.10), 'darksteel', .02)
     m.box((1.7, .9, .03), (0, -.35, 1.12), 'alu'); m.box((2.2, .10, .24), (0, -3.1, .95), 'black', .02); rear_lights(m, 1.15, -3.15, 1.0); mudflap(m, 1.25, -3.0, .60, .6, .6)

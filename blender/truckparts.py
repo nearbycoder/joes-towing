@@ -80,11 +80,11 @@ def cab(m, hw, hwt, yf, yft, yr, z0, zb, zr, paint='paint', open_=True, ext=0., 
             m.box((.48, .14, .62), (x, yr+.17, zs+.34), seat, .05, rot=(-8, 0, 0), seg=2)
             m.box((.26, .10, .18), (x, yr+.12, zs+.74), seat, .04, seg=2)
         # steering wheel (own part so it turns)
-        sw = (-hw*.46, yf-.58, zb+.02)
+        sw = (-hw*.46, min(yf-.58, yr+.80), zb+.02); m.tube([(sw[0], yf-.34, zb-.10), (sw[0], sw[1]+.02, sw[2]-.01)], .028, 'black', 8)
         m.part('steering', sw)
-        ring = [(sw[0]+.19*math.cos(a), sw[1]-.19*math.sin(a)*.42, sw[2]+.19*math.sin(a)*.9) for a in [i*math.tau/18 for i in range(18)]]
+        ring = [(sw[0]+.19*math.cos(a), sw[1]+.19*math.sin(a)*.42, sw[2]+.19*math.sin(a)*.9) for a in [i*math.tau/18 for i in range(18)]]
         m.tube(ring, .016, 'black', 6, closed=True)
-        m.box((.34, .03, .04), sw, 'black', .01, rot=(-25, 0, 0))
+        m.box((.34, .03, .04), sw, 'black', .01, rot=(-25, 0, 0)); m.box((.035, .03, .17), (sw[0], sw[1]-.035, sw[2]-.078), 'black', .01, rot=(-25, 0, 0))
         m.cyl(.05, .04, sw, 'chrome', 'y', 10, rot=(-25, 0, 0))
         m.cur = 'body'
         # the sacred dash clutter: coffee, air freshener, hula girl
@@ -97,10 +97,11 @@ def cab(m, hw, hwt, yf, yft, yr, z0, zb, zr, paint='paint', open_=True, ext=0., 
     m.anchor('door', (-hw-.75, (yf+yr)/2, 0))
     m.anchor('door_R', (hw+.75, (yf+yr)/2, 0))
 
-def mirror_big(m, hw, y, z, h=.52, material='chrome'):
+def mirror_big(m, hw, y, z, h=.52, material='chrome', hi=(0, 0), lo=(0, 0)):
+    """hi and lo: how far (in, back) the pillar has leaned away from the door where each arm is bolted on."""
     def f(s):
-        m.tube([(hw, y-.04, z+h*.45), (hw+.26, y+.06, z+h*.42)], .014, 'steel', 6)
-        m.tube([(hw, y-.04, z-h*.45), (hw+.26, y+.06, z-h*.42)], .014, 'steel', 6)
+        m.tube([(hw-hi[0], y-.04-hi[1], z+h*.45), (hw+.26, y+.06, z+h*.42)], .014, 'steel', 6)
+        m.tube([(hw-lo[0], y-.04-lo[1], z-h*.45), (hw+.26, y+.06, z-h*.42)], .014, 'steel', 6)
         m.box((.20, .10, h), (hw+.30, y+.07, z), material, .035, seg=2)
         m.box((.165, .012, h-.07), (hw+.30, y+.015, z), 'gloss', .01)
         m.sphere(.085, (hw+.30, y+.07, z-h*.5-.10), material, (1, .6, 1), 12, 8)

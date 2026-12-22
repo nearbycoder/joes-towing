@@ -24,9 +24,22 @@ namespace JoesTowing
         public static Canvas Root;
         public static Canvas MakeCanvas()
         {
-            var g = new GameObject("UI"); Root = g.AddComponent<Canvas>(); if (Game.Batch) { Root.renderMode = RenderMode.ScreenSpaceCamera; Root.planeDistance = .2f; } else Root.renderMode = RenderMode.ScreenSpaceOverlay; Root.sortingOrder = 10; var s = g.AddComponent<CanvasScaler>(); s.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; s.referenceResolution = new Vector2(1600, 900); s.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight; s.matchWidthOrHeight = Game.Mobile ? 1 : .6f; if (Application.isMobilePlatform) s.referenceResolution = new Vector2(1360, 765); g.AddComponent<GraphicRaycaster>();
-            var e = new GameObject("Events"); e.AddComponent<EventSystem>(); e.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>(); return Root;
+            var g = new GameObject("UI"); Root = g.AddComponent<Canvas>(); if (Game.Batch) { Root.renderMode = RenderMode.ScreenSpaceCamera; Root.planeDistance = .2f; } else Root.renderMode = RenderMode.ScreenSpaceOverlay; Root.sortingOrder = 10; var s = g.AddComponent<CanvasScaler>(); s.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; s.referenceResolution = new Vector2(1600, 900); s.screenMatchMode = Game.Mobile ? CanvasScaler.ScreenMatchMode.Expand : CanvasScaler.ScreenMatchMode.MatchWidthOrHeight; s.matchWidthOrHeight = Game.Mobile ? 1 : .6f; if (Application.isMobilePlatform) s.referenceResolution = new Vector2(1360, 765); g.AddComponent<GraphicRaycaster>();
+            var e = new GameObject("Events"); e.AddComponent<EventSystem>(); Nav(e.AddComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>()); return Root;
         }
+        // Unity moves the selection with the right stick too, which is for scrolling and the map in here. And when somebody asks Joe a question on the
+        // road, the left stick is busy steering, so only the D-pad picks an answer.
+        static UnityEngine.InputSystem.UI.InputSystemUIInputModule nav; static UnityEngine.InputSystem.InputActionReference sticks, dpad;
+        static void Nav(UnityEngine.InputSystem.UI.InputSystemUIInputModule m)
+        {
+            nav = m; var a = ScriptableObject.CreateInstance<UnityEngine.InputSystem.InputActionAsset>(); var map = new UnityEngine.InputSystem.InputActionMap("menus"); UnityEngine.InputSystem.InputActionSetupExtensions.AddActionMap(a, map); UnityEngine.InputSystem.InputActionReference R(string n, bool stick)
+            {
+                var x = UnityEngine.InputSystem.InputActionSetupExtensions.AddAction(map, n, UnityEngine.InputSystem.InputActionType.Value, null, null, null, null, "Vector2"); UnityEngine.InputSystem.InputActionSetupExtensions.AddBinding(x, "<Gamepad>/dpad"); if (stick) UnityEngine.InputSystem.InputActionSetupExtensions.AddBinding(x, "<Gamepad>/leftStick");
+                UnityEngine.InputSystem.InputActionSetupExtensions.AddCompositeBinding(x, "2DVector").With("Up", "<Keyboard>/upArrow").With("Down", "<Keyboard>/downArrow").With("Left", "<Keyboard>/leftArrow").With("Right", "<Keyboard>/rightArrow"); return UnityEngine.InputSystem.InputActionReference.Create(x);
+            }
+            sticks = R("sticks", true); dpad = R("dpad", false); m.move = sticks;
+        }
+        public static void Steering(bool on) { var want = on ? dpad : sticks; if (nav && nav.move != want) nav.move = want; }
         public static RectTransform Box(Transform p, string n = "box") { var g = new GameObject(n, typeof(RectTransform)); g.transform.SetParent(p, false); g.layer = 5; return (RectTransform)g.transform; }
         /// Anchor to a corner or edge: ax, ay in 0..1, offset in reference pixels.
         public static RectTransform At(this RectTransform r, float ax, float ay, float x, float y, float w, float h) { r.anchorMin = r.anchorMax = r.pivot = new Vector2(ax, ay); r.anchoredPosition = new Vector2(x, y); r.sizeDelta = new Vector2(w, h); return r; }
@@ -38,10 +51,10 @@ namespace JoesTowing
         }
         public static Button Btn(Transform p, string label, Action act, Color? bg = null, int size = 24, Color? fg = null)
         {
-            var i = Img(p, bg ?? Panel2, Round, true); var b = i.gameObject.AddComponent<Button>(); b.targetGraphic = i; var cb = b.colors; cb.normalColor = Color.white; cb.highlightedColor = new Color(1.25f, 1.25f, 1.25f, 1); cb.selectedColor = new Color(1.3f, 1.3f, 1.3f, 1); cb.pressedColor = new Color(.7f, .7f, .7f, 1); cb.disabledColor = new Color(.5f, .5f, .5f, .6f); cb.fadeDuration = .06f; b.colors = cb; b.onClick.AddListener(() => { Au.Play("click", .6f); act?.Invoke(); });
+            var i = Img(p, bg ?? Panel2, Round, true); if (Game.Mobile) i.raycastPadding = Vector4.one * -4; var b = i.gameObject.AddComponent<Button>(); b.targetGraphic = i; var cb = b.colors; cb.normalColor = Color.white; cb.highlightedColor = new Color(1.25f, 1.25f, 1.25f, 1); cb.selectedColor = new Color(1.3f, 1.3f, 1.3f, 1); cb.pressedColor = new Color(.7f, .7f, .7f, 1); cb.disabledColor = new Color(.5f, .5f, .5f, .6f); cb.fadeDuration = .06f; b.colors = cb; b.onClick.AddListener(() => { Au.Play("click", .6f); act?.Invoke(); });
             var t = Txt(i.transform, label, size, fg ?? (bg == Yellow ? Ink : Cream), Lib.fat, TextAnchor.MiddleCenter); t.rectTransform.Fill(8, 2, 8, 2); t.resizeTextForBestFit = true; t.resizeTextMaxSize = size; t.resizeTextMinSize = 10; i.gameObject.AddComponent<Hov>(); return b;
         }
-        public static Slider Slide(Transform p, float v, Action<float> f, float min = 0, float max = 1) { var r = Box(p, "slider"); var s = r.gameObject.AddComponent<Slider>(); var bg = Img(r, Panel2, Pill, true); bg.rectTransform.anchorMin = new Vector2(0, .5f); bg.rectTransform.anchorMax = new Vector2(1, .5f); bg.rectTransform.sizeDelta = new Vector2(0, 14); var fa = Box(r); fa.anchorMin = new Vector2(0, .5f); fa.anchorMax = new Vector2(1, .5f); fa.sizeDelta = new Vector2(-4, 14); var fi = Img(fa, Yellow, Pill); fi.rectTransform.sizeDelta = new Vector2(10, 0); var ha = Box(r).Fill(8, 0, 8, 0); var h = Img(ha, Cream, Circle, true); h.rectTransform.sizeDelta = new Vector2(26, 0); h.preserveAspect = true; s.fillRect = fi.rectTransform; s.handleRect = h.rectTransform; s.targetGraphic = h; s.minValue = min; s.maxValue = max; s.value = v; s.onValueChanged.AddListener(x => f(x)); return s; }
+        public static Slider Slide(Transform p, float v, Action<float> f, float min = 0, float max = 1) { var r = Box(p, "slider"); var s = r.gameObject.AddComponent<Slider>(); var bg = Img(r, Panel2, Pill, true); bg.rectTransform.anchorMin = new Vector2(0, .5f); bg.rectTransform.anchorMax = new Vector2(1, .5f); bg.rectTransform.sizeDelta = new Vector2(0, 14); var fa = Box(r); fa.anchorMin = new Vector2(0, .5f); fa.anchorMax = new Vector2(1, .5f); fa.sizeDelta = new Vector2(-4, 14); var fi = Img(fa, Yellow, Pill); fi.rectTransform.sizeDelta = new Vector2(10, 0); var ha = Box(r).Fill(8, 0, 8, 0); var h = Img(ha, Cream, Circle, true); h.rectTransform.sizeDelta = new Vector2(26, 0); h.preserveAspect = true; s.fillRect = fi.rectTransform; s.handleRect = h.rectTransform; s.targetGraphic = h; s.minValue = min; s.maxValue = max; s.value = v; s.onValueChanged.AddListener(x => f(x)); r.gameObject.AddComponent<Hov>().on = bg.gameObject; var cb = s.colors; cb.selectedColor = Yellow; s.colors = cb; return s; }
         /// A vertical scrolling list. Returns the content; add children with a fixed height through Row.
         public static RectTransform Scroll(RectTransform host, float gap = 10)
         {
@@ -51,8 +64,8 @@ namespace JoesTowing
         public static Image Bar(Transform p, Color c, out Image fill) { var b = Img(p, new Color(0, 0, 0, .55f), Pill); fill = Img(b.transform, c, Pill); fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(.5f, 1); fill.rectTransform.offsetMin = new Vector2(2, 2); fill.rectTransform.offsetMax = new Vector2(-2, -2); return b; }
         public static void Set(Image fill, float v) => fill.rectTransform.anchorMax = new Vector2(Mathf.Lerp(.07f, 1, Mathf.Clamp01(v)), 1);
         public static void Wipe(Transform t) { for (int i = t.childCount - 1; i >= 0; i--) { var g = t.GetChild(i).gameObject; g.transform.SetParent(null); UnityEngine.Object.Destroy(g); } }
-        class Hov : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler { float w = 1; public void OnPointerEnter(PointerEventData e) { w = 1.035f; Au.Play("hover", .25f); } public void OnPointerExit(PointerEventData e) => w = 1; public void OnSelect(BaseEventData e) { sel = true; if (In.padUsed) Show(); } public void OnDeselect(BaseEventData e) { sel = false; w = 1; } bool sel; Outline ring;
-            void Update() { bool lit = sel && In.padUsed; if (ring ? ring.enabled != lit : lit) { if (!ring) { ring = gameObject.AddComponent<Outline>(); ring.effectColor = Cream; ring.effectDistance = new Vector2(3.5f, 3.5f); } ring.enabled = lit; } transform.localScale = Vector3.one * U.Damp(transform.localScale.x, lit ? 1.04f : w, 18, Time.unscaledDeltaTime); }
+        class Hov : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler { public GameObject on; float w = 1; public void OnPointerEnter(PointerEventData e) { w = 1.035f; Au.Play("hover", .25f); } public void OnPointerExit(PointerEventData e) => w = 1; public void OnSelect(BaseEventData e) { sel = true; if (In.padUsed) Show(); } public void OnDeselect(BaseEventData e) { sel = false; w = 1; } bool sel; Outline ring;
+            void Update() { bool lit = sel && In.padUsed; if (ring ? ring.enabled != lit : lit) { if (!ring) { ring = (on ? on : gameObject).AddComponent<Outline>(); ring.effectColor = Cream; ring.effectDistance = new Vector2(3.5f, 3.5f); } ring.enabled = lit; } transform.localScale = Vector3.one * U.Damp(transform.localScale.x, lit ? 1.04f : w, 18, Time.unscaledDeltaTime); }
             /// A controller has no finger to scroll with, so the list follows whatever is picked.
             void Show() { var s = GetComponentInParent<ScrollRect>(); if (!s) return; var v = s.viewport; var r = (RectTransform)transform; float up = v.InverseTransformPoint(r.TransformPoint(new Vector3(0, r.rect.yMax))).y + 60 - v.rect.yMax, dn = v.rect.yMin - v.InverseTransformPoint(r.TransformPoint(new Vector3(0, r.rect.yMin))).y + 60; float d = up > 0 ? -up : dn > 0 ? dn : 0; if (d != 0) { var c = s.content; c.anchoredPosition = new Vector2(c.anchoredPosition.x, Mathf.Clamp(c.anchoredPosition.y + d, 0, Mathf.Max(0, c.rect.height - v.rect.height))); } }
         }
@@ -90,7 +103,7 @@ namespace JoesTowing
     /// Everybody talking. Lines are "who: what they said"; press Use to hurry them along.
     public class Talk : MonoBehaviour
     {
-        public static Talk I; class Ln { public string who, text; public string[] parts; public AudioClip[] voice; public int[] from; } readonly Queue<Ln> q = new(); Ln cur; bool reveal, held; public bool Speaking => cur != null || q.Count > 0 || picking; RectTransform box, opts; Image face, bg; Text name_, body, hint; CanvasGroup cg; bool picking; public int picked = -1; float autoPick; public static bool fast;
+        public static Talk I; class Ln { public string who, text; public string[] parts; public AudioClip[] voice; public int[] from; } readonly Queue<Ln> q = new(); Ln cur; bool reveal, held; public bool Speaking => cur != null || q.Count > 0 || picking; RectTransform box, opts; Image face, bg; Text name_, body, hint; CanvasGroup cg; bool picking; int asked; public static bool Picking => I && I.picking; public int picked = -1; float autoPick; public static bool fast;
         public static Talk Make(Transform ui)
         {
             var r = Ui.Box(ui, "talk").At(.5f, 0, 0, 34, 860, 132); var k = I = r.gameObject.AddComponent<Talk>(); k.box = r; k.cg = r.gameObject.AddComponent<CanvasGroup>(); k.cg.blocksRaycasts = true; k.bg = Ui.Img(r, Ui.Panel, Ui.Round); k.bg.rectTransform.Fill(58); var f = Ui.Img(r, Ui.Panel2, Ui.Circle); f.rectTransform.At(0, .5f, -8, 6, 142, 142); k.face = Ui.Img(f.transform, Color.white); k.face.rectTransform.Fill(4, 4, 4, 4); k.face.preserveAspect = true; k.name_ = Ui.Txt(r, "", 25, Ui.Yellow, Lib.fat); k.name_.rectTransform.At(0, 1, 148, -9, 600, 32); k.body = Ui.Txt(r, "", 26, Ui.Cream, Lib.slim, TextAnchor.UpperLeft); k.body.rectTransform.Fill(148, 8, 22, 42); k.body.lineSpacing = .92f; k.hint = Ui.Txt(r, "", 17, Ui.Dim, Lib.bold, TextAnchor.LowerRight); k.hint.rectTransform.At(1, 0, -14, 6, 200, 22);
@@ -106,18 +119,21 @@ namespace JoesTowing
         /// Something new to say that matters more than the lines still waiting. Nobody gets cut off for it unless they have a lot left.
         public static void Next(string script) { if (!I) return; I.q.Clear(); if (I.cur != null) { if (I.Left > 3.2f || I.reveal) I.End(true); else I.last = true; } Say(script); }
         public static IEnumerator Run(string script) { Say(script); while (I.Speaking) yield return null; }
+        /// Forget the question. The answers go away and whoever was waiting for one gets nothing.
+        public static void Drop() { if (!Picking) return; I.asked++; I.picking = false; I.picked = -1; Ui.Wipe(I.opts); }
+        /// Leaves the answer in picked, or -1 if the question was dropped.
         public static IEnumerator Choose(params string[] o)
         {
-            I.picking = true; I.picked = -1; I.autoPick = 0; Ui.Wipe(I.opts); for (int i = 0; i < o.Length; i++) { int k = i; var b = Ui.Btn(I.opts, (In.touch || In.padUsed ? "" : $"<color=#ffc933>{i + 1}</color>   ") + o[i], () => I.picked = k, new Color(.09f, .12f, .17f, .97f), 23); b.gameObject.AddComponent<LayoutElement>().preferredHeight = 50; if (i == 0 && In.padUsed) EventSystem.current.SetSelectedGameObject(b.gameObject); }
-            Game.I.Cursor(true); while (I.picked < 0) { if (In.choice >= 0 && In.choice < o.Length) I.picked = In.choice; if (fast && (I.autoPick += Time.unscaledDeltaTime) > .3f) I.picked = 0; yield return null; }
-            Ui.Wipe(I.opts); I.picking = false; Game.I.Cursor(false); Au.Play("click"); Say("joe: " + o[I.picked].Split(new[] { "  (" }, StringSplitOptions.None)[0]); while (I.Speaking) yield return null;
+            int me = ++I.asked; I.picking = true; I.picked = -1; I.autoPick = 0; Ui.Wipe(I.opts); for (int i = 0; i < o.Length; i++) { int k = i; var b = Ui.Btn(I.opts, (In.touch || In.padUsed ? "" : $"<color=#ffc933>{i + 1}</color>   ") + o[i], () => I.picked = k, new Color(.09f, .12f, .17f, .97f), 23); b.gameObject.AddComponent<LayoutElement>().preferredHeight = 50; if (i == 0 && In.padUsed) EventSystem.current.SetSelectedGameObject(b.gameObject); }
+            Game.I.Cursor(true); while (me == I.asked && I.picked < 0) { if (!Game.I.Paused && In.choice >= 0 && In.choice < o.Length) I.picked = In.choice; if (fast && (I.autoPick += Time.unscaledDeltaTime) > .3f) I.picked = 0; yield return null; }
+            if (me != I.asked) yield break; Ui.Wipe(I.opts); I.picking = false; Game.I.Cursor(false); Au.Play("click"); Say("joe: " + o[I.picked].Split(new[] { "  (" }, StringSplitOptions.None)[0]); while (I.Speaking) yield return null;
         }
         void Update()
         {
-            float dt = Mathf.Min(Time.unscaledDeltaTime, .1f); bool still = Time.timeScale == 0 && !fast; if (still != held) Au.Hold(held = still); if (still) return; rest -= dt;
+            float dt = Mathf.Min(Time.unscaledDeltaTime, .1f); bool still = Time.timeScale == 0 && !fast; if (still != held) Au.Hold(held = still); if (Game.I.Paused && !fast) cg.alpha = 0; if (still) return; rest -= dt;
             if (cur == null && q.Count > 0 && rest <= 0) { Sweep(); if (fast || Voice.Ready(q.Peek().who, q.Peek().parts) || (late += dt) > 5) Begin(q.Dequeue()); }
             if (cur != null) Speak(dt);
-            cg.alpha = Mathf.MoveTowards(cg.alpha, cur != null ? 1 : 0, dt * 8); box.anchoredPosition = new Vector2(0, Mathf.Lerp(14, 34, cg.alpha));
+            cg.alpha = Mathf.MoveTowards(cg.alpha, cur != null ? 1 : 0, dt * 8); if (cur != null) { string hs = In.touch ? "tap ▸" : Hud.HasPrompt && !picking ? "" : In.Key(Act.Use) + " ▸"; if (hint.text != hs) hint.text = hs; } box.anchoredPosition = new Vector2(0, Mathf.Lerp(14, 34, cg.alpha));
         }
 
         // One voice at a time. What happens next hangs on the sound itself having ended, not on a stopwatch: slow computers, late downloads and
@@ -128,7 +144,7 @@ namespace JoesTowing
         void Begin(Ln l)
         {
             late = 0; cur = l; k = -1; shown = 0; gap = last = reveal = any = false; for (int i = 0; i < l.parts.Length; i++) { l.voice[i] = fast ? null : Voice.Get(l.who, l.parts[i]); any |= l.voice[i]; }
-            var c = Cast.All.TryGetValue(l.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1; name_.color = U.Hex(c.Item3); var fs = Lib.Face(l.who == "santa" ? "joe" : l.who); face.transform.parent.gameObject.SetActive(fs && l.who != "santa"); face.sprite = fs; hint.text = In.touched ? "tap ▸" : In.Key(Act.Use) + " ▸"; body.text = ""; Part(0);
+            var c = Cast.All.TryGetValue(l.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1; name_.color = U.Hex(c.Item3); var fs = Lib.Face(l.who == "santa" ? "joe" : l.who); face.transform.parent.gameObject.SetActive(fs && l.who != "santa"); face.sprite = fs; body.text = ""; Part(0);
         }
         /// How long people wait after saying this.
         static float Breath(string s) { s = s.TrimEnd(' ', '"', '\'', '*', ')'); return s.Length == 0 ? .1f : s.EndsWith("...") ? .42f : s[^1] is '.' or '!' or '?' ? .30f : s[^1] is ',' or ':' or ';' or '-' ? .14f : .06f; }

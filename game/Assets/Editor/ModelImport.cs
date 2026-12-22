@@ -59,6 +59,7 @@ class ModelImport : AssetPostprocessor
             var s = new TextureImporterSettings(); t.ReadTextureSettings(s); s.flipbookColumns = 4; s.flipbookRows = 5; s.textureShape = TextureImporterShape.Texture2DArray; t.SetTextureSettings(s);
         }
         else if (assetPath.EndsWith("Leaves.png") || assetPath.EndsWith("Clouds.png")) { t.textureType = TextureImporterType.Default; t.sRGBTexture = false; t.mipmapEnabled = true; t.isReadable = false; t.wrapMode = TextureWrapMode.Repeat; t.anisoLevel = 1; t.npotScale = TextureImporterNPOTScale.None; t.textureCompression = TextureImporterCompression.Uncompressed; t.filterMode = FilterMode.Trilinear; t.alphaSource = TextureImporterAlphaSource.None; }
+        else if (assetPath.Contains("/Resources/Load/")) { t.textureType = TextureImporterType.Default; t.mipmapEnabled = false; t.isReadable = false; t.alphaIsTransparency = assetPath.EndsWith("_fg.png"); t.alphaSource = assetPath.EndsWith("_fg.png") ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None; t.npotScale = TextureImporterNPOTScale.None; t.wrapMode = TextureWrapMode.Clamp; t.maxTextureSize = 2048; t.textureCompression = TextureImporterCompression.CompressedHQ; }
         else if (assetPath.Contains("/Portraits/") || assetPath.Contains("/Art/")) { t.textureType = TextureImporterType.Sprite; t.spriteImportMode = SpriteImportMode.Single; t.mipmapEnabled = true; t.alphaIsTransparency = true; }
     }
     /// Leaves get smaller with distance but there must not be fewer of them: every mip keeps the same amount of green.

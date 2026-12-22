@@ -19,7 +19,7 @@ namespace JoesTowing
         static readonly int iTop = Id("_SkyTop"), iHor = Id("_SkyHor"), iGnd = Id("_SkyGround"), iSun = Id("_SunCol"), iDir = Id("_SunDir"), iCld = Id("_Clouds"), iStar = Id("_Stars"), iFl = Id("_Flash"), iWet = Id("_TowWet"), iNight = Id("_TowNight"), iSnow = Id("_TowSnow"), iRain = Id("_TowRain"), iTone = Id("_TowTone"), iUp = Id("_TowUp"), iMid = Id("_TowMid"), iDown = Id("_TowDown"), iShade = Id("_TowShade"), iHaze = Id("_TowHazeCol"), iBow = Id("_Bow"), iBowD = Id("_BowDir"); float bow; ShadowsMidtonesHighlights smh; static int Id(string n) => Shader.PropertyToID(n);
         public string Clock { get { int h = (int)hour, m = (int)((hour - h) * 60) / 5 * 5; return $"{(h % 12 == 0 ? 12 : h % 12)}:{m:00} {(h < 12 ? "AM" : "PM")}"; } }
         public bool IsNight => hour < 6 || hour > 19.6f;
-        public float Grip => Mathf.Lerp(1, snow > .3f ? .55f : .80f, Mathf.Max(wet, snow));
+        public float Grip => Mathf.Lerp(1, snow > .3f ? .85f : .90f, Mathf.Max(wet, snow));
 
         void Awake()
         {

@@ -156,7 +156,7 @@ namespace JoesTowing
         public void Fill(bool fresh = false) { if (fresh) offers.Clear(); offers.RemoveAll(j => j.story); int want = 4 + (Save.Yard("cb") ? 2 : 0); for (int guard = 0; offers.Count < want && guard < 60; guard++) { var j = Jobs.Make(); if (j == null || offers.Exists(o => o.title == j.title || o.id == j.id && o.need == j.need && guard < 40)) continue; offers.Add(j); } var s = Story.Next(); if (s != null) offers.Insert(0, s); }
         public void Accept(Job j)
         {
-            if (Busy) return; offers.Remove(j); ringing = null; cur = j; j.started = Time.time; TowTruck.Cur.maxG = 0; if (TowTruck.Cur.Hauling && TowTruck.Cur.load) TowTruck.Cur.Unhook(); co = StartCoroutine(Go(j)); Au.Play("success", .5f); if (j.id == "training") Hud.Banner(j.title, "LEARN THE ROPES. AND THE CABLES."); else Hud.Banner(j.title, j.story ? "STORY CALL" : "NEW CALL"); Save.Write();
+            if (Busy) return; offers.Remove(j); ringing = null; Hud.Ring = null; cur = j; j.started = Time.time; TowTruck.Cur.maxG = 0; if (TowTruck.Cur.Hauling && TowTruck.Cur.load) TowTruck.Cur.Unhook(); co = StartCoroutine(Go(j)); Au.Play("success", .5f); if (j.id == "training") Hud.Banner(j.title, "LEARN THE ROPES. AND THE CABLES."); else Hud.Banner(j.title, j.story ? "STORY CALL" : "NEW CALL"); Save.Write();
         }
         IEnumerator Go(Job j)
         {
@@ -171,7 +171,7 @@ namespace JoesTowing
             if (ringing != null) { ringing_ -= dt; Hud.Ring = ringing; if (In.Down(Act.Yes) || In.Down(Act.Phone) && false) { } if (ringing_ < 0) { ringing = null; Hud.Ring = null; } } else Hud.Ring = null; if ((refreshT -= dt) < 0) { refreshT = 150; if (offers.Count > 2) offers.RemoveAt(offers.Count - 1); Fill(); }
         }
         public void Ring(float t) => ringT = t;
-        public void Cancel(string why = "Job dropped. Darlene sighed so hard the lights dimmed.") { if (cur == null) return; cur.Fail(why); if (co != null) StopCoroutine(co); Talk.Hush(); if (cur.id == "training") School(cur, false); else Failed(cur); }
+        public void Cancel(string why = "Job dropped. Darlene sighed so hard the lights dimmed.") { if (cur == null) return; cur.Fail(why); if (co != null) StopCoroutine(co); Talk.Hush(); Talk.Drop(); if (cur.id == "training") School(cur, false); else Failed(cur); }
         void School(Job j, bool finished) { cur = null; Game.I.EndScene(); foreach (var c in j.cars) if (c) Fx.Dust(c.Pos, 14, 1.8f); j.Clean(); Training.After(finished); }
         void Failed(Job j) { cur = null; Game.I.EndScene(); Au.Play("fail"); Hud.Banner("Job lost", j.failWhy ?? ""); j.Clean(); if (j.story) Fill(); ringT = 20; Player.I.locked = false; Game.I.Failed(j); }
         IEnumerator Finish(Job j)
