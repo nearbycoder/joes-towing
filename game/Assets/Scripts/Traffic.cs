@@ -1,0 +1,113 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace JoesTowing
+{
+    /// Everybody else on the road. They are all worse drivers than Joe.
+    public class Traffic : MonoBehaviour
+    {
+        class Car { public Vehicle v; public Edge e, next; public float s, sp, lane, laneW, stuck, honk, skill, curve = -1, curveLen, wait, laneNow; public Vector3 c0, c1, c2, c3; public bool wrecked; public float life; public string why; }
+        public static Traffic I; readonly List<Car> cars = new(); readonly List<Person> peds = new(); readonly Dictionary<Person, (Edge e, float s, int side, int dir)> walk = new(); public bool on = true; public int max; float spawnT, pedT; public List<Bounds> keepOut = new(); Mesh disc; Material[] lamp; readonly List<Matrix4x4>[] lampM = { new(), new(), new() }; readonly List<Light> street = new(); float lightT; public readonly HashSet<Vehicle> hits = new();
+        void Awake()
+        {
+            I = this; max = Game.Mobile ? 11 : 24; var mb = new MB(); var w = new Mt("#ffffff"); for (int i = 0; i < 14; i++) { float a = i * Mathf.PI * 2 / 14, b = (i + 1) * Mathf.PI * 2 / 14; mb.Quad(Vector3.zero, new Vector3(Mathf.Cos(b), Mathf.Sin(b)) * .14f, new Vector3(Mathf.Cos(a), Mathf.Sin(a)) * .14f, Vector3.zero, w); } disc = mb.Build("lamp");
+            lamp = new Material[3]; string[] c = { "#ff2a1a", "#ffb000", "#20ff6a" }; for (int i = 0; i < 3; i++) { lamp[i] = new Material(Resources.Load<Material>("Mats/Flat")) { enableInstancing = true }; lamp[i].SetColor("_Color", U.Hex(c[i]).linear * 5); }
+            int n = Game.Mobile ? 3 : 14; for (int i = 0; i < n; i++) { var l = new GameObject("streetlight").AddComponent<Light>(); l.transform.SetParent(transform); l.type = LightType.Spot; l.spotAngle = 128; l.innerSpotAngle = 60; l.range = 26; l.color = new Color(1, .78f, .50f); l.transform.rotation = Quaternion.Euler(90, 0, 0); l.enabled = false; street.Add(l); }
+        }
+        /// 0 red, 1 yellow, 2 green
+        public static int Signal(Vector3 node, bool ns) { float t = Mathf.Repeat(Time.time + node.x * .021f + node.z * .013f, 24); if (!ns) t = Mathf.Repeat(t + 12, 24); return t < 9 ? 2 : t < 11 ? 1 : 0; }
+        Vector3 Focus => World.I.focus;
+        bool Out(Vector3 p) { foreach (var b in keepOut) if (b.Contains(p)) return true; return false; }
+
+        void Spawn()
+        {
+            for (int tries = 0; tries < 14; tries++)
+            {
+                var e = Map.edges[Random.Range(0, Map.edges.Count)]; float s = Random.Range(2f, Mathf.Max(3, e.len - 4)); var p = Map.Along(e, s, out var d); float q = U.FlatDist(p, Focus); if (q < 95 || q > (Game.Mobile ? 200 : 290) || Out(p)) continue; var vp = CamRig.Cam ? CamRig.Cam.WorldToViewportPoint(p) : Vector3.zero; if (q < 170 && vp.z > 0 && vp.x > -.1f && vp.x < 1.1f) continue; bool clash = false; foreach (var o in Vehicle.all) if ((o.transform.position - p).sqrMagnitude < 170) { clash = true; break; } if (clash) continue;
+                string id = U.Pick(Cars.Traffic); if (e.hwy && id is "golfcart" or "motorcycle") id = "sedan"; if (!e.hwy && !Map.streets.Exists(x => x.name == e.name && x.major) && id is "semi" or "bus") id = "suv"; var def = Cars.All[id == "minivan2" ? "minivan" : id]; var v = Vehicle.Spawn(def, p, Quaternion.LookRotation(d), id == "minivan2" ? U.Hex(U.Pick(new[] { "#8f959a", "#2c4a66", "#5a2430" })) : null); v.kinematicAI = true; v.rb.isKinematic = true; v.Engine(true); v.handbrake = false; float lw = e.lanes > 1 ? 1.75f : 0;
+                cars.Add(new Car { v = v, e = e, s = s, sp = e.speed * .7f, lane = Random.value < .5f ? -lw : lw, laneW = lw, skill = Random.Range(.82f, 1.18f) }); cars[^1].laneNow = cars[^1].lane; Seat(v); return;
+            }
+        }
+        static readonly string[] Folks = { "cowboy", "lady", "suit", "kid", "cowboy", "lady", "suit" };
+        void Seat(Vehicle v) { if (Game.Mobile || !v.seat || v.def.id == "motorcycle") return; var p = Person.Spawn(U.Pick(Folks), v.seat.position, 0); v.Sit(p.transform, v.seat); p.pose = Pose.Sit; p.scripted = true; }
+
+        void FixedUpdate()
+        {
+            if (!World.I || !on) return; float dt = Time.fixedDeltaTime; for (int i = cars.Count - 1; i >= 0; i--) { var c = cars[i]; if (!c.v) { cars.RemoveAt(i); continue; } float q = U.FlatDist(c.v.transform.position, Focus); if (q > 330 || c.v.transform.position.y < -30) { Destroy(c.v.gameObject); cars.RemoveAt(i); continue; } if (!c.wrecked) Drive(c, dt); else { c.life += dt; c.v.blink = 2; if (c.life > 9 && c.v.Upright && c.v.speed < .5f && q > 45 && !(TowTruck.Cur && TowTruck.Cur.Has(c.v))) { Destroy(c.v.gameObject); cars.RemoveAt(i); } } }
+        }
+        public string Why(Vehicle v) { var c = cars.Find(x => x.v == v); return c == null ? "not traffic" : $"wrecked {c.wrecked} left {c.e.len - c.s:0} curve {c.curve:0.0} lane {c.lane:0.0} stuck {c.stuck:0} wait {c.wait:0.0} why {c.why} sig {(c.e.b.signal ? Signal(c.e.b.p, Ns(v.transform.forward)) : -1)}"; }
+        static bool Ns(Vector3 d) => Mathf.Abs(d.z) > Mathf.Abs(d.x);
+        void Drive(Car c, float dt)
+        {
+            var v = c.v; var tr = v.transform; Vector3 pos = tr.position, fwd = tr.forward; float want = c.e.speed * c.skill * (Sky.I ? Mathf.Lerp(1, .8f, Mathf.Max(Sky.I.rain, Sky.I.snow)) : 1); float left = c.e.len - c.s;
+            if (c.curve < 0)
+            {
+                if (c.next == null) Pick(c); if (left < 30) { bool red = false; var n = c.e.b; if (n.signal) { int sg = Signal(n.p, Ns(fwd)); red = sg == 0 || sg == 1 && left > 9; } else if (n.stop && !c.e.hwy && !c.e.ramp && c.wait < 1.1f) { red = true; if (left < 3.4f + v.half.z * .4f && c.sp < .4f) c.wait += dt; } if (red) want = Mathf.Min(want, Mathf.Max(0, (left - 2 - v.half.z * .4f) * .85f)); else if (c.next != null && Vector3.Angle(fwd, Dir(c.next)) > 40) want = Mathf.Min(want, 5.5f + left * .3f); }
+            } else want = Mathf.Min(want, c.curveLen > 30 ? 99 : 7);
+            // look ahead for things to not hit
+            var J = Dispatch.I ? Dispatch.I.cur : null; var scene = J != null && J.phase is ("load" or "drag" or "raise" or "talk") ? J.tgt ? J.tgt : J.main : null; float gap = 60; float look = 7 + c.sp * 1.6f; float w = v.half.x; Vehicle blk = null; foreach (var o in Vehicle.all) { if (o == v || o.frozen) continue; var r = o.transform.position - pos; if (r.sqrMagnitude > 3000 || Mathf.Abs(r.y) > 3.5f) continue; r = Quaternion.Inverse(tr.rotation) * (o.Pos - pos); float ext = Mathf.Abs(Vector3.Dot(o.transform.forward, fwd)) * o.half.z + Mathf.Abs(Vector3.Dot(o.transform.right, fwd)) * o.half.x, wid = Mathf.Abs(Vector3.Dot(o.transform.forward, tr.right)) * o.half.z + Mathf.Abs(Vector3.Dot(o.transform.right, tr.right)) * o.half.x; if (r.z < 0 || Mathf.Abs(r.x) > w + wid + .25f) continue; float g = r.z - ext - v.half.z; if (scene && (o == scene || TowTruck.Cur && o == TowTruck.Cur.v)) g -= 8; if (g < gap) { gap = g; blk = o; } }
+            foreach (var p in Person.all) { if (p.transform.parent) continue; var r = Quaternion.Inverse(tr.rotation) * (p.transform.position - pos); if (r.z > 0 && Mathf.Abs(r.x) < w + .7f && Mathf.Abs(r.y) < 2.5f) { float g = r.z - v.half.z - .8f; if (g < gap) { gap = g; blk = null; if (g < 8 && c.honk <= 0) { c.honk = 5; Au.At("horn_small", pos, .6f, Random.Range(.8f, 1.3f)); } } } } foreach (var p in Critter.all) { var r = Quaternion.Inverse(tr.rotation) * (p.transform.position - pos); if (r.z > 0 && Mathf.Abs(r.x) < w + p.R) gap = Mathf.Min(gap, r.z - v.half.z - 1); }
+            c.why = blk ? blk.def.id + " " + gap.ToString("0.0") + (blk.driven ? " JOE" : "") : "-"; if (gap < look) want = Mathf.Min(want, Mathf.Max(0, (gap - 2.2f) * .9f)); c.honk -= dt; if (c.sp < .4f && gap < 5 && !(c.e.b.signal && left < 30 && Signal(c.e.b.p, Ns(fwd)) != 2)) { c.stuck += dt; if (c.stuck > 4 && c.honk <= 0) { c.honk = Random.Range(5, 12); Au.At(v.def.cls == 3 ? "horn_air" : "horn_small", pos, .5f, Random.Range(.75f, 1.25f)); } if (c.stuck > 6 && c.curve < 0) { c.lane = c.lane > 0 || c.laneW == 0 ? (c.laneW == 0 ? -3.6f : -1.75f) : 1.75f; if (c.stuck > 12) c.lane = -5.4f; c.stuck = 3; } } else { c.stuck = Mathf.Max(0, c.stuck - dt * .3f); if (c.stuck == 0 && Mathf.Abs(c.lane) > c.laneW + .1f) c.lane = c.laneW; }
+            v.throttle = 0; float acc = want > c.sp ? 3.2f : 9; v.brake = want < c.sp - .6f || c.sp < .3f ? 1 : 0; c.sp = Mathf.MoveTowards(c.sp, want, acc * dt); v.speed = c.sp;
+            Vector3 np, nd; if (c.curve >= 0) { c.curve += c.sp * dt; float t = Mathf.Clamp01(c.curve / c.curveLen); float u = 1 - t; np = u * u * u * c.c0 + 3 * u * u * t * c.c1 + 3 * u * t * t * c.c2 + t * t * t * c.c3; nd = 3 * u * u * (c.c1 - c.c0) + 6 * u * t * (c.c2 - c.c1) + 3 * t * t * (c.c3 - c.c2); v.steerAng = Mathf.MoveTowards(v.steerAng, Mathf.Clamp(Vector3.SignedAngle(fwd, c.c3 - pos, Vector3.up), -30, 30), 90 * dt); if (t >= 1) { c.curve = -1; c.e = c.next; c.next = null; c.s = 0; c.wait = 0; v.blink = 0; } }
+            else
+            {
+                c.s += c.sp * dt; np = Map.Along(c.e, c.s, out nd); var side = Vector3.Cross(Vector3.up, nd).normalized; c.laneNow = Mathf.MoveTowards(c.laneNow, c.lane, dt * Mathf.Min(1.6f, .2f + c.sp * .25f)); np += side * c.laneNow; v.steerAng = Mathf.MoveTowards(v.steerAng, 0, 60 * dt);
+                if (c.s >= c.e.len - .05f) { if (c.next == null) { Destroy(v.gameObject); return; } float lw = c.next.lanes > 1 ? Mathf.Sign(c.lane == 0 ? 1 : c.lane) * 1.75f : 0; var s1 = Map.Along(c.next, 0, out var d1); var r1 = Vector3.Cross(Vector3.up, d1).normalized; c.c0 = np; c.c3 = s1 + r1 * lw; float L = Vector3.Distance(c.c0, c.c3); if (L < .8f) { c.e = c.next; c.next = null; c.s = 0; } else { c.c1 = c.c0 + nd.normalized * L * .45f; c.c2 = c.c3 - d1 * L * .45f; c.curve = 0; c.curveLen = L * 1.06f; } c.lane = c.laneNow = lw; c.laneW = Mathf.Abs(lw); }
+            }
+            var rot = nd.sqrMagnitude > .001f ? Quaternion.LookRotation(nd) : tr.rotation; v.rb.MovePosition(np); v.rb.MoveRotation(Quaternion.RotateTowards(tr.rotation, rot, 140 * dt)); foreach (var wh in v.wheels) wh.spin += c.sp / wh.r * dt * Mathf.Rad2Deg; v.head = Sky.I && (Sky.I.night > .4f || Sky.I.rain > .3f);
+            // turn into a real physics object just before Joe hits us
+            var tt = TowTruck.Cur; if (tt) { Check(c, tt.v); if (tt.load) Check(c, tt.load); if (tt.trailer) Check(c, tt.trailer); }
+        }
+        void Check(Car c, Vehicle o) { var d = o.Pos - c.v.Pos; if (d.sqrMagnitude > 420) return; var l = Quaternion.Inverse(c.v.transform.rotation) * d; float ez = Mathf.Abs(Vector3.Dot(o.transform.forward, c.v.transform.forward)) * o.half.z + Mathf.Abs(Vector3.Dot(o.transform.right, c.v.transform.forward)) * o.half.x, ex = Mathf.Abs(Vector3.Dot(o.transform.forward, c.v.transform.right)) * o.half.z + Mathf.Abs(Vector3.Dot(o.transform.right, c.v.transform.right)) * o.half.x; if (Mathf.Abs(l.y) < o.half.y + c.v.half.y + .3f && Mathf.Abs(l.z) < ez + c.v.half.z + .35f + Mathf.Max(0, o.rb.linearVelocity.magnitude + c.sp) * .03f && Mathf.Abs(l.x) < ex + c.v.half.x + .2f) Wake(c); }
+        void Wake(Car c) { if (c.wrecked) return; c.wrecked = true; var v = c.v; var vel = v.transform.forward * c.sp; v.kinematicAI = false; v.rb.isKinematic = false; v.rb.linearVelocity = vel; v.handbrake = true; v.brake = 0; v.onCrash += (imp, col) => { var o = col.rigidbody ? col.rigidbody.GetComponent<Vehicle>() : null; if (o && (o.driven || TowTruck.Cur && (o == TowTruck.Cur.load || o == TowTruck.Cur.trailer))) Hit(v, imp); }; foreach (var w in v.wheels) w.comp = v.def.susp * .45f; }
+        void Hit(Vehicle v, float imp) { if (!hits.Add(v)) return; Game.I.OnFender(v, imp); }
+        public void Bumped(Vehicle v, Collision col) { var c = cars.Find(x => x.v == v); if (c != null) { Wake(c); var o = col.rigidbody ? col.rigidbody.GetComponent<Vehicle>() : null; if (o && o.driven) Hit(v, col.impulse.magnitude / v.def.mass); } }
+        static Vector3 Dir(Edge e) => (e.pts[1] - e.pts[0]).normalized;
+        void Pick(Car c)
+        {
+            var o = c.e.b.outs; Map.Along(c.e, c.e.len, out var d); float best = -1; foreach (var e in o) { if (e.b == c.e.a) { if (o.Count == 1) c.next = e; continue; } float ang = Vector3.SignedAngle(d, Dir(e), Vector3.up); float w = Mathf.Abs(ang) < 30 ? 1.6f : 1; if (e.ramp) w *= .35f; if (c.v.def.cls >= 2 && !e.hwy && e.lanes == 1) w *= .1f; w *= Random.value; if (w > best) { best = w; c.next = e; c.v.blink = Mathf.Abs(ang) < 30 ? 0 : ang > 0 ? 1 : -1; } } if (c.next == null && o.Count > 0) c.next = o[0]; if (c.v.def.id == "sedan" && c.v.blink != 0 && Random.value < .5f) c.v.blink = 0;
+        }
+
+        void Update()
+        {
+            if (!World.I || !World.I.ready) return; float dt = Time.deltaTime; if (on) { if ((spawnT -= dt) < 0) { spawnT = .18f; float dens = Sky.I && (Sky.I.hour < 5.5f || Sky.I.hour > 22.5f) ? .45f : 1; if (cars.Count < max * dens) Spawn(); } Peds(dt); Scenes(dt); } Lamps(); if ((lightT -= dt) < 0) { lightT = .5f; StreetLights(); }
+        }
+        /// People who are just being in Tulsa: waiting for the bus, burning burgers, drinking coffee.
+        readonly Dictionary<int, Person> cast = new(); float sceneT; readonly List<int> gone = new();
+        void Scenes(float dt)
+        {
+            if ((sceneT -= dt) > 0) return; sceneT = .4f; var sp = World.I.spots; gone.Clear(); foreach (var kv in cast) if (!kv.Value || U.FlatDist(sp[kv.Key].p, Focus) > 135) { if (kv.Value) Destroy(kv.Value.gameObject); gone.Add(kv.Key); } foreach (var g in gone) cast.Remove(g);
+            if (cast.Count >= (Game.Mobile ? 4 : 14) || Sky.I && (Sky.I.hour < 6 || Sky.I.hour > 22)) return; for (int t = 0; t < 40; t++) { int k = Random.Range(0, sp.Count); if (cast.ContainsKey(k)) continue; var s = sp[k]; float q = U.FlatDist(s.p, Focus); if (q > 115 || q < 26 || Out(s.p)) continue; var p = Person.Spawn(U.Pick(Folks), s.p, s.yaw); p.pose = s.pose; if (s.pose == Pose.Sit) { p.scripted = true; p.transform.position -= Vector3.up * .40f; } cast[k] = p; return; }
+        }
+        public void Claim(Vehicle v) { World.I.Claim(v); cars.RemoveAll(c => c.v == v); }
+        void Peds(float dt)
+        {
+            if ((pedT -= dt) < 0)
+            {
+                pedT = .5f; peds.RemoveAll(p => !p); for (int i = peds.Count - 1; i >= 0; i--) if (U.FlatDist(peds[i].transform.position, Focus) > 150) { walk.Remove(peds[i]); Destroy(peds[i].gameObject); peds.RemoveAt(i); }
+                if (peds.Count < (Game.Mobile ? 5 : 20) && !(Sky.I && Sky.I.IsNight && peds.Count > 4)) for (int t = 0; t < 12; t++) { var e = Map.edges[Random.Range(0, Map.edges.Count)]; if (e.hwy || e.ramp) continue; float s = Random.Range(4, Mathf.Max(5, e.len - 4)); var p = Map.Along(e, s, out var d); float q = U.FlatDist(p, Focus); if (q < 45 || q > 135) continue; var st = Map.streets.Find(x => x.name == e.name); if (st == null) continue; p += Vector3.Cross(Vector3.up, d) * (st.hw + 1.3f - (st.major ? 3.5f : 2.2f)); if (Mathf.Abs(Map.HwyDist(p.x, p.z)) < 26) continue; p.y = .13f; var h = Person.Spawn(U.Pick(Folks), p, 0); int dir = Random.value < .5f ? 1 : -1; peds.Add(h); walk[h] = (e, s, 0, dir); var far = Map.Along(e, dir > 0 ? e.len - 3 : 3, out _) + (p - Map.Along(e, s, out _)); far.y = .13f; h.Go(far, Random.Range(1.1f, 1.7f), () => { }); h.pose = Random.value < .25f ? Pose.Phone : Pose.Stand; break; }
+            }
+            foreach (var p in cast.Values) if (p && !p.ragdoll) foreach (var v in Danger()) if (v && (p.transform.position - v.Pos).sqrMagnitude < 90 && v.rb.linearVelocity.magnitude > 2 && v.Contains(p.transform.position + Vector3.up, .25f)) { p.scripted = false; p.Hit(v.rb.linearVelocity); p.pose = Pose.Shake; Game.I.OnPed(p, v.rb.linearVelocity.magnitude); }
+            var tt = TowTruck.Cur; foreach (var p in peds)
+            {
+                if (!p || p.ragdoll) continue; foreach (var v in Danger()) { if (!v) continue; var d = p.transform.position - v.Pos; if (d.sqrMagnitude > 500) continue; float sp = v.rb.linearVelocity.magnitude; if (sp < 2) continue; if (v.Contains(p.transform.position + Vector3.up, .25f)) { p.Hit(v.rb.linearVelocity); Game.I.OnPed(p, sp); } else if (sp > 6 && Vector3.Dot(d.normalized, v.rb.linearVelocity / sp) > .93f && d.magnitude < sp * .9f && p.pose != Pose.Panic) { p.pose = Pose.Panic; var side = Vector3.Cross(Vector3.up, v.rb.linearVelocity.normalized); p.Go(p.transform.position + side * Mathf.Sign(Vector3.Dot(side, d)) * 5, 5.5f, () => p.pose = Pose.Shake); } }
+                if (p.goal == null && !p.ragdoll && p.pose == Pose.Stand && walk.TryGetValue(p, out var w)) { walk[p] = (w.e, w.s, w.side, -w.dir); var a = Map.Along(w.e, w.dir > 0 ? 3 : w.e.len - 3, out var dd); var st = Map.streets.Find(x => x.name == w.e.name); a += Vector3.Cross(Vector3.up, dd) * (st.hw + 1.3f - (st.major ? 3.5f : 2.2f)); a.y = .13f; p.Go(a, 1.4f); }
+            }
+        }
+        readonly Vehicle[] dg = new Vehicle[4]; Vehicle[] Danger() { var t = TowTruck.Cur; dg[0] = t ? t.v : null; dg[1] = t ? t.load : null; dg[2] = t ? t.trailer : null; dg[3] = Player.I && Player.I.inCar && (!t || Player.I.inCar != t.v) ? Player.I.inCar : null; return dg; }
+        void Lamps()
+        {
+            foreach (var l in lampM) l.Clear(); var cp = CamRig.Cam ? CamRig.Cam.transform.position : Focus; float rng = Game.Mobile ? 160 : 330; foreach (var (m, node) in World.I.lamps) { var p = (Vector3)m.GetColumn(3); if ((p - cp).sqrMagnitude > rng * rng) continue; var f = m.rotation * Vector3.forward; int sg = Signal(node, Mathf.Abs(f.z) > .5f); int j = sg; for (int k = 0; k < 2; k++) lampM[j].Add(m * Matrix4x4.TRS(new Vector3(k == 0 ? 4.2f : 7.2f, 6.55f - (sg == 0 ? 0 : sg == 1 ? .35f : .70f), .325f), Quaternion.identity, Vector3.one)); }
+            for (int i = 0; i < 3; i++) if (lampM[i].Count > 0) Graphics.RenderMeshInstanced(new RenderParams(lamp[i]) { worldBounds = new Bounds(cp, Vector3.one * 2000) }, disc, 0, lampM[i], Mathf.Min(lampM[i].Count, 500));
+        }
+        readonly List<(float d, Vector3 p)> near = new();
+        void StreetLights()
+        {
+            bool on = Sky.I && Sky.I.night > .35f; near.Clear(); if (on) foreach (var p in World.I.lampPts) { float d = (p - Focus).sqrMagnitude; if (d < 130 * 130) near.Add((d, p)); } near.Sort((a, b) => a.d.CompareTo(b.d));
+            for (int i = 0; i < street.Count; i++) { bool e = i < near.Count; street[i].enabled = e; if (e) { street[i].transform.position = near[i].p; street[i].intensity = 210 * Sky.I.night; } }
+        }
+        public void ClearAll() { foreach (var c in cars) if (c.v) Destroy(c.v.gameObject); cars.Clear(); foreach (var p in peds) if (p) Destroy(p.gameObject); peds.Clear(); walk.Clear(); foreach (var p in cast.Values) if (p) Destroy(p.gameObject); cast.Clear(); World.I.ResetParked(); }
+    }
+}

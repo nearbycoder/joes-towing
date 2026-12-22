@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joe's Towing: a free tow truck game set in Tulsa</title>
+<meta name="description" content="Take calls from dispatch, flip semis back onto their wheels, and grow the worst tow truck in Tulsa into the best fleet in Oklahoma. Free and open source for Mac, Windows, Linux, Android and the browser.">
+<meta property="og:title" content="Joe's Towing">
+<meta property="og:description" content="You break it. You park it wrong. We got it. A free, open source tow truck game set in Tulsa.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nearbycoder.github.io/joes-towing/media/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#b3121d">
+<link rel="icon" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<style>
+  @font-face { font-family: Lilita; src: url(media/LilitaOne-Regular.woff) format("woff"); font-display: swap; }
+  @font-face { font-family: Barlow; src: url(media/BarlowCondensed-SemiBold.woff) format("woff"); font-display: swap; }
+  :root { --red: #b3121d; --deep: #8a0c15; --lime: #cdf03c; --ink: #1d1613; --paper: #fff; --slate: #344055; }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 21px/1.45 Barlow, "Arial Narrow", Arial, sans-serif; overflow-x: clip; }
+  h1, h2, h3 { font-family: Lilita, "Arial Black", sans-serif; font-weight: 400; line-height: 1.02; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 5vw, 58px); }
+  h3 { font-size: 26px; }
+  p { margin: 0; max-width: 34em; text-wrap: pretty; }
+  a { color: inherit; text-underline-offset: .18em; }
+  img, video { display: block; max-width: 100%; }
+  .band { padding: clamp(52px, 7vw, 104px) max(5vw, 18px); }
+  .in { max-width: 1240px; margin: 0 auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 28px; border-radius: 12px; background: var(--lime); color: var(--ink); font: 24px/1.1 Lilita, sans-serif; text-decoration: none; transition: transform .12s; }
+  .btn:hover { transform: translateY(-2px); } .btn:active { transform: translateY(1px); }
+  .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 3px #fff; }
+  :focus-visible { outline: 4px solid var(--lime); outline-offset: 3px; border-radius: 12px; }
+
+  .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; background: var(--ink) url(media/hero.webp) center/cover; color: #fff; isolation: isolate; overflow: hidden; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(29 22 19 / .88), rgb(29 22 19 / .35) 45%, rgb(29 22 19 / 0) 72%); }
+  .hero { padding: 120px max(5vw, 18px) clamp(34px, 5vw, 64px); }
+  .hero .in { width: 100%; display: grid; gap: 18px; }
+  .hero h1 { font-size: clamp(58px, 12vw, 158px); line-height: .88; }
+  .hero p { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.3; }
+  .go { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  nav { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; gap: 26px; justify-content: flex-end; padding: 22px max(5vw, 18px, (100vw - 1240px) / 2); font-size: 22px; background: linear-gradient(rgb(29 22 19 / .6), transparent); }
+  nav a { text-decoration: none; padding: 8px 0; } nav a:hover { text-decoration: underline; }
+
+  .red { background: var(--red); color: #fff; }
+  .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+  .two > div { display: grid; gap: 20px; }
+  .two video { width: 100%; border-radius: 14px; background: var(--deep); aspect-ratio: 16/9; }
+
+  .calls { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .calls figure { margin: 0; position: relative; border-radius: 14px; overflow: hidden; grid-column: span 6; background: var(--slate); color: #fff; }
+  .calls figure:first-child { grid-column: span 12; }
+  .calls img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16/9; }
+  .calls figure:first-child img { aspect-ratio: 21/9; }
+  .calls figcaption { position: absolute; inset: auto 0 0; padding: 60px 24px 20px; background: linear-gradient(transparent, rgb(29 22 19 / .86)); }
+  .calls figcaption span { display: block; max-width: 32em; }
+  .list { columns: 3; column-gap: 40px; padding: 0; margin: 40px 0 0; list-style: none; }
+  .list li { break-inside: avoid; padding: 11px 0; border-top: 2px solid var(--ink); }
+
+  .slate { background: var(--slate); color: #fff; }
+  .fleet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 22px; margin-top: 26px; }
+  .fleet figure { margin: 0; } .fleet figure:nth-child(-n+3) { grid-column: span 1; }
+  .fleet img { width: 100%; height: auto; } .fleet figcaption { padding: 0 6px 20px; } .fleet small { display: block; font-size: 19px; color: var(--lime); }
+
+  .crew { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px 34px; margin-top: 40px; }
+  .crew div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .crew img { width: 92px; height: 92px; object-fit: cover; object-position: top; border-radius: 50%; background: #f0c9cc; }
+  .crew p { font-size: 20px; line-height: 1.3; }
+  .photo { width: 100%; border-radius: 14px; margin-top: 40px; aspect-ratio: 21/9; object-fit: cover; }
+
+  .get { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 0; }
+  .get li { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) auto; gap: 8px 30px; align-items: center; padding: 20px 0; border-top: 3px solid rgb(255 255 255 / .35); }
+  .get li.you { background: var(--deep); margin-inline: -18px; padding-inline: 18px; border-radius: 14px; border-top-color: transparent; }
+  .get .btn { min-width: 190px; }
+  .get p { font-size: 20px; line-height: 1.35; max-width: 40em; }
+  table { border-collapse: collapse; width: 100%; margin-top: 30px; } th { white-space: nowrap; } td, th { text-align: left; padding: 11px 16px 11px 0; border-top: 2px solid #ddd4d1; font-weight: 400; vertical-align: top; } th { font-family: Lilita, sans-serif; }
+  footer { background: var(--ink); color: #fff; } footer .in { display: grid; gap: 14px; } footer p { max-width: 44em; }
+
+  @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); } .fleet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .list { columns: 2; } }
+  @media (max-width: 640px) {
+    body { font-size: 20px; } nav { gap: 18px; justify-content: space-between; font-size: 20px; } .hero { min-height: 88svh; } .go .btn { flex: 1 1 100%; }
+    .calls figure, .calls figure:first-child { grid-column: span 12; } .calls figure:first-child img { aspect-ratio: 4/3; } .calls img { aspect-ratio: 4/3; }
+    .get li { grid-template-columns: minmax(0, 1fr); } .get .btn { width: 100%; } .photo { aspect-ratio: 4/3; } .list { columns: 1; } .fleet { gap: 8px 12px; } .fleet h3 { font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .hero video { display: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Main"><a href="#calls">The job</a><a href="#fleet">Trucks</a><a href="#download">Download</a><a href="https://github.com/nearbycoder/joes-towing">Source</a></nav>
+  <video src="media/loop.mp4" poster="media/hero.webp" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="in">
+    <h1>Joe's Towing</h1>
+    <p>You break it. You park it wrong. We got it. Start with the worst tow truck in Tulsa and winch your way to a 75-ton rotator.</p>
+    <div class="go"><a class="btn" id="main-get" href="#download">Download free</a><a class="btn line" href="play/">Play in your browser</a></div>
+  </div>
+</header>
+
+<main>
+<section class="band red">
+  <div class="in two">
+    <div>
+      <h2>Somebody has to pick up the hot dog</h2>
+      <p>Joe drives a tow truck. The phone rings, Darlene from dispatch says something alarming, and off you go across Tulsa to deal with it.</p>
+      <p>The trucks, cables and wrecks are all simulated, so every recovery goes a little differently. Some go very differently.</p>
+    </div>
+    <video src="media/trailer.mp4" poster="media/crew.webp" controls preload="none" playsinline aria-label="Joe's Towing trailer, 38 seconds"></video>
+  </div>
+</section>
+
+<section class="band" id="calls">
+  <div class="in">
+    <h2>Take the call. Hook it up. Try not to make it worse.</h2>
+    <div class="calls">
+      <figure><img src="media/roll.webp" alt="A tanker on its side across the highway with Joe's red heavy wrecker parked beside it" loading="lazy"><figcaption><h3>Rollovers</h3><span>Run the cable to the right spot, stand somewhere smart, and pull a semi back onto its wheels while traffic gawks.</span></figcaption></figure>
+      <figure><img src="media/wiener.webp" alt="A hot dog shaped car strapped to a flatbed on a brick-lined Tulsa street" loading="lazy"><figcaption><h3>Specialty vehicles</h3><span>Hot dogs, limos, food trucks, golf carts and one sleigh.</span></figcaption></figure>
+      <figure><img src="media/night.webp" alt="A heavy wrecker driving through downtown Tulsa at night in the rain" loading="lazy"><figcaption><h3>Night shift</h3><span>Rain, ice, storms, and people who chose tonight to test a shortcut.</span></figcaption></figure>
+    </div>
+    <ul class="list">
+      <li>Roadside tows, flats, jump starts</li><li>Cars in the ditch</li><li>Highway rollovers</li><li>Cars in the river</li><li>Repos, done quietly</li><li>Trucks stuck under low bridges</li><li>Crane lifts and rooftop parking mistakes</li><li>Multi-car hauls</li><li>Things that must not spill</li><li>Loose cattle</li><li>24 story missions</li><li>A turf war with a towing startup that has an app</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band slate" id="fleet">
+  <div class="in">
+    <h2>Seven trucks, starting with a mistake</h2>
+    <div class="fleet">
+      <figure><img src="media/truck-regret.webp" width="784" height="472" alt="A rusty patchwork pickup with a boom welded in the bed" loading="lazy"><figcaption><h3>The Regret</h3><small>1984. Still 1984.</small></figcaption></figure>
+      <figure><img src="media/truck-light.webp" width="784" height="472" alt="A red light-duty wheel lift truck" loading="lazy"><figcaption><h3>Hook Norris</h3><small>Light-duty wheel lift</small></figcaption></figure>
+      <figure><img src="media/truck-rollback.webp" width="784" height="472" alt="A red rollback flatbed" loading="lazy"><figcaption><h3>Slidin' Dirty</h3><small>Rollback flatbed</small></figcaption></figure>
+      <figure><img src="media/truck-medium.webp" width="784" height="472" alt="A red medium-duty wrecker" loading="lazy"><figcaption><h3>Medium Dwayne</h3><small>Medium-duty wrecker</small></figcaption></figure>
+      <figure><img src="media/truck-hauler.webp" width="784" height="472" alt="A blue semi tractor for pulling a car hauler" loading="lazy"><figcaption><h3>The Long Weekend</h3><small>Three-car hauler</small></figcaption></figure>
+      <figure><img src="media/truck-heavy.webp" width="784" height="472" alt="A dark red heavy wrecker with chrome stacks" loading="lazy"><figcaption><h3>Big Red</h3><small>Heavy wrecker</small></figcaption></figure>
+      <figure><img src="media/truck-rotator.webp" width="784" height="472" alt="An orange rotator with a crane boom" loading="lazy"><figcaption><h3>The Golden Retriever</h3><small>75-ton rotator</small></figcaption></figure>
+      <figcaption style="align-self:center;padding:0 6px"><p>Upgrade engines, winches, tires and brakes. Pick the paint. Choose a horn, including goose.</p></figcaption>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="crew">
+  <div class="in">
+    <h2>Your coworkers, unfortunately</h2>
+    <img class="photo" src="media/crew.webp" alt="Joe and the crew lined up in the yard with Biscuit the dog" loading="lazy">
+    <div class="crew">
+      <div><img src="media/face-darlene.webp" alt="" width="92" height="92" loading="lazy"><p><b>Darlene</b> runs dispatch, the office, and you.</p></div>
+      <div><img src="media/face-tater.webp" alt="" width="92" height="92" loading="lazy"><p><b>Tater</b> is learning. Nobody can say what.</p></div>
+      <div><img src="media/face-rhonda.webp" alt="" width="92" height="92" loading="lazy"><p><b>Rhonda</b> can lift the truck. She'd rather not discuss it.</p></div>
+      <div><img src="media/face-dub.webp" alt="" width="92" height="92" loading="lazy"><p><b>Uncle Dub</b> fixes things until they're different.</p></div>
+      <div><img src="media/face-dog.webp" alt="" width="92" height="92" loading="lazy"><p><b>Biscuit</b> is the shop foreman. He is a dog.</p></div>
+      <div><img src="media/face-gary.webp" alt="" width="92" height="92" loading="lazy"><p><b>Gary</b> is a customer. Again.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band red" id="download">
+  <div class="in">
+    <h2>Free. No ads, no accounts, no catch.</h2>
+    <ul class="get">
+      <li data-os="mac"><h3>Mac</h3><p>Apple silicon and Intel. Unzip and open. The first time, macOS will want a word: go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p><a class="btn" href="https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Mac.zip">Get for Mac</a></li>
+      <li data-os="windows"><h3>Windows</h3><p>64-bit Windows 10 or 11. Unzip the folder and run JoesTowing.exe. If SmartScreen appears, choose More info, then Run anyway.</p><a class="btn" href="https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Windows.zip">Get for Windows</a></li>
+      <li data-os="linux"><h3>Linux</h3><p>64-bit x86. Extract and run JoesTowing.x86_64.</p><a class="btn" href="https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Linux.tar.gz">Get for Linux</a></li>
+      <li data-os="android"><h3>Android</h3><p>Android 8 or newer. Open the APK and allow your browser to install apps when asked.</p><a class="btn" href="https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Android.apk">Get the APK</a></li>
+      <li data-os="ios"><h3>iPhone and iPad</h3><p>Nothing to install. Open the game in Safari, tap Share, then Add to Home Screen to play it full screen. If you sideload apps, there's also an <a href="https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-iOS-unsigned.ipa">unsigned IPA</a> to sign yourself.</p><a class="btn" href="play/">Play on iPhone</a></li>
+      <li data-os="web"><h3>Browser</h3><p>Chrome, Edge, Firefox or Safari. The first load is about 60 MB, so use Wi-Fi. Your progress is saved in that browser.</p><a class="btn" href="play/">Play now</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in two">
+    <div>
+      <h2>Controls</h2>
+      <p>Keyboard and mouse, gamepad or touch. The game teaches you as you go, and Uncle Dub will come unstick you for $50.</p>
+    </div>
+    <table>
+      <tr><th>W A S D</th><td>Walk and drive</td></tr><tr><th>E / F</th><td>Use things / get in and out</td></tr><tr><th>R / V</th><td>Raise and lower the wheel lift or bed</td></tr><tr><th>G / B</th><td>Winch in / let cable out</td></tr><tr><th>Arrows, [ ]</th><td>Aim and extend the crane</td></tr><tr><th>Tab / M</th><td>Phone / map</td></tr><tr><th>H</th><td>Horn (important)</td></tr>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <h2>Merry Christmas, Joe</h2>
+    <p>This game is a Christmas present for a real tow truck driver named Joe, from someone who loves him. Everything in it is made up, except how good he is at this.</p>
+    <p>Joe's Towing is open source under the MIT license. The code, the Blender scripts that build every model, and the scripts that make every sound are <a href="https://github.com/nearbycoder/joes-towing">on GitHub</a>. Businesses and people in the game are parodies. If you pass a tow truck working on the shoulder, slow down and move over.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
+  const os = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && touch) ? "ios" : /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "windows" : /Linux/.test(ua) ? "linux" : "";
+  const row = os && document.querySelector(`[data-os="${os}"]`);
+  if (row) {
+    row.classList.add("you"); row.parentNode.prepend(row);
+    const get = row.querySelector(".btn"), main = document.getElementById("main-get");
+    main.textContent = os === "ios" ? "Get it on iPhone" : get.textContent; main.href = os === "ios" || os === "android" ? "#download" : get.href;
+  }
+}
+</script>
+</body>
+</html>

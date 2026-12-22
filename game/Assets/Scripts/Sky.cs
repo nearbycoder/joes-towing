@@ -1,0 +1,51 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+namespace JoesTowing
+{
+    public enum Wx { Clear, Cloudy, Rain, Storm, Snow, Tornado }
+
+    /// Time of day, weather, sun, fog, reflections and the colour grade.
+    public class Sky : MonoBehaviour
+    {
+        public static Sky I; public float hour = 9; public float dayMinutes = 24; public Wx wx = Wx.Clear; public float wet, cloud, snow, rain, night; public bool frozen; public Light sun; float flash, nextBolt = 5, probeT, gripT; Volume vol; ColorAdjustments ca; Bloom bloom; Vignette vig; ReflectionProbe probe; ParticleSystem rainPs, snowPs; Transform cam; float wxT = 240;
+        Color top, hor, ground, sunC;
+        static readonly (float h, string top, string hor, string sun, float inten)[] K =
+        {
+            (0, "#0a142c", "#1f2d4a", "#8fb0ee", .55f), (5, "#0e1a36", "#33344e", "#8fb0ee", .5f), (6.4f, "#35507f", "#f0a06a", "#ffb070", .7f), (8, "#3f7fc4", "#cfd8d6", "#ffe2b8", 1.35f), (12, "#2f74c6", "#b9d3e6", "#fff3dc", 1.75f), (16.5f, "#3a78bd", "#d8d2bd", "#ffdfa8", 1.55f), (18.6f, "#3b4f86", "#ff9a55", "#ff9a50", .95f), (19.8f, "#1c2348", "#8a4c5a", "#b07ab0", .42f), (21, "#0b152e", "#24304e", "#8fb0ee", .55f), (24, "#0a142c", "#1f2d4a", "#8fb0ee", .55f)
+        };
+        public string Clock { get { int h = (int)hour, m = (int)((hour - h) * 60) / 5 * 5; return $"{(h % 12 == 0 ? 12 : h % 12)}:{m:00} {(h < 12 ? "AM" : "PM")}"; } }
+        public bool IsNight => hour < 6 || hour > 19.6f;
+        public float Grip => Mathf.Lerp(1, snow > .3f ? .55f : .80f, Mathf.Max(wet, snow));
+
+        void Awake()
+        {
+            I = this; var g = new GameObject("Sun"); g.transform.SetParent(transform); sun = g.AddComponent<Light>(); sun.type = LightType.Directional; sun.shadows = LightShadows.Soft; sun.shadowStrength = .92f; RenderSettings.sun = sun; RenderSettings.skybox = Lib.sky; RenderSettings.fog = true; RenderSettings.fogMode = FogMode.ExponentialSquared; RenderSettings.ambientMode = AmbientMode.Trilight;
+            var v = new GameObject("Grade"); v.transform.SetParent(transform); vol = v.AddComponent<Volume>(); vol.isGlobal = true; var p = vol.profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            var tm = p.Add<Tonemapping>(true); tm.mode.Override(TonemappingMode.ACES); bloom = p.Add<Bloom>(true); bloom.threshold.Override(1.05f); bloom.intensity.Override(.55f); bloom.scatter.Override(.62f); ca = p.Add<ColorAdjustments>(true); ca.saturation.Override(14); ca.contrast.Override(8); ca.postExposure.Override(.35f); vig = p.Add<Vignette>(true); vig.intensity.Override(.22f); vig.smoothness.Override(.5f);
+            var r = new GameObject("Reflections"); r.transform.SetParent(transform); probe = r.AddComponent<ReflectionProbe>(); probe.mode = ReflectionProbeMode.Realtime; probe.refreshMode = ReflectionProbeRefreshMode.ViaScripting; probe.timeSlicingMode = Game.Mobile ? ReflectionProbeTimeSlicingMode.IndividualFaces : ReflectionProbeTimeSlicingMode.IndividualFaces; probe.resolution = Game.Mobile ? 64 : 128; probe.size = Vector3.one * 5000; probe.farClipPlane = Game.Mobile ? 60 : 420; probe.nearClipPlane = 1f; probe.cullingMask = Game.Mobile ? 0 : 1 << Lay.World; probe.shadowDistance = 0; probe.clearFlags = ReflectionProbeClearFlags.Skybox; probe.intensity = 1;
+            rainPs = Fx.Precip(transform, false); snowPs = Fx.Precip(transform, true);
+        }
+        public void Set(Wx w, bool instant = false) { wx = w; wxT = Random.Range(200, 420); if (instant) { Targets(out var c, out var r, out var s); cloud = c; rain = r; wet = r > 0 ? 1 : 0; snow = s; if (r == 0) rainPs.Clear(); if (s == 0) snowPs.Clear(); } }
+        void Targets(out float c, out float r, out float s) { c = wx switch { Wx.Clear => .08f, Wx.Cloudy => .75f, _ => 1 }; r = wx switch { Wx.Rain => .7f, Wx.Storm => 1, Wx.Tornado => 1, _ => 0 }; s = wx == Wx.Snow ? 1 : 0; }
+        public void NextWeather() { float r = Random.value; if (Game.Christmas && r < .45f) Set(Wx.Snow); else Set(r < .5f ? Wx.Clear : r < .68f ? Wx.Cloudy : r < .9f ? Wx.Rain : Wx.Storm); }
+
+        void Update()
+        {
+            float dt = Time.deltaTime; if (!frozen) { hour = Mathf.Repeat(hour + dt * 24 / (dayMinutes * 60) * (IsNight ? 1.8f : 1), 24); wxT -= dt; if (wxT < 0) NextWeather(); }
+            Targets(out var tc, out var tr, out var ts); cloud = Mathf.MoveTowards(cloud, tc, dt * .04f); rain = Mathf.MoveTowards(rain, tr, dt * .06f); wet = Mathf.MoveTowards(wet, tr > 0 ? 1 : 0, dt * (tr > 0 ? .05f : .012f)); snow = Mathf.MoveTowards(snow, ts, dt * (ts > 0 ? .03f : .01f));
+            int i = 0; while (i + 2 < K.Length && hour > K[i + 1].h) i++; float t = Mathf.InverseLerp(K[i].h, K[i + 1].h, hour); Color L(string a, string b) => Color.Lerp(U.Hex(a), U.Hex(b), t).linear; top = L(K[i].top, K[i + 1].top); hor = L(K[i].hor, K[i + 1].hor); sunC = L(K[i].sun, K[i + 1].sun); float inten = Mathf.Lerp(K[i].inten, K[i + 1].inten, t);
+            night = 1 - U.Smooth(5.6f, 7.2f, hour) + U.Smooth(18.3f, 19.9f, hour); float day = 1 - night; float dark = wx is Wx.Storm or Wx.Tornado ? .55f : .80f; var grey = Color.Lerp(new Color(.030f, .034f, .046f), new Color(.40f, .44f, .48f) * dark, day); if (wx == Wx.Tornado) grey = Color.Lerp(grey, new Color(.20f, .27f, .16f), .6f * day); top = Color.Lerp(top, grey * .72f, cloud * .92f); hor = Color.Lerp(hor, grey, cloud * .92f); inten *= Mathf.Lerp(1, .32f, cloud);
+            if (wx is Wx.Storm or Wx.Tornado && (nextBolt -= dt) < 0) { nextBolt = Random.Range(4, 14); flash = 1; Au.Later("thunder", Random.Range(.4f, 2f), .8f); }
+            flash = Mathf.MoveTowards(flash, 0, dt * 3.2f); float fl = flash > .75f || flash is > .3f and < .5f ? flash : flash * .3f; ground = hor * .38f;
+            bool moon = hour < 5.8f || hour > 19.9f; float a = moon ? 48 : Mathf.Lerp(4, 176, Mathf.InverseLerp(5.8f, 19.9f, hour)); float el = moon ? 48 : Mathf.Sin(a * Mathf.Deg2Rad) * 58 + 4; sun.transform.rotation = Quaternion.Euler(el, moon ? 150 : Mathf.Lerp(80, 290, Mathf.InverseLerp(5.8f, 19.9f, hour)) + 180, 0); sun.color = sunC.gamma; sun.intensity = inten * (moon ? 1 - .8f * cloud : 1) + fl * 1.2f; sun.shadowStrength = Mathf.Lerp(.92f, .55f, cloud);
+            Shader.SetGlobalVector("_SkyTop", top); Shader.SetGlobalVector("_SkyHor", hor); Shader.SetGlobalVector("_SkyGround", ground); Shader.SetGlobalVector("_SunCol", sunC * Mathf.Clamp01(inten)); Shader.SetGlobalVector("_SunDir", -sun.transform.forward); Shader.SetGlobalFloat("_Clouds", cloud); Shader.SetGlobalFloat("_Stars", Mathf.Clamp01(night * 1.4f - .4f)); Shader.SetGlobalFloat("_Flash", fl);
+            Shader.SetGlobalFloat("_TowWet", wet); Shader.SetGlobalFloat("_TowNight", Mathf.Clamp01(night + cloud * (rain > .1f ? .35f : 0))); Shader.SetGlobalFloat("_TowSnow", snow); Shader.SetGlobalFloat("_TowRain", rain);
+            RenderSettings.ambientSkyColor = (Color.Lerp(top, hor, .55f) * 1.15f + Color.white * fl * .4f).gamma; RenderSettings.ambientEquatorColor = (hor * .72f).gamma; RenderSettings.ambientGroundColor = (hor * .30f).gamma; var fc = Color.Lerp(hor, top, .18f); RenderSettings.fogColor = fc.gamma; RenderSettings.fogDensity = Mathf.Lerp(.00085f, wx is Wx.Snow ? .0032f : .0024f, Mathf.Max(rain, snow)) * (Game.Mobile ? 1.7f : 1);
+            ca.postExposure.value = Mathf.Lerp(.30f, .75f, night); bloom.intensity.value = Mathf.Lerp(.45f, .95f, night); ca.colorFilter.Override(Color.Lerp(Color.white, new Color(.90f, 1f, .84f), wx == Wx.Tornado ? .8f : 0));
+            var c = Camera.main; if (!c) return; cam = c.transform; Fx.Follow(rainPs, cam, rain * (Game.Mobile ? 500 : 1500)); Fx.Follow(snowPs, cam, snow * (wx == Wx.Snow ? 1 : 0) * (Game.Mobile ? 220 : 700));
+            probeT -= Time.unscaledDeltaTime; if (probeT < 0) { probeT = Game.Mobile ? 6 : 1.2f; probe.transform.position = cam.position + Vector3.up * 1.5f; probe.RenderProbe(); }
+        }
+    }
+}

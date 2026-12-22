@@ -1,0 +1,23 @@
+fileFormatVersion: 2
+guid: 2721d4bf936ef4e5684b284804f0465f
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Lilita One
+  - JoeSymbols
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: f752607c43adf4916957da83a3534578, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,137 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace JoesTowing
+{
+    public class VDef
+    {
+        public string id, model, name; public float mass, power, top = 32, grip = 1.05f, steer = 36, comY = .55f, susp = .22f; public int cls; public string engine = "engine_car"; public string[] paints; public string paint2 = "#e8e8e8"; public bool trailer; public long value; public string size => cls switch { 0 => "tiny", 1 => "light", 2 => "medium", _ => "heavy" };
+    }
+    public static class Cars
+    {
+        static readonly string[] P = { "#1d2a44", "#7a1519", "#d8d9d6", "#22262b", "#8f959a", "#365c43", "#b9a27c", "#5a2c5e", "#c25a1c", "#2c6c86", "#e3c64a" };
+        public static readonly Dictionary<string, VDef> All = new();
+        static void A(string id, string name, float mass, int cls, float power = 90, float top = 32, string[] paints = null, string eng = "engine_car", bool trailer = false, long value = 9000, string paint2 = "#e8e8e8", float comY = .5f, string model = null, float steer = 36) => All[id] = new VDef { id = id, model = "Cars/" + (model ?? "car_" + id), name = name, mass = mass, cls = cls, power = power, top = top, paints = paints ?? P, engine = eng, trailer = trailer, value = value, paint2 = paint2, comY = comY, steer = steer };
+        static Cars()
+        {
+            A("sedan", "Sensible Sedan", 1450, 1); A("hatch", "Smol Hatch", 1100, 1, 65, 30, new[] { "#a8bf3a", "#d9592c", "#4aa3b8", "#e8e4da", "#c9384a" }); A("minivan", "Gary's Minivan", 1900, 1, 95, 30, new[] { "#c9b48c" }); A("suv", "Suburban Assault Vehicle", 2200, 1, 130, 33); A("sports", "Midlife Crisis GT", 1400, 1, 260, 46, new[] { "#d42a1e", "#f2b51d", "#1d6fd1", "#0f1012", "#e96a12" }, value: 88000, comY: .4f); A("pickup", "Pickup (Aspirational)", 2300, 1, 150, 34, eng: "engine_small", comY: .62f); A("van", "Definitely A Plumber", 2400, 1, 100, 29, new[] { "#e8e8e4", "#d8d8d8", "#3a5a78" }, comY: .7f); A("police", "Trooper Pickle's Cruiser", 1800, 1, 220, 45, new[] { "#17181b" }, value: 42000);
+            A("limo", "Prom Limo", 2700, 1, 120, 30, new[] { "#111214", "#efeee9" }, value: 60000, steer: 40); A("classic", "Elvis-Adjacent Classic", 2000, 1, 130, 31, new[] { "#e98fb0", "#6cc0c4", "#d43b34" }, value: 72000); A("motorcycle", "Mid-Divorce Motorcycle", 320, 0, 60, 42, new[] { "#a3161a", "#1b1c20", "#c46a18" }, "engine_small", comY: .35f); A("golfcart", "Getaway Golf Cart", 420, 0, 12, 9, new[] { "#2f7d43", "#e8e4d6", "#c9384a" }, comY: .35f);
+            A("boat", "Reel Trouble", 1300, 1, 0, 30, new[] { "#2462b5", "#b51f2a" }, trailer: true, value: 24000, comY: .7f); A("tractor", "Grandpa's Tractor", 2600, 1, 60, 12, new[] { "#2f8a3a", "#c8321f" }, "engine_truck", comY: .75f); A("monster", "Tax Evader", 4400, 2, 520, 34, new[] { "#6fd31f" }, "engine_big", value: 120000, paint2: "#f2d21d", comY: 1.1f); A("icecream", "Mister Melty", 3200, 2, 90, 25, new[] { "#ffffff" }, "engine_small", comY: .8f, value: 31000); A("foodtruck", "Brisket Case", 5200, 2, 110, 25, new[] { "#2a7f78", "#b3452a" }, "engine_truck", paint2: "#f4d06a", comY: .95f, value: 65000);
+            A("wiener", "The Oscar Mire", 4800, 2, 120, 27, new[] { "#ffffff" }, "engine_truck", comY: .8f, value: 99000); A("boxtruck", "Pensive Truck Rental", 5600, 2, 130, 27, new[] { "#f6b51c" }, "engine_truck", comY: 1.0f, value: 48000); A("rv", "The Midlife Cruiser", 6800, 2, 140, 27, new[] { "#b2542a", "#2c6c86", "#6b4a86" }, "engine_truck", paint2: "#e3b04a", comY: 1.0f, value: 76000); A("bus", "School-ish Bus", 9800, 2, 170, 26, new[] { "#f6b51c" }, "engine_truck", comY: 1.0f, value: 90000, steer: 42);
+            A("semi", "Big Rig", 8200, 3, 330, 30, new[] { "#1f4fa3", "#7a1519", "#e8e8e4", "#2f6b46", "#28292d" }, "engine_big", comY: .9f, value: 140000, paint2: "#e8e8e8", steer: 40); A("sleigh", "A Sleigh (Roof Legal)", 900, 1, 0, 20, new[] { "#b3161b" }, trailer: false, value: 1225, comY: .4f); A("boxtrailer", "Sooner Or Later Freight", 9500, 3, trailer: true, value: 60000, comY: 1.3f, paints: new[] { "#ffffff" }); A("tanker", "Ocean Splat Cranberry Tanker", 13500, 3, trailer: true, value: 110000, comY: 1.5f, paints: new[] { "#ffffff" }); A("cattle", "Moo-vers & Shakers", 11000, 3, trailer: true, value: 80000, comY: 1.4f, paints: new[] { "#ffffff" });
+        }
+        public static readonly string[] Traffic = { "sedan", "sedan", "hatch", "suv", "suv", "pickup", "pickup", "van", "sedan", "boxtruck", "semi", "sports", "minivan2", "pickup", "bus", "hatch", "motorcycle" };
+    }
+
+    public class Wheel { public Transform t; public Vector3 pos; public float r, spin, comp, load, slip; public bool front, left, drive, grounded, off, leg; public Quaternion rest; public Collider on; public Vector3 pt; }
+
+    /// Raycast-suspension vehicle. Used for Joe's trucks, traffic, and everything that ends up on a hook.
+    public class Vehicle : MonoBehaviour
+    {
+        public static readonly List<Vehicle> all = new(); public VDef def; public Rigidbody rb; public Material mat; public readonly List<Wheel> wheels = new(); public Transform model, body; public Transform hookF, hookR, sideL, sideR, seat, seatR, door; public Vector3 half, center; public Transform[] exhaust;
+        public float throttle, steer, brake; public bool handbrake = true, engineOn, driven, dead, inGear = true, kinematicAI; public float damage; public float speed, rpm, steerAng; public bool head, strobe; public int blink; public float gripMul = 1, powerMul = 1, brakeMul = 1, topMul = 1; public Action<float, Collision> onCrash; public bool liftFront, liftRear; public bool submerged, frozen, enterable; public int slot, ground = Lay.GroundMask; public float lastHit;
+        AudioSource eng, skid; Vector4 la, lb; float smokeT; Mesh dent; Vector3 spawnP; Quaternion spawnR; public Color paint;
+        static PhysicsMaterial metal;
+
+        public static Vehicle Spawn(VDef d, Vector3 p, Quaternion r, Color? color = null, bool shadows = true)
+        {
+            var g = new GameObject(d.id); g.transform.SetPositionAndRotation(p, r); var v = g.AddComponent<Vehicle>(); v.Init(d, color, shadows); return v;
+        }
+        public static Vehicle Spawn(string id, Vector3 p, float yaw, Color? c = null) => Spawn(Cars.All[id == "minivan2" ? "minivan" : id], p, Quaternion.Euler(0, yaw, 0), c);
+        void Init(VDef d, Color? color, bool shadows)
+        {
+            all.Add(this); def = d; mat = new Material(Lib.world); paint = color ?? U.Hex(U.Pick(d.paints)); Paint(paint, U.Hex(d.paint2)); model = Lib.Spawn(d.model, mat, transform, shadows).transform; body = U.Find(model, "body");
+            hookF = U.Find(model, "hook_F"); hookR = U.Find(model, "hook_R"); sideL = U.Find(model, "hook_SL"); sideR = U.Find(model, "hook_SR"); seat = U.Find(model, "seat"); seatR = U.Find(model, "seat_R"); door = U.Find(model, "door"); var ex = new List<Transform>(); foreach (var n in new[] { "exhaust_L", "exhaust_R" }) { var t = U.Find(model, n); if (t) ex.Add(t); } exhaust = ex.ToArray();
+            rb = gameObject.AddComponent<Rigidbody>(); rb.mass = d.mass; rb.interpolation = RigidbodyInterpolation.Interpolate; rb.linearDamping = .01f; rb.angularDamping = .35f; rb.solverIterations = 12; rb.solverVelocityIterations = 4; rb.maxAngularVelocity = 9;
+            float cl = 1e9f; foreach (var t in model.GetComponentsInChildren<Transform>()) if (t.name.StartsWith("wheel_"))
+            {
+                var mb = t.GetComponent<MeshFilter>(); float r = mb.sharedMesh.bounds.extents.y; string k = t.name.Substring(6); var w = new Wheel { t = t, pos = transform.InverseTransformPoint(t.position), r = r, front = k[0] == 'F', left = k.EndsWith("L") || k.Contains("L"), rest = t.localRotation }; w.drive = !w.front && !d.trailer; cl = Mathf.Min(cl, r);
+                if (k == "F" || k == "R") { foreach (var s in new[] { -.22f, .22f }) wheels.Add(new Wheel { t = t, pos = w.pos + Vector3.right * s, r = r, front = w.front, left = s < 0, drive = !w.front, rest = w.rest }); } else wheels.Add(w);
+            }
+            if (d.trailer) foreach (var sx in new[] { -.6f, .6f }) { var b = body.GetComponent<MeshFilter>().sharedMesh.bounds; wheels.Add(new Wheel { pos = new Vector3(sx, .30f, transform.InverseTransformPoint(body.position).z + b.max.z * .72f), r = .30f, front = true, left = sx < 0, leg = true }); }
+            if (d.id == "trailer_hauler") { half = new Vector3(1.3f, .6f, 7.8f); center = new Vector3(0, .8f, .8f); void B(Vector3 c, Vector3 s) { var bc = gameObject.AddComponent<BoxCollider>(); bc.center = c; bc.size = s; } B(new Vector3(0, .62f, -.3f), new Vector3(2.4f, .34f, 14)); B(new Vector3(0, 1.65f, 7.9f), new Vector3(1.4f, .3f, 1.7f)); }
+            else Colliders(wheels.Count > 0 ? cl * .62f : -99); if (!def.trailer && def.id != "driller") { Transform Mk(string n, float z) { var g = new GameObject(n).transform; g.SetParent(model, false); g.position = transform.TransformPoint(new Vector3(0, .55f, z)); return g; } if (!hookF) hookF = Mk("hook_F", Front); if (!hookR && !(def is TDef)) hookR = Mk("hook_R", Rear); } U.SetLayer(gameObject, Lay.Vehicle); var com = center; com.y = d.comY; if (wheels.Count > 0 && !d.trailer) { float a = -1e9f, b = 1e9f; foreach (var w in wheels) { a = Mathf.Max(a, w.pos.z); b = Mathf.Min(b, w.pos.z); } com.z = (a + b) / 2; } rb.centerOfMass = com; var sz = half * 2; rb.inertiaTensor = new Vector3(sz.y * sz.y + sz.z * sz.z, sz.x * sz.x + sz.z * sz.z, (sz.x * sz.x + sz.y * sz.y) * 1.25f) * (d.mass / 12); rb.inertiaTensorRotation = Quaternion.identity;
+            spawnP = transform.position; spawnR = transform.rotation;
+        }
+        static readonly Dictionary<string, float> roof = new();
+        /// Put somebody in a seat so that their head stays inside the cab.
+        public void Sit(Transform p, Transform s)
+        {
+            string k = def.model + s.name; if (!roof.TryGetValue(k, out float h))
+            {   // lowest bit of roof above the headrest
+                h = 9; var l = transform.InverseTransformPoint(s.position); foreach (var f in model.GetComponentsInChildren<MeshFilter>()) { var x = transform.worldToLocalMatrix * f.transform.localToWorldMatrix; var v = f.sharedMesh.vertices; var t = f.sharedMesh.triangles; for (int i = 0; i < t.Length; i += 3) { Vector3 a = x.MultiplyPoint3x4(v[t[i]]), b = x.MultiplyPoint3x4(v[t[i + 1]]), c = x.MultiplyPoint3x4(v[t[i + 2]]); float d = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z); if (Mathf.Abs(d) < 1e-6f) continue; foreach (var o in new[] { new Vector2(0, 0), new Vector2(0, .17f), new Vector2(.15f, 0), new Vector2(-.15f, 0) }) { float px = l.x + o.x, pz = l.z + o.y; float u = ((b.z - c.z) * (px - c.x) + (c.x - b.x) * (pz - c.z)) / d, w = ((c.z - a.z) * (px - c.x) + (a.x - c.x) * (pz - c.z)) / d; if (u < 0 || w < 0 || u + w > 1) continue; float y = u * a.y + w * b.y + (1 - u - w) * c.y - l.y; if (y > .68f && y < h) h = y; } } }
+                roof[k] = h;
+            }
+            float sc = Mathf.Clamp((h - .06f) / 1.28f, .74f, .94f), sink = Mathf.Max(0, 1.28f * sc - (h - .05f)); p.SetParent(s, false); p.localPosition = Vector3.zero; p.rotation = transform.rotation; p.localScale = Vector3.one * sc; p.position -= transform.up * (.86f * sc + sink);
+        }
+        public void Paint(Color a, Color b) { paint = a; mat.SetColor("_Paint", a.linear); mat.SetColor("_Paint2", b.linear); }
+        /// Approximates the hull with up to six boxes, sliced along its length.
+        static PhysicsMaterial grit; bool gritty;
+        /// Sheet metal digs in when it is being rolled over, so a cable on the high side flips it instead of dragging it to Kansas.
+        public void Grit(bool on) { if (gritty == on) return; gritty = on; grit ??= new PhysicsMaterial { dynamicFriction = 1.1f, staticFriction = 1.2f, frictionCombine = PhysicsMaterialCombine.Maximum }; foreach (var c in GetComponents<BoxCollider>()) c.sharedMaterial = on ? grit : metal; }
+        void Colliders(float minY)
+        {
+            metal ??= new PhysicsMaterial { dynamicFriction = .45f, staticFriction = .5f, bounciness = .08f, frictionCombine = PhysicsMaterialCombine.Average }; var mf = body.GetComponent<MeshFilter>(); var vs = mf.sharedMesh.vertices; var b = mf.sharedMesh.bounds; int n = b.size.z > 3 ? 6 : 3; var off = transform.InverseTransformPoint(body.position); half = b.extents; center = b.center + off; var mn = new Vector3[n]; var mx = new Vector3[n]; for (int i = 0; i < n; i++) { mn[i] = Vector3.one * 1e9f; mx[i] = -Vector3.one * 1e9f; }
+            // use triangles so long flat panels count in every slice they cross
+            var tr = mf.sharedMesh.triangles; float zs = b.size.z / n; for (int i = 0; i < tr.Length; i += 3) { Vector3 A = vs[tr[i]], B = vs[tr[i + 1]], C = vs[tr[i + 2]]; var lo = Vector3.Min(A, Vector3.Min(B, C)); var hi = Vector3.Max(A, Vector3.Max(B, C)); if (hi.y + off.y < minY) continue; if (hi.x - lo.x < .03f && hi.y - lo.y < .03f && hi.z - lo.z < .03f) continue; int i0 = Mathf.Clamp((int)((lo.z - b.min.z) / zs), 0, n - 1), i1 = Mathf.Clamp((int)((hi.z - b.min.z - .02f) / zs), 0, n - 1); for (int k = i0; k <= i1; k++) { mn[k] = Vector3.Min(mn[k], lo); mx[k] = Vector3.Max(mx[k], hi); } }
+            for (int i = 0; i < n; i++) { if (mx[i].x < mn[i].x) continue; float y0 = Mathf.Max(mn[i].y + off.y, minY), y1 = mx[i].y + off.y; if (def.id is "truck_heavy" or "truck_medium" or "truck_hauler" or "truck_rotator" or "truck_rollback" or "semi") y1 = Mathf.Min(y1, 3.0f); if (y1 - y0 < .1f) continue; float w = Mathf.Min(mx[i].x - mn[i].x, half.x * 2) * .94f; var c = gameObject.AddComponent<BoxCollider>(); c.center = new Vector3(center.x, (y0 + y1) / 2, b.min.z + off.z + (i + .5f) * zs); c.size = new Vector3(w, y1 - y0, zs * (i == 0 || i == n - 1 ? .97f : 1.02f)); c.sharedMaterial = metal; }
+        }
+        public float Front => center.z + half.z; public float Rear => center.z - half.z;
+        public Vector3 Fwd => transform.forward; public bool Upright => transform.up.y > .72f; public Vector3 Vel => rb.linearVelocity; public float Kmh => speed * 3.6f; public float Mph => Mathf.Abs(speed) * 2.237f;
+        public Vector3 Pos => transform.TransformPoint(center);
+        void OnDestroy() { all.Remove(this); if (mat) Destroy(mat); if (dent) Destroy(dent); }
+        public void Engine(bool on) { if (on == engineOn) return; engineOn = on; if (on && driven) Au.At("start", transform.position, .5f); if (on && !eng) { eng = Au.Loop(transform, def.engine, driven ? 90 : 45); skid = Au.Loop(transform, "skid", 60); } }
+
+        void FixedUpdate()
+        {
+            if (kinematicAI || frozen) return; float dt = Time.fixedDeltaTime; speed = Vector3.Dot(rb.linearVelocity, transform.forward); if (rb.IsSleeping() && throttle == 0) return;
+            float top = def.top * topMul, vmax = Mathf.Abs(speed); float steerLim = def.steer * Mathf.Lerp(1, .22f, Mathf.InverseLerp(4, 32, vmax)); steerAng = Mathf.MoveTowards(steerAng, steer * steerLim, dt * (driven ? 95 : 160)); int nd = 0, ng = 0; foreach (var w in wheels) if (w.drive && !w.off) nd++;
+            float thr = engineOn && !dead ? throttle : 0; float pw = def.power * 1000 * powerMul; float force = thr == 0 || nd == 0 ? 0 : Mathf.Min(pw / Mathf.Max(vmax, 2.2f), def.mass * 6.2f) * thr; if (thr > 0 && speed > top || thr < 0 && speed < -8) force = 0;
+            float grip = def.grip * gripMul * (Sky.I ? Sky.I.Grip : 1); bool anySlip = false; float slipMax = 0; float k = 0; int nw = Mathf.Max(1, wheels.Count); float m0 = def.mass; float sag = def.susp * .45f; k = m0 * 9.81f / nw / sag; float c = 2 * Mathf.Sqrt(k * m0 / nw) * .42f;
+            foreach (var w in wheels)
+            {
+                w.grounded = false; w.off = w.front ? liftFront : liftRear; if (w.off) { w.comp = 0; continue; } Vector3 up = transform.up, hub = transform.TransformPoint(w.pos); float reach = def.susp; var o = hub + up * .35f; if (!Physics.Raycast(o, -up, out var hit, .35f + w.r + reach * .55f, ground, QueryTriggerInteraction.Ignore) || hit.collider.attachedRigidbody == rb) { w.comp = Mathf.MoveTowards(w.comp, 0, dt); w.load = 0; continue; }
+                float comp = reach * .55f + w.r + .35f - hit.distance; comp = Mathf.Clamp(comp, 0, reach * 1.3f); float vel = (comp - w.comp) / dt; w.comp = comp; float N = Mathf.Max(0, k * comp + c * Mathf.Clamp(vel, -3, 3)); N = Mathf.Min(N, k * reach * 2.6f); w.load = N; w.grounded = true; w.on = hit.collider; w.pt = hit.point; ng++; rb.AddForceAtPosition(hit.normal * N, hit.point); if (hit.rigidbody) hit.rigidbody.AddForceAtPosition(-hit.normal * N, hit.point);
+                var rot = w.front ? Quaternion.AngleAxis(steerAng, up) : Quaternion.identity; var f = Vector3.ProjectOnPlane(rot * transform.forward, hit.normal).normalized; var s = Vector3.Cross(hit.normal, f); var pv = rb.GetPointVelocity(hit.point); if (hit.rigidbody) pv -= hit.rigidbody.GetPointVelocity(hit.point);
+                float vf = Vector3.Dot(pv, f), vs = Vector3.Dot(pv, s); float share = m0 / nw; float Fs = -vs * share / dt * .32f; float Fl = 0; if (w.drive) Fl += force / nd; float br = brake * brakeMul * m0 * 8.5f / nw; if (handbrake) br = Mathf.Max(br, (driven && !w.front || !driven) ? m0 * 7f / nw : 0); else if (w.leg) br = m0 * 6f / nw; else if (throttle == 0) br += m0 * (inGear && engineOn ? .35f : .12f) / nw; if (br > 0) Fl += Mathf.Clamp(-vf * share / dt * .5f, -br, br);
+                float mu = grip * (hit.collider.name == "terrain" ? (driven ? .74f : .66f) : 1); float max = N * mu; float mag = Mathf.Sqrt(Fs * Fs + Fl * Fl); if (mag > max) { float q = max / mag; Fs *= q; Fl *= q; w.slip = 1 - q; if (Mathf.Abs(vs) > 2.4f || handbrake && Mathf.Abs(vf) > 3) { anySlip = true; slipMax = Mathf.Max(slipMax, Mathf.Clamp01(Mathf.Abs(vs) / 7 + .2f)); } } else w.slip = 0;
+                var F = f * Fl + s * Fs; var at = hit.point + up * Mathf.Max(0, Vector3.Dot(rb.worldCenterOfMass - hit.point, up)) * .55f; rb.AddForceAtPosition(F, at); if (hit.rigidbody && !hit.rigidbody.isKinematic) hit.rigidbody.AddForceAtPosition(-F, hit.point);
+                w.spin += vf / w.r * dt * Mathf.Rad2Deg; if (hit.collider.name == "terrain" && Mathf.Abs(vf) > 7 && UnityEngine.Random.value < .10f) Fx.Dust(hit.point, 1, .8f);
+            }
+            if (ng > 0) { rb.AddForce(-transform.forward * speed * Mathf.Abs(speed) * .42f * (half.x * half.y)); if (driven) rb.AddForce(-transform.up * Mathf.Abs(speed) * m0 * .05f); }
+            else if (driven && Vector3.Dot(transform.up, Vector3.up) > .2f) rb.AddTorque(Vector3.Cross(transform.up, Vector3.up) * m0 * 2.2f);
+            if (def.id == "motorcycle" && ng > 0 && Upright) rb.AddTorque(Vector3.Cross(transform.up, Vector3.up) * m0 * 14 - rb.angularVelocity * m0 * .6f);
+            // water
+            submerged = false; if (transform.position.y < Map.WaterY && Map.RiverDist(transform.position.x, transform.position.z, out _) < 85) { submerged = true; float dep = Mathf.Clamp01((Map.WaterY - transform.position.y) / 1.6f); rb.AddForce(Vector3.up * m0 * 9.81f * .45f * dep); rb.AddForce(-rb.linearVelocity * m0 * .9f * dep); rb.AddTorque(-rb.angularVelocity * m0 * .9f * dep); if (rb.linearVelocity.magnitude > 1.5f && UnityEngine.Random.value < .3f) Fx.Splash(new Vector3(transform.position.x, Map.WaterY, transform.position.z) + UnityEngine.Random.insideUnitSphere.Flat() * 2, 3, 1.3f); }
+            if (skid) { skid.volume = Mathf.MoveTowards(skid.volume, anySlip ? slipMax * .45f * Au.sfx : 0, dt * 4); if (anySlip && UnityEngine.Random.value < .3f) foreach (var w in wheels) if (w.slip > .2f && w.grounded) { Fx.Smoke(w.pt, Vector3.up * .5f, .5f, new Color(.85f, .85f, .87f, .5f), 1.1f); break; } }
+        }
+        void Update()
+        {
+            float dt = Time.deltaTime; if (!kinematicAI || UnityEngine.Random.value < .6f) foreach (var w in wheels) { if (w.t == null) continue; var p = w.pos; if (!kinematicAI) p.y += Mathf.Clamp(w.comp - def.susp * .55f, -def.susp * .6f, def.susp * .5f) + (w.off ? -.06f : 0); w.t.position = transform.TransformPoint(new Vector3(w.t.name is "wheel_F" or "wheel_R" ? 0 : p.x, p.y, p.z)); w.t.rotation = transform.rotation * Quaternion.Euler(0, w.front ? steerAng : 0, 0) * Quaternion.Euler(w.spin, 0, 0); }
+            float av = Mathf.Abs(speed); if (engineOn) { float gearTop = Mathf.Max(6, def.top / 5f); float g = av / gearTop; float f = g - Mathf.Floor(g); int gear = Mathf.Min(4, (int)g); float tr = gear == 0 ? f : .45f + .55f * f; float want = Mathf.Max(.0f, Mathf.Lerp(tr, 1, Mathf.Abs(throttle) * .25f)); if (av < 1 && throttle != 0) want = .45f; rpm = U.Damp(rpm, want, 5, dt); } else rpm = 0;
+            if (eng) { eng.volume = Mathf.MoveTowards(eng.volume, engineOn ? (driven ? .34f + .34f * Mathf.Abs(throttle) : .22f) * Au.sfx : 0, dt * 2); eng.pitch = .82f + rpm * 1.25f; }
+            if (engineOn && (driven || damage > .5f) && (smokeT -= dt) < 0) { smokeT = driven ? Mathf.Lerp(.28f, .05f, Mathf.Abs(throttle)) : .15f; if (driven) foreach (var e in exhaust) Fx.Smoke(e.position, transform.up * 1.4f + rb.linearVelocity * .75f, .22f, def.id == "truck_regret" ? new Color(.32f, .34f, .42f, .8f) : new Color(.25f, .25f, .27f, .28f + .4f * Mathf.Abs(throttle)), 1.3f); }
+            if (damage > .75f && UnityEngine.Random.value < dt * 6) Fx.Smoke(transform.TransformPoint(new Vector3(0, 1, Front - .6f)), Vector3.up * 1.4f, .6f, new Color(.2f, .2f, .2f, .6f), 2);
+            var a = new Vector4(head ? 1 : 0, (brake > .1f || handbrake && driven) ? 1 : 0, strobe ? 1 : 0, throttle < 0 && speed < .5f ? 1 : 0); var b = new Vector4(blink == -1 || blink == 2 ? 1 : 0, blink == 1 || blink == 2 ? 1 : 0, lb.z, 0); if (a != la || b != lb) { la = a; lb = b; mat.SetVector("_LightsA", a); mat.SetVector("_LightsB", b); }
+        }
+        public void Dirt(float d) { lb.z = -1; mat.SetVector("_LightsB", new Vector4(0, 0, d, 0)); lb = new Vector4(9, 0, d, 0); }
+
+        void OnCollisionEnter(Collision c)
+        {
+            if (kinematicAI) { Traffic.I?.Bumped(this, c); return; } float imp = c.impulse.magnitude / Mathf.Max(400, def.mass); if (imp < 1.1f) { if (imp > .4f && Time.time - lastHit > .3f) { lastHit = Time.time; Au.At("thud", c.GetContact(0).point, imp * .6f); } return; } lastHit = Time.time; var ct = c.GetContact(0);
+            damage = Mathf.Clamp01(damage + (imp - 1.1f) * .022f); Au.At(imp > 5 ? "crash_big" : "crash_small", ct.point, Mathf.Clamp01(imp / 7) + .15f); Fx.Sparks(ct.point, (int)Mathf.Clamp(imp * 3, 3, 26)); if (imp > 2) Dent(ct.point, ct.normal, Mathf.Clamp(imp * .035f, .05f, .32f)); if (driven) CamRig.Shake(Mathf.Clamp01(imp / 9)); onCrash?.Invoke(imp, c);
+        }
+        void OnTriggerEnter(Collider o) { if (o.gameObject.layer != Lay.Prop || !rb) return; var k = o.GetComponent<Knockable>(); if (k && rb.GetPointVelocity(o.transform.position).magnitude > 2.2f) { var v = rb.linearVelocity; World.I.Knock(k, v); rb.linearVelocity *= 1 - Mathf.Min(.12f, 120 / rb.mass); if (driven) CamRig.Shake(.12f); } }
+        /// Push nearby vertices inwards so crashes leave a mark.
+        void Dent(Vector3 p, Vector3 n, float depth)
+        {
+            var mf = body.GetComponent<MeshFilter>(); if (!dent) { dent = Instantiate(mf.sharedMesh); mf.sharedMesh = dent; } var v = dent.vertices; var lp = body.InverseTransformPoint(p); var ln = body.InverseTransformDirection(n); if (Vector3.Dot(ln, transform.InverseTransformPoint(p) - center) > 0) ln = -ln; float R = .75f; int ch = 0; for (int i = 0; i < v.Length; i++) { float d = (v[i] - lp).sqrMagnitude; if (d < R * R) { float q = 1 - Mathf.Sqrt(d) / R; v[i] += ln * (depth * q * q * (.7f + .6f * Mathf.PerlinNoise(v[i].x * 9 + 5, v[i].y * 9 + v[i].z * 7))); ch++; } } if (ch > 0) { dent.vertices = v; }
+        }
+        public void Repair() { damage = 0; if (dent) { Destroy(dent); dent = null; body.GetComponent<MeshFilter>().sharedMesh = Lib.Prefab(def.model).transform.GetComponentsInChildren<MeshFilter>()[0].sharedMesh; foreach (var m in Lib.Prefab(def.model).GetComponentsInChildren<MeshFilter>()) if (m.name == "body") body.GetComponent<MeshFilter>().sharedMesh = m.sharedMesh; } }
+        public void Teleport(Vector3 p, Quaternion r) { transform.SetPositionAndRotation(p, r); rb.position = p; rb.rotation = r; rb.linearVelocity = rb.angularVelocity = Vector3.zero; Physics.SyncTransforms(); foreach (var w in wheels) w.comp = def.susp * .45f; rb.WakeUp(); }
+        public void Flip() { var f = transform.forward.Flat(); if (f.magnitude < .1f) f = Vector3.forward; Teleport(transform.position + Vector3.up * 1.2f, Quaternion.LookRotation(f)); }
+        /// Total mass of everything hooked on, used for engine strain and sound.
+        public bool Contains(Vector3 p, float pad) { var l = transform.InverseTransformPoint(p) - center; return Mathf.Abs(l.x) < half.x + pad && Mathf.Abs(l.z) < half.z + pad && Mathf.Abs(l.y) < half.y + pad; }
+    }
+}

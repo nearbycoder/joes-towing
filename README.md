@@ -1,5 +1,54 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center"><img src="assets/icon.png" width="140" alt="Joe's Towing icon"></p>
+<h1 align="center">Joe's Towing</h1>
+<p align="center">You break it. You park it wrong. We got it.<br>A free, open source tow truck game set in Tulsa, Oklahoma.</p>
+<p align="center"><a href="https://nearbycoder.github.io/joes-towing/"><b>Website and trailer</b></a> · <a href="https://nearbycoder.github.io/joes-towing/play/"><b>Play in your browser</b></a> · <a href="https://github.com/nearbycoder/joes-towing/releases/latest"><b>Downloads</b></a></p>
 
-# Tow Trucker
+![A tanker rollover on the highway](docs/media/roll.webp)
 
-Created in [T3 Code](https://t3.codes).
+You are Joe. You own a 1984 pickup with a boom welded to it. Darlene in dispatch has the phone, and the phone is always ringing. Winch cars out of ditches, rivers and drive-through signs, roll semis back onto their wheels, haul cars three at a time, herd cattle, and build the worst tow truck in Tulsa into a fleet with a 75-ton rotator. There's a rival. They have an app.
+
+This was made as a Christmas present for a real tow truck driver named Joe.
+
+## Get it
+
+| | |
+|---|---|
+| Mac | [JoesTowing-Mac.zip](https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Mac.zip) (Apple silicon and Intel). The first time, allow it in System Settings → Privacy & Security → Open Anyway. |
+| Windows | [JoesTowing-Windows.zip](https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Windows.zip). If SmartScreen appears: More info → Run anyway. |
+| Linux | [JoesTowing-Linux.tar.gz](https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Linux.tar.gz), then run `JoesTowing.x86_64`. |
+| Android | [JoesTowing-Android.apk](https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-Android.apk), Android 8 or newer. |
+| iPhone, iPad | [Open the browser version](https://nearbycoder.github.io/joes-towing/play/) in Safari, then Share → Add to Home Screen. There is also an [unsigned IPA](https://github.com/nearbycoder/joes-towing/releases/latest/download/JoesTowing-iOS-unsigned.ipa) for people who sign their own apps. |
+
+## Controls
+
+| Keys | |
+|---|---|
+| WASD, Shift, Space | Walk or drive, run, jump or handbrake |
+| E / F | Use, hook up / get in and out |
+| R / V | Raise / lower the wheel lift or bed |
+| G / B | Winch in / let cable out |
+| Q | Switch cables |
+| Arrows, [ ] | Aim and extend the crane |
+| Tab, M | Phone, map |
+| H, L, J | Horn, headlights, beacons |
+
+Gamepads and touch screens work too.
+
+## Build it
+
+You need Unity **6000.3.29f1** (with the modules for whatever you want to build) and, only if you change models, Blender 5.
+
+```sh
+./dev.sh -test ui              # quick Mac build, runs without a window, screenshots in builds/shots
+./play.sh "JOBS=tow,roll" "JOBS=story FROM=0 TO=5"   # a robot plays the jobs and prints PASS or FAIL
+./build-all.sh Mac Web         # release builds, in parallel, into builds/
+./blender/run.sh people.py joe # rebuild a model
+```
+
+Or open the `game` folder in Unity and press Play. Everything in the world is code: see [CONTRIBUTING.md](CONTRIBUTING.md) for where things live.
+
+## License
+
+Code, models and sounds are [MIT](LICENSE). The fonts are under the [SIL Open Font License](game/Assets/Fonts/OFL.txt). Not affiliated with any real towing company, school bus, or hot dog. Businesses in the game are parodies.
+
+If you see a tow truck working on the shoulder, slow down and move over.

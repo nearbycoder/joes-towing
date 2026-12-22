@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Joe's Towing</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Joe's Towing">
+<meta name="theme-color" content="#0e131b">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #0e131b; overflow: hidden; overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; color: #fff6e0; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: #0e131b; transition: opacity .5s; padding: 16px; text-align: center; }
+  #load img { width: 132px; height: 132px; border-radius: 28px; }
+  #load h1 { margin: 0; font-size: clamp(34px, 7vw, 64px); letter-spacing: .01em; }
+  #load h1 b { color: #e5342b; }
+  #bar { width: min(70vw, 460px); height: 20px; border-radius: 5px; background: #1a2230; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(-45deg, #ffc933 0 14px, #14181f 14px 28px); }
+  #msg { min-height: 1.4em; color: #a9b3c2; font-size: 19px; max-width: 34em; }
+  #turn { display: none; position: fixed; inset: 0; place-content: center; text-align: center; background: #0e131b; font-size: 26px; padding: 24px; line-height: 1.35; }
+  @media (orientation: portrait) and (pointer: coarse) { #turn { display: grid; } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><img src="icon.png" alt=""><h1><b>JOE'S</b> TOWING</h1><div id="bar"><i></i></div><div id="msg">Backing up to the internet...</div></div>
+<div id="turn">Turn your phone sideways.<br>The truck is longer than it is tall.</div>
+<script>
+  const base = "Build/", canvas = document.getElementById("unity-canvas"), load = document.getElementById("load"), bar = document.querySelector("#bar i"), msg = document.getElementById("msg");
+  const phone = matchMedia("(pointer: coarse)").matches;
+  const config = {
+    dataUrl: base + "web.data.unityweb", frameworkUrl: base + "web.framework.js.unityweb", codeUrl: base + "web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets", companyName: "Joes Towing", productName: "Joe's Towing", productVersion: "1.0.0",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2),
+  };
+  const lines = ["Backing up to the internet...", "Beeping...", "Loading potholes at full resolution...", "Asking Tater to help. Un-asking Tater.", "Almost there. That's what dispatch says, too."];
+  addEventListener("contextmenu", e => e.preventDefault());
+  addEventListener("keydown", e => { if (["Tab", "Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault(); });
+  const s = document.createElement("script"); s.src = base + "web.loader.js";
+  s.onload = () => createUnityInstance(canvas, config, p => { bar.style.width = Math.round(p * 100) + "%"; msg.textContent = lines[Math.min(lines.length - 1, Math.floor(p * lines.length))]; })
+    .then(g => { window.game = g; load.style.opacity = 0; setTimeout(() => load.remove(), 600); canvas.focus(); })
+    .catch(e => { msg.textContent = "The game could not start in this browser. It needs WebGL 2 and about 1 GB of free memory. Closing other tabs can help, or try a desktop download. (" + e + ")"; });
+  s.onerror = () => { msg.textContent = "The download was interrupted. Reload the page to try again."; };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
