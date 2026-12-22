@@ -27,7 +27,7 @@ namespace JoesTowing
         readonly Dictionary<Vector2Int, ChunkData> chunks = new(); readonly List<ChunkData> list = new();
         readonly Dictionary<Vector2Int, List<Vector4>> taken = new();     // placed footprints: x0 z0 x1 z1
         System.Random rnd; Transform root; public float drawScale = 1, lodScale = 1; public int drawn; public long tris; public static bool snow;
-        public readonly List<Vector3> hubcaps = new(); public readonly List<Vector3> lots = new(); public readonly List<Vector3> signals = new(); public readonly List<(Matrix4x4 m, Vector3 node)> lamps = new(); public readonly List<Matrix4x4> streetlights = new(); public static readonly Vector3 LampOffset = new(0, 7.6f, 2.4f); public readonly List<Vector3> lampPts = new(); public bool ready; readonly List<(TextMesh t, Vector3 p)> texts = new();
+        public readonly List<Vector3> hubcaps = new(); public readonly List<Vector3> lots = new(), parks = new(), churches = new(); public readonly List<Vector3> signals = new(); public readonly List<(Matrix4x4 m, Vector3 node)> lamps = new(); public readonly List<Matrix4x4> streetlights = new(); public static readonly Vector3 LampOffset = new(0, 7.6f, 2.4f); public readonly List<Vector3> lampPts = new(); public bool ready; readonly List<(TextMesh t, Vector3 p)> texts = new();
 
         static readonly HashSet<string> knock = new() { "streetlight", "stopsign", "streetsign", "mailbox", "hydrant", "dumpster", "bench", "portapotty", "haybale", "barrel", "cone", "shrub", "crate", "sofa", "guardrail", "tree2", "trashcan", "newsbox", "meter", "bins", "flamingo", "gnome", "grill", "sg_speed", "sg_nopark", "sg_deer", "sg_66", "sg_hole", "fencewood", "fencepicket", "hedge", "pallets", "tires", "decolamp", "bikerack", "vending", "tubeman", "picnic", "trampoline", "hoop", "flowers", "weeds", "sigbox" };
         static readonly HashSet<string> tinted = new() { "house1", "house2", "house3", "trailerhome", "warehouse", "brownstone", "repairshop", "shop", "shed", "container", "st_donut", "st_guitar", "st_bbq", "st_books", "st_liquor", "st_diner", "bz_mattress", "bz_storage", "bz_hotel" };
@@ -89,7 +89,7 @@ namespace JoesTowing
             progress(.05f, "Pouring concrete"); yield return Streets(); yield return null; Highway(); yield return Breathe(); progress(.18f, "Filling exactly one pothole");
             Landmarks(); yield return Breathe();
             for (int i = -3; i < 14; i++) { for (int j = -12; j < 4; j++) Block(i * 150, j * 150); progress(Mathf.Lerp(.2f, .5f, (i + 3) / 17f), "Zoning the drive-thrus"); yield return Breathe(); }
-            Outskirts(); StreetFurniture(); yield return Breathe();
+            Clear(new Vector3(944, 0, -341), 26); Outskirts(); StreetFurniture(); yield return Breathe();
             // terrain
             int x0 = Mathf.FloorToInt((Map.X0 - 420) / Chunk), x1 = Mathf.CeilToInt((Map.X1 + 420) / Chunk), zz0 = Mathf.FloorToInt((Map.Z0 - 420) / Chunk), zz1 = Mathf.CeilToInt((Map.Z1 + 420) / Chunk);
             for (int i = x0; i < x1; i++) { for (int j = zz0; j < zz1; j++) Terrain(i, j); progress(Mathf.Lerp(.55f, .95f, (i - x0) / (float)(x1 - x0)), "Unrolling Oklahoma"); yield return Set_(Late, (i + 1) * Chunk); yield return Breathe(); }
@@ -172,7 +172,7 @@ namespace JoesTowing
         /// Green blade sign, readable by drivers heading along 'yaw'.
         void Sign(string t, Vector3 p, float yaw)
         {
-            t = t.Replace(" / Route 66", ""); var q = Quaternion.Euler(0, yaw, 0); var m = new Mt("#1f6b3a", .5f); var mb = new MB(); float w = .9f + t.Length * .115f; Vector3 r = q * Vector3.right * w, u = Vector3.up * .26f, f = q * Vector3.forward * .03f; mb.Quad(p - r - u - f, p - r + u - f, p + r + u - f, p + r - u - f, m); mb.Quad(p + r - u + f, p + r + u + f, p - r + u + f, p - r - u + f, m); Add(mb, Pour.Paint); texts.Add((Lib.Text3D(t, .42f, Color.white, root, p - f * 1.4f, q), p));
+            t = t.Replace(" / Route 66", ""); var q = Quaternion.Euler(0, yaw, 0); var m = new Mt("#1f6b3a", .5f); var mb = new MB(); float w = .9f + t.Length * .115f; Vector3 r = q * Vector3.right * w, u = Vector3.up * .26f, f = q * Vector3.forward * .03f; mb.Quad(p - r - u - f, p - r + u - f, p + r + u - f, p + r - u - f, m); mb.Quad(p + r - u + f, p + r + u + f, p - r + u + f, p - r - u + f, m); var tx = Lib.Text3D(t, .42f, Color.white, root, p - f * 1.4f, q); mb.Spawn("blade", root, false).transform.SetParent(tx.transform, true); texts.Add((tx, p));
         }
 
         // ---- highway -------------------------------------------------------------------------------------------
@@ -219,6 +219,7 @@ namespace JoesTowing
                     Map.LoopAt(c + dir * (Map.RU3 + 60), out var sp, out var sd); var travel = sd * (g > 0 ? 1 : -1); float yaw = Quaternion.LookRotation(-travel).eulerAngles.y; if (g > 0) { Put("gantry", sp, yaw); }
                     else { Map.LoopAt(c + dir * (Map.RU3 + 60), out sp, out sd); Put("gantry", sp, yaw); }
                     var rr = Vector3.Cross(Vector3.up, travel); string nm = ic.cross; Tx($"{nm}\nEXIT NOW, JOE", .95f, sp + rr * 6 + Vector3.up * 7.9f - travel * .72f, travel); Tx(Map.HwyName(ic.side) + (ic.side % 2 == 0 ? (travel.x > 0 ? " EAST" : " WEST") : travel.z > 0 ? " NORTH" : " SOUTH") + "\n" + U.Pick(new[] { "Broken Arrow (why?)", "Catoosa: we got a whale", "Sapulpa, probably", "Jenks / Fancy Jenks", "OKC (don't)", "Sand Springs, no springs" }, rnd), .85f, sp - rr * 6 + Vector3.up * 7.9f - travel * .72f, travel);
+                    foreach (var (o, tx) in new[] { (-6f, "YOU MISSED IT, JOE"), (6f, "THIS SIDE INTENTIONALLY\nLEFT BLANK") }) texts.Add((Lib.Text3D(tx, o < 0 ? 1.1f : .85f, U.Hex("#17191c"), root, sp + rr * o + Vector3.up * 7.9f + travel * 1.15f, Quaternion.LookRotation(-travel)), sp));
                 }
             }
             void Tx(string t, float s, Vector3 p, Vector3 look) => texts.Add((Lib.Text3D(t, s, Color.white, root, p, Quaternion.LookRotation(look)), p));
@@ -286,6 +287,8 @@ namespace JoesTowing
             }
             Bench.Took("world", t0); Lod.Tick(); Trim(cp); Pools(cp); textT -= Time.unscaledDeltaTime; if (textT < 0) { textT = .4f; foreach (var t in texts) t.t.gameObject.SetActive((t.p - cp).sqrMagnitude < 230 * 230 * drawScale); }
         }
+        /// The first one of these in town. For the test driver.
+        public Matrix4x4? Where(string model) { foreach (var c in chunks.Values) if (c.batches.TryGetValue(model, out var b) && b.m.Count > 0) return b.m[0]; return null; }
         /// Dark spots under trees, poles and parked cars, for when there are no shadows.
         public void Blobs(Vector3 cp, List<Matrix4x4> o)
         {
@@ -338,6 +341,7 @@ namespace JoesTowing
         {
             if (!k || k.index < 0) return; var m = k.batch.m[k.index]; k.batch.m[k.index] = Matrix4x4.TRS(new Vector3(0, -500, 0), Quaternion.identity, Vector3.zero); string n = k.model; k.index = -1; Destroy(k.gameObject); if (n == "trafficlight") lamps.RemoveAll(x => (x.m.GetPosition() - m.GetPosition()).sqrMagnitude < .01f);
             var g = new GameObject("knocked " + n) { layer = Lay.Prop }; g.transform.SetPositionAndRotation(m.GetPosition(), m.rotation); g.AddComponent<MeshFilter>().sharedMesh = k.batch.mesh; g.AddComponent<MeshRenderer>().sharedMaterial = k.batch.mat; var b = k.batch.mesh.bounds; var bc = g.AddComponent<BoxCollider>(); bc.center = b.center; bc.size = b.size * .8f;
+            if (n == "trafficlight") for (int i = texts.Count - 1; i >= 0; i--) if (U.FlatDist(texts[i].p, m.GetPosition()) < 5) { texts[i].t.transform.SetParent(g.transform, true); texts.RemoveAt(i); }     // its street sign comes down with it
             var rb = g.AddComponent<Rigidbody>(); rb.mass = n == "trafficlight" ? 160 : n is "streetlight" or "tree2" ? 90 : 25; rb.linearVelocity = vel * .8f + Vector3.up * (1.5f + vel.magnitude * .22f); rb.angularVelocity = UnityEngine.Random.insideUnitSphere * 5; Destroy(g, 14); Fx.Dust(m.GetPosition(), 8); Au.At(n is "cone" or "shrub" or "haybale" ? "thud" : "clank", m.GetPosition(), .8f);
             if (n == "hydrant") Fx.Fountain(m.GetPosition()); Game.I?.OnPropHit(n, m.GetPosition());
         }

@@ -33,7 +33,7 @@ def more(add, src, literals, array):
     add('darlene', 'Quick one.', 'Jobs.cs side'); add('darlene', 'Bring the Retriever.', 'Jobs.cs crane'); add('darlene', 'Repo job.', 'Jobs.cs repo')
     up = j[j.index(')[] Up = {'):]; up = up[:up.index('};')]
     for l in literals(up):
-        if '.' in l[3] and ' ' in l[3]: add('darlene', l[3], 'Jobs.cs crane')
+        if l[3].startswith(('Boat', 'Tiny car')): add('darlene', l[3], 'Jobs.cs crane')
     for x in grab(j, J, '"Fourteen payments behind.', [], 'Jobs.cs'): add('darlene', x, 'Jobs.cs repo')
     for x in grab(j, J, '"a six-tier wedding cake"', [], 'Jobs.cs') + ['a six-tier lemon buttercream with two tiny hand-made towing-company-accurate figurines']:
         add('darlene', f"This one's delicate. There's {x} on board.", 'Jobs.cs fragile'); add('darlene', f'So drive like there\'s {x} on board.', 'Jobs.cs fragile')

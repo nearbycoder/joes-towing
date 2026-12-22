@@ -2,235 +2,235 @@
 {
 "who": "chad",
 "text": "...Nobody's ever... ...it's the river. It's in my eyes.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "...The gauge is Italian.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "chad",
 "text": "...They ARE good, aren't they?",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Ah! You must be the... local flavor. Chad Vanderhook. Premium Elite Towing Solutions.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Charming. We offer a complimentary mint with every vehicle recovery experience.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Hooked! Mint, sir? Mint, ma'am? Mints for EVERYONE!",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "chad",
 "text": "I am VERY wet, Joseph.",
-"at": "Story.cs:54",
+"at": "Story.cs:59",
 "radio": true
 },
 {
 "who": "chad",
 "text": "I brought premium mints.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "chad",
 "text": "I have a podcast now. It's called 'Hooked on Excellence'. It has one listener and it's me.",
-"at": "Game.cs:36",
+"at": "Game.cs:38",
 "radio": false
 },
 {
 "who": "chad",
 "text": "I suppose you'll want to charge me triple.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "I was never even going there. I was going to a... salad.",
-"at": "Jobs.cs:52",
+"at": "Jobs.cs:53",
 "radio": true
 },
 {
 "who": "chad",
 "text": "Is it PREMIUM chili?",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Is it totaled or is it 'vintage'?",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Is that... rust? On PURPOSE?",
-"at": "Game.cs:36",
+"at": "Game.cs:38",
 "radio": false
 },
 {
 "who": "chad",
 "text": "It WAS.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "It only goes to five.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Joe... Towing. Is that the whole name?",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Joseph. I've made some... errors.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Joseph? It's Chad. Not Brad.",
-"at": "Story.cs:54",
+"at": "Story.cs:59",
 "radio": true
 },
 {
 "who": "chad",
 "text": "Let's settle this like businessmen. There's a pickup down, just up the road. First hook wins.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Mint?",
-"at": "Game.cs:36",
+"at": "Game.cs:38",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Not a WORD, Joseph.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Our trucks are being detailed!",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Our waiting room has a WATERFALL.",
-"at": "Game.cs:36",
+"at": "Game.cs:38",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Smells like Sand Springs.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "chad",
 "text": "That's... we were never... our GPS is Swiss!",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": true
 },
 {
 "who": "chad",
 "text": "The GPS said 'freshest fish'.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "There's a catfish in the glovebox. He's got my registration.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "chad",
 "text": "These are artisanal.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "They're DRIVING loafers!",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "chad",
 "text": "This is an anonymous caller.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": true
 },
 {
 "who": "chad",
 "text": "This is... Brad.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": true
 },
 {
 "who": "chad",
 "text": "This seat is... actually quite supportive.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Too slow, Joseph! Premium Elite Towing Solutions wins again! We offer a complimentary mint!",
-"at": "Jobs.cs:51",
+"at": "Jobs.cs:52",
 "radio": true
 },
 {
 "who": "chad",
 "text": "We PIVOTED. Premium Elite Tacos & Salads. P.E.T.S. again! HOW does it keep being PETS?!",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "chad",
 "text": "We offer a premium experience! It takes TIME!",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "chad",
 "text": "We're not rivals, Joseph. Rivals are on the same LEVEL.",
-"at": "Game.cs:36",
+"at": "Game.cs:38",
 "radio": false
 },
 {
 "who": "chad",
 "text": "Where would one BUY a feed sack?",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "chad",
 "text": "You will be receiving a survey.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
@@ -242,31 +242,31 @@
 {
 "who": "cowboy",
 "text": "...I miss the horn section.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "...Okay. Fifty bucks and I never saw you.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "...Okay. Is this the radio? Can we turn up the radio?",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Anyway. Nice seat.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -278,13 +278,13 @@
 {
 "who": "cowboy",
 "text": "DARREN! GET THE HOSE! ...I don't know a Darren! SOMEBODY get the hose!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
@@ -296,67 +296,67 @@
 {
 "who": "cowboy",
 "text": "Do you validate parking?",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Easy now, son. She's a lady. She's sixty-six years old and she's never been towed before.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Everyone says 'Arkansas River'. We're in OKLAHOMA. I assumed it was a typo.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Five stars. Would break down again.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "God bless you and that headset.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Got you! Citizen's arrest! Citizen's... ...give me a second.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "HA! Okay. You're funny. Here, that's for you.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "HEY! HEY!! That's my CAR! Mostly!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Here's my card. I do nails and taxes.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Hm.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
@@ -368,19 +368,19 @@
 {
 "who": "cowboy",
 "text": "Hydroplaned. In August. I don't want to talk about it.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I bought every kind of insurance except the bridge kind.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I could kiss you! I won't. But the option's there.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
@@ -392,181 +392,181 @@
 {
 "who": "cowboy",
 "text": "I dropped a french fry. It was a GOOD fry.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I ducked. I don't know why. I really thought that'd help.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I figured 'E' stood for 'Enough'.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I heard a bang, then a clunk, then my wife saying 'I told you so' from Owasso.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I hit a pothole on 21st and the pothole won.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I left the lights on. And the radio. And the seat warmer. I was having a really nice nap.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I locked my keys in the car. And my spare keys. And the locksmith's keys.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I named it Reliable. That's on me.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I put diesel in it because it was the green handle and I love the environment.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I ran over a mattress. Then the box spring. Then the headboard.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I ran over a nail. It was attached to a board. The board was attached to a porch.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I sneezed. For about two hundred feet.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I thought it was a real shallow puddle. Then I thought it was a real deep puddle.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I tried to jump it. With a ramp.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I tried to pump it up with my mouth. Do NOT do that.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I wanted to see if it was a shortcut. It is not a shortcut.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I was at a red light and the light turned green and the car said 'nah'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I was avoiding a squirrel. The squirrel is fine. The squirrel is LAUGHING.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I was singing. I hit the high note and then the guardrail.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'd like to not tell my insurance about the cow.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'm calling the police! ...No I'm not! They want it TOO!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'm gonna name my next car after you.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'm not saying I was racing a pelican. I'm saying the pelican won.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "I'm telling everybody at work.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Is it supposed to be missing that part?",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Is it totaled or is it 'vintage'?",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
@@ -578,49 +578,49 @@
 {
 "who": "cowboy",
 "text": "Is she a good passenger?",
-"at": "Jobs.cs:181",
+"at": "Jobs.cs:185",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It clicks. Like it's judging me.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It could've been.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It has a boat setting. It turns out that was the cup holder.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It just stopped. Like my first marriage.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It overheated, so I poured my giant cherry limeade in it.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It smells like maple syrup. I licked it. It is not maple syrup.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It's ALIVE! Wait, no it isn't.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
@@ -674,13 +674,13 @@
 {
 "who": "cowboy",
 "text": "It's got four hundred thousand miles on it. I was hoping for four hundred thousand and one.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "It's making a noise. The noise is 'no'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
@@ -704,19 +704,19 @@
 {
 "who": "cowboy",
 "text": "My cousin's funnier.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "My dog did it. He looked me right in the eyes.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "My emotional support bumper!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -728,7 +728,7 @@
 {
 "who": "cowboy",
 "text": "My nephew said he could fix it. He's nine.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
@@ -740,25 +740,25 @@
 {
 "who": "cowboy",
 "text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "No.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Nobody famous. Just a regular fella who enjoys a peanut butter, banana and bacon sandwich.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Smells like Sand Springs.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
@@ -770,115 +770,115 @@
 {
 "who": "cowboy",
 "text": "Sold-sold-sold-to-the-man-with-the-headset! Hey-batta-batta-GET-'em-outta-here!",
-"at": "Jobs.cs:148",
+"at": "Jobs.cs:150",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Thank you! I'm going to tell everyone you're taller than you are.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "That's it? I've been here since TUESDAY.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "The GPS said 'turn right'. It did not say there had to be a road.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "The check engine light came on, so I put tape over it. For two years.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "The horn works great. Only the horn.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "The light's been on since Christmas. I thought it was decorative.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "The mechanic on the internet said it was the flux coupler. I've ordered three.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "The sign said eleven foot eight. I said 'I'm only five-ten'.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "The transmission is on the shoulder. The other shoulder. In Broken Arrow.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Them's my girls! That one's Brenda. Don't look Brenda in the eye.",
-"at": "Jobs.cs:169",
+"at": "Jobs.cs:171",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "There was a raccoon in there. There's now NOT a raccoon in there, and also no wiring.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "There's a catfish in the glovebox. He's got my registration.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "They let a pet drive?",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Unhand that vehicle! I have a BATHROBE and I'm not afraid to LOSE it!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Wait. My phone's in there. My LUNCH is in there. My MOTHER is in-- no, she took the bus.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "Well I'll be. They never listen to me.",
-"at": "Jobs.cs:170",
+"at": "Jobs.cs:172",
 "radio": false
 },
 {
@@ -890,7 +890,7 @@
 {
 "who": "cowboy",
 "text": "Who's that fella?",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
@@ -902,55 +902,61 @@
 {
 "who": "cowboy",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "You play any music, son?",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "You should have a podcast. Nobody should listen, but you should have one.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "You take care of her real tender.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "You'll know.",
-"at": "Jobs.cs:169",
+"at": "Jobs.cs:171",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "You're a good man. You smell like a gas station, but a good man.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "cowboy",
 "text": "You're a wizard! A wizard who needs a shower!",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "darlene",
 "text": "'Premium Elite Towing Solutions.'",
-"at": "Story.cs:34",
+"at": "Story.cs:39",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "...The yard.",
-"at": "Story.cs:59",
+"at": "Story.cs:64",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "All of them, Joe.",
+"at": "Story.cs:44",
 "radio": true
 },
 {
@@ -962,7 +968,7 @@
 {
 "who": "darlene",
 "text": "Another tanker. On the turnpike.",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": true
 },
 {
@@ -998,13 +1004,19 @@
 {
 "who": "darlene",
 "text": "Auction run. Three cars. One of 'em's a beige minivan.",
-"at": "Story.cs:49",
+"at": "Story.cs:54",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "Bank and Bait says thanks. They paid the bonus in nightcrawlers.",
+"at": "Story.cs:38",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Be nice. They have reviews.",
-"at": "Jobs.cs:45",
+"at": "Jobs.cs:47",
 "radio": true
 },
 {
@@ -1016,25 +1028,25 @@
 {
 "who": "darlene",
 "text": "Bring the Retriever.",
-"at": "Jobs.cs:186",
+"at": "Jobs.cs:190",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Cattle trailer rolled. The cows are okay. They've started a new life in the median.",
-"at": "Story.cs:53",
+"at": "Story.cs:58",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Cows again. Eight.",
-"at": "Story.cs:48",
+"at": "Story.cs:53",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Customer's waiting. So is their mama.",
-"at": "Jobs.cs:45",
+"at": "Jobs.cs:47",
 "radio": true
 },
 {
@@ -1046,31 +1058,31 @@
 {
 "who": "darlene",
 "text": "Did you drop something, hon?",
-"at": "Game.cs:46",
+"at": "Game.cs:83",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Don't tell him. Let him have it a while.",
-"at": "Story.cs:34",
+"at": "Story.cs:39",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Every time Tater says 'watch this' I pre-dial the nine and the one.",
-"at": "Game.cs:32",
+"at": "Game.cs:34",
 "radio": false
 },
 {
 "who": "darlene",
 "text": "Everybody's fine. The car is having a different experience.",
-"at": "Jobs.cs:78",
+"at": "Jobs.cs:80",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Everybody's on their PORCH, Joe, it's Oklahoma. But there's three folks stuck out on the road.",
-"at": "Story.cs:57",
+"at": "Story.cs:62",
 "radio": true
 },
 {
@@ -1082,13 +1094,13 @@
 {
 "who": "darlene",
 "text": "First Oklahoma Bank & Bait called. They want a car repossessed.",
-"at": "Story.cs:33",
+"at": "Story.cs:38",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "First one's done! Look at you! Only four hundred thousand to go.",
-"at": "Story.cs:69",
+"at": "Story.cs:74",
 "radio": true
 },
 {
@@ -1105,26 +1117,26 @@
 },
 {
 "who": "darlene",
-"text": "Fourteen payments behind. Paid the first one in Dippin' Dots.",
+"text": "Fourteen payments behind. Paid the first one in ice cream. It didn't make it.",
 "at": "Jobs.cs repo",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Freedom.",
-"at": "Story.cs:67",
+"at": "Story.cs:72",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "Gary left us a review. Five stars. 'Great tow. River a little wet.'",
+"at": "Story.cs:44",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Go in quiet, Joe. Lights off, beacon off, and for the love of Pete do NOT honk.",
-"at": "Jobs.cs:106",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "Golf cart on top of the Whaddaburger. Nobody saw anything. EVERYBODY saw everything.",
-"at": "Jobs.cs crane",
+"at": "Jobs.cs:108",
 "radio": true
 },
 {
@@ -1136,7 +1148,7 @@
 {
 "who": "darlene",
 "text": "Got a big pink Cadillac-lookin' thing on 11th Street. Driver says he's 'nobody, thank you, thank you very much'.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": true
 },
 {
@@ -1267,12 +1279,6 @@
 },
 {
 "who": "darlene",
-"text": "Grandpa's tractor on the KwikTrek canopy. Grandpa's still in line for a corn dog.",
-"at": "Jobs.cs crane",
-"radio": true
-},
-{
-"who": "darlene",
 "text": "Has been hiding it under a tarp with a sign that says NOT A CAR.",
 "at": "Jobs.cs repo",
 "radio": true
@@ -1280,62 +1286,86 @@
 {
 "who": "darlene",
 "text": "He bought it BACK, Joe. At auction. He got into a bidding war with himself.",
-"at": "Story.cs:49",
+"at": "Story.cs:54",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "He got ice. He also got airborne.",
-"at": "Story.cs:32",
+"at": "Story.cs:37",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "He said 'cows'.",
-"at": "Story.cs:119",
+"at": "Story.cs:137",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "He's out there crying into a mint, Joe. This is the best day of my life.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "Hon, they're building it a trophy case.",
+"at": "Story.cs:47",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "How'd it go?",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "I alphabetized the complaints. We're out of letters.",
-"at": "Game.cs:32",
+"at": "Game.cs:34",
 "radio": false
+},
+{
+"who": "darlene",
+"text": "I asked where they are. They said 'on the road'.",
+"at": "Jobs.cs:47",
+"radio": true
 },
 {
 "who": "darlene",
 "text": "I got a man on line two who says his car is 'missing'. Joe, I can see it on your hook.",
-"at": "Game.cs:32",
+"at": "Game.cs:34",
 "radio": false
 },
 {
 "who": "darlene",
+"text": "I told 'em forty-five minutes. I always tell 'em forty-five minutes.",
+"at": "Jobs.cs:47",
+"radio": true
+},
+{
+"who": "darlene",
 "text": "I'll tell 'em you were abducted. Again.",
-"at": "Game.cs:76",
+"at": "Game.cs:122",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "I'm putting you on hold.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "If the phone rings, answer it. If it's my ex, hang up. If it's YOUR ex, put it on speaker.",
-"at": "Game.cs:32",
+"at": "Game.cs:34",
 "radio": false
+},
+{
+"who": "darlene",
+"text": "In the fridge. Do NOT open the yogurt.",
+"at": "Story.cs:38",
+"radio": true
 },
 {
 "who": "darlene",
@@ -1382,103 +1412,103 @@
 {
 "who": "darlene",
 "text": "It's him.",
-"at": "Story.cs:56",
+"at": "Story.cs:61",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "It's okay, hon. Everybody drops one. Usually not on a mailbox, but still.",
-"at": "Game.cs:76",
+"at": "Game.cs:122",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Joe, I got a Mister... S. Nicholas? Says his ride died and he's 'on a tight schedule'.",
-"at": "Story.cs:119",
+"at": "Story.cs:137",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Joe, I know what I said.",
-"at": "Story.cs:67",
+"at": "Story.cs:72",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Joe, don't get mad.",
-"at": "Story.cs:32",
+"at": "Story.cs:37",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Joe, honey, roll your window up.",
-"at": "Story.cs:52",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "Joe, that's the siren. That's the REAL one.",
 "at": "Story.cs:57",
 "radio": true
 },
 {
 "who": "darlene",
+"text": "Joe, that's the siren. That's the REAL one.",
+"at": "Story.cs:62",
+"radio": true
+},
+{
+"who": "darlene",
 "text": "Joe, there's a man across the street putting up a sign bigger than our building.",
-"at": "Story.cs:34",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "Joe, there's a woman here holding a mailbox.",
-"at": "Story.cs:91",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "Joe. It's the minivan.",
 "at": "Story.cs:39",
 "radio": true
 },
 {
 "who": "darlene",
+"text": "Joe, there's a woman here holding a mailbox.",
+"at": "Story.cs:98",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "Joe. It's the minivan.",
+"at": "Story.cs:44",
+"radio": true
+},
+{
+"who": "darlene",
 "text": "Joe. Sit down.",
-"at": "Story.cs:47",
+"at": "Story.cs:52",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Joe... Brenda's LEADING them.",
-"at": "Story.cs:48",
+"at": "Story.cs:53",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Joe?",
-"at": "Story.cs:47",
+"at": "Story.cs:52",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Joe? I'm getting calls about a car passing people with nobody in it.",
-"at": "Game.cs:46",
+"at": "Game.cs:83",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Just come on back, hon.",
-"at": "Story.cs:59",
+"at": "Story.cs:64",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "LaFortune Park. Golf cart's dead and there's geese on it.",
-"at": "Story.cs:38",
+"at": "Story.cs:43",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Last one, Joe, then you can go home.",
-"at": "Story.cs:59",
+"at": "Story.cs:64",
 "radio": true
 },
 {
@@ -1496,26 +1526,20 @@
 {
 "who": "darlene",
 "text": "Mornin', Joe. Phone's already mad.",
-"at": "Game.cs:51",
-"radio": true
-},
-{
-"who": "darlene",
-"text": "Motorcycle on the diner. 'Parking was full.'",
-"at": "Jobs.cs crane",
+"at": "Game.cs:88",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Mrs. Hendershot says it drives better now.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Nobody's broke down, hon.",
-"at": "Story.cs:116",
-"radio": false
+"at": "Story.cs:132",
+"radio": true
 },
 {
 "who": "darlene",
@@ -1579,44 +1603,50 @@
 },
 {
 "who": "darlene",
+"text": "Park called. The geese elected a new leader.",
+"at": "Story.cs:92",
+"radio": true
+},
+{
+"who": "darlene",
 "text": "Pensive Truck Rental called. The bridge got another one.",
-"at": "Story.cs:43",
+"at": "Story.cs:47",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Phone's ringing, Joe. It's always gonna be ringing.",
-"at": "Story.cs:116",
-"radio": false
+"at": "Story.cs:132",
+"radio": true
 },
 {
 "who": "darlene",
 "text": "Quick one.",
-"at": "Jobs.cs:128",
+"at": "Jobs.cs:130",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Repo job.",
-"at": "Jobs.cs:106",
+"at": "Jobs.cs:108",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Rollover on the highway! Pickle's got the lane shut and he's doing the arm thing. Hurry before he pulls something.",
-"at": "Jobs.cs:78",
+"at": "Jobs.cs:80",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Rollover, Joe! Your first one! I'm so proud! ...Of you. Not of the rollover.",
-"at": "Story.cs:37",
+"at": "Story.cs:42",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "She says it's QUIETER now.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": true
 },
 {
@@ -1784,31 +1814,37 @@
 {
 "who": "darlene",
 "text": "Tanker on its side on the loop. Forty thousand pounds of cranberry.",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Tater took Mrs. Hendershot's hatchback to get ice.",
-"at": "Story.cs:32",
+"at": "Story.cs:37",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "That man KNOWS you.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": true
 },
 {
 "who": "darlene",
-"text": "The Oscar Mire. The big hot dog car. It's rolled over.",
+"text": "That's two hundred and fifteen for the bridge.",
 "at": "Story.cs:47",
 "radio": true
 },
 {
 "who": "darlene",
+"text": "The Oscar Mire. The big hot dog car. It's rolled over.",
+"at": "Story.cs:52",
+"radio": true
+},
+{
+"who": "darlene",
 "text": "The bridge ate another rental truck. That's two hundred and fourteen for the bridge, zero for trucks.",
-"at": "Jobs.cs:156",
+"at": "Jobs.cs:158",
 "radio": true
 },
 {
@@ -1819,62 +1855,80 @@
 },
 {
 "who": "darlene",
+"text": "The lady called. She loves it right side up. Says it's a whole new car.",
+"at": "Story.cs:42",
+"radio": true
+},
+{
+"who": "darlene",
 "text": "There he is! Okay hon. Beige minivan, two blocks east on 11th. He's parked on a stop sign.",
-"at": "Story.cs:67",
+"at": "Story.cs:72",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "There he is. I was about to give your chair away.",
-"at": "Game.cs:51",
+"at": "Game.cs:88",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "There's CHILI!",
-"at": "Story.cs:106",
-"radio": false
+"at": "Story.cs:113",
+"radio": true
 },
 {
 "who": "darlene",
 "text": "There's a bus full of choir on the shoulder and they won't stop SINGING, Joe. The caller sounded haunted.",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "There's cows on the road again. The caller described them as 'confident'.",
-"at": "Jobs.cs:165",
+"at": "Jobs.cs:167",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "There's nine signs, Joe. One of 'em SINGS.",
-"at": "Story.cs:43",
+"at": "Story.cs:47",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "There's one more thing. Card came for you. No return address. Just says 'To Joe, from your favorite sibling'.",
-"at": "Story.cs:116",
-"radio": false
+"at": "Story.cs:132",
+"radio": true
 },
 {
 "who": "darlene",
 "text": "They said 'hurry'. They said it a lot.",
-"at": "Jobs.cs:45",
+"at": "Jobs.cs:47",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "They said it's in neutral. It is not in neutral.",
+"at": "Jobs.cs:47",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "They sound upset. Or it's a bad line.",
-"at": "Jobs.cs:45",
+"at": "Jobs.cs:47",
+"radio": true
+},
+{
+"who": "darlene",
+"text": "They wouldn't say, Joe. They just stared.",
+"at": "Story.cs:92",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "They're diversifying. Go in QUIET.",
-"at": "Story.cs:33",
+"at": "Story.cs:38",
 "radio": true
 },
 {
@@ -1928,7 +1982,7 @@
 {
 "who": "darlene",
 "text": "Till the groom sobers up. So, all day. But drive careful.",
-"at": "Story.cs:41",
+"at": "Story.cs:48",
 "radio": true
 },
 {
@@ -1952,49 +2006,49 @@
 {
 "who": "darlene",
 "text": "Up.",
-"at": "Story.cs:56",
+"at": "Story.cs:61",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Wedding emergency! Six tiers of buttercream in a dead limo!",
-"at": "Story.cs:41",
+"at": "Story.cs:48",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "Yes.",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "You eat today? A corn dog is not a meal, Joe. Two corn dogs is a meal.",
-"at": "Game.cs:32",
+"at": "Game.cs:34",
 "radio": false
 },
 {
 "who": "darlene",
 "text": "You go on and shoo 'em, Joseph. I'll wait right here with the first aid kit.",
-"at": "Story.cs:38",
+"at": "Story.cs:43",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "You know which minivan.",
-"at": "Story.cs:39",
+"at": "Story.cs:44",
 "radio": true
 },
 {
 "who": "darlene",
 "text": "You wear that headset to bed, don't you. ...You can tell me. ...Joe.",
-"at": "Game.cs:32",
+"at": "Game.cs:34",
 "radio": false
 },
 {
 "who": "darlene",
 "text": "You're late. Or early. I stopped winding the clock.",
-"at": "Game.cs:51",
+"at": "Game.cs:88",
 "radio": true
 },
 {
@@ -2018,7 +2072,7 @@
 {
 "who": "dub",
 "text": "Birds ain't real. But geese? Geese are VERY real.",
-"at": "Game.cs:34",
+"at": "Game.cs:36",
 "radio": false
 },
 {
@@ -2030,7 +2084,7 @@
 {
 "who": "dub",
 "text": "Duct tape's a government program. The good kind.",
-"at": "Game.cs:34",
+"at": "Game.cs:36",
 "radio": false
 },
 {
@@ -2042,7 +2096,7 @@
 {
 "who": "dub",
 "text": "Fifty bucks. And I ain't seen nothin'.",
-"at": "Game.cs:75",
+"at": "Game.cs:121",
 "radio": false
 },
 {
@@ -2084,31 +2138,31 @@
 {
 "who": "dub",
 "text": "How'd you... no. No, I don't wanna know.",
-"at": "Game.cs:75",
+"at": "Game.cs:121",
 "radio": false
 },
 {
 "who": "dub",
 "text": "I didn't bring anything because gifts are how they track you.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "dub",
 "text": "I fixed your transmission with a coat hanger and spite.",
-"at": "Game.cs:34",
+"at": "Game.cs:36",
 "radio": false
 },
 {
 "who": "dub",
 "text": "I had to bring the other truck to bring this truck. Think about that.",
-"at": "Game.cs:75",
+"at": "Game.cs:121",
 "radio": false
 },
 {
 "who": "dub",
 "text": "It DESCENDS. Runnin' is a strong word.",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
@@ -2198,43 +2252,43 @@
 {
 "who": "dub",
 "text": "That's what THEY want you to think!",
-"at": "Story.cs:58",
+"at": "Story.cs:63",
 "radio": true
 },
 {
 "who": "dub",
 "text": "The ALIENS have.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "dub",
 "text": "The road's the GRAY part, Joe.",
-"at": "Game.cs:75",
+"at": "Game.cs:121",
 "radio": false
 },
 {
 "who": "dub",
 "text": "They put chips in the potholes, Joe. That's why they never fix 'em. They're ANTENNAS.",
-"at": "Game.cs:34",
+"at": "Game.cs:36",
 "radio": false
 },
 {
 "who": "dub",
 "text": "They'll say it was a crane. We know the truth.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "dub",
 "text": "Three, if you count the wasps.",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
 "who": "dub",
 "text": "Truck's running fine. Too fine. I don't trust it.",
-"at": "Game.cs:34",
+"at": "Game.cs:36",
 "radio": false
 },
 {
@@ -2246,25 +2300,25 @@
 {
 "who": "dub",
 "text": "Well, there she is, nephew. The Regret.",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
 "who": "dub",
 "text": "You ever notice Kansas is just... north? Think about it.",
-"at": "Game.cs:34",
+"at": "Game.cs:36",
 "radio": false
 },
 {
 "who": "dub",
 "text": "You know who else drove like that? Nobody. Nobody's ever drove like that.",
-"at": "Game.cs:75",
+"at": "Game.cs:121",
 "radio": false
 },
 {
 "who": "dub",
 "text": "You want the trainin', or you just gonna guess like I did?",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
@@ -2276,217 +2330,217 @@
 {
 "who": "gary",
 "text": "...Well now I feel silly.",
-"at": "Story.cs:39",
+"at": "Story.cs:44",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Bye Joe!",
-"at": "Story.cs:69",
+"at": "Story.cs:74",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Gosh, I hope so!",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Hey Joe! I can see my house!",
-"at": "Story.cs:56",
+"at": "Story.cs:61",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Hey Joe! Is it okay if I park on his foot?",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Hey Joe! Is it windy or is it just me?",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Hey Joe! Small world!",
-"at": "Story.cs:39",
+"at": "Story.cs:44",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Hey Joe? While you're here... my minivan won't start.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Is it totaled or is it 'vintage'?",
-"at": "Jobs.cs:99",
+"at": "Story.cs:135",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Is there snacks?",
-"at": "Story.cs:106",
+"at": "Story.cs:113",
 "radio": false
 },
 {
 "who": "gary",
 "text": "It didn't say WHERE.",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "gary",
 "text": "It said STOP. So I stopped.",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "gary",
 "text": "It's got a wasp nest.",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Lost a bet, I mean.",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "gary",
 "text": "My minivan's up there!",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Oh good, you're here! I'm Gary!",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "gary",
 "text": "SURPRISE!",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "gary",
 "text": "See, the app said 'Riverside Drive'.",
-"at": "Story.cs:39",
+"at": "Story.cs:44",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Smells like Sand Springs.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "gary",
 "text": "So is this your truck or did you win it?",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "gary",
 "text": "The app said 'take the high road'!",
-"at": "Story.cs:56",
+"at": "Story.cs:61",
 "radio": false
 },
 {
 "who": "gary",
 "text": "There's a catfish in the glovebox. He's got my registration.",
-"at": "Jobs.cs:99",
+"at": "Story.cs:135",
 "radio": false
 },
 {
 "who": "gary",
 "text": "Well that was a treat! Same time tomorrow?",
-"at": "Story.cs:69",
-"radio": false
-},
-{
-"who": "joe",
-"text": "...And?",
-"at": "Story.cs:32",
-"radio": false
-},
-{
-"who": "joe",
-"text": "...Brenda.",
-"at": "Story.cs:53",
-"radio": false
-},
-{
-"who": "joe",
-"text": "...Geometrically, I can't even be mad.",
 "at": "Story.cs:74",
 "radio": false
 },
 {
 "who": "joe",
-"text": "...Get in the truck, Gary.",
-"at": "Story.cs:116",
+"text": "...And?",
+"at": "Story.cs:37",
 "radio": false
 },
 {
 "who": "joe",
-"text": "...Get the Retriever warmed up.",
+"text": "...Brenda.",
 "at": "Story.cs:58",
 "radio": false
 },
 {
 "who": "joe",
+"text": "...Geometrically, I can't even be mad.",
+"at": "Story.cs:79",
+"radio": false
+},
+{
+"who": "joe",
+"text": "...Get in the truck, Gary.",
+"at": "Story.cs:132",
+"radio": false
+},
+{
+"who": "joe",
+"text": "...Get the Retriever warmed up.",
+"at": "Story.cs:63",
+"radio": false
+},
+{
+"who": "joe",
 "text": "...I'll get it.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "joe",
 "text": "...I'm going to be seeing a lot of you, aren't I.",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "joe",
 "text": "...It's a horn. It plays La Cucaracha.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "joe",
 "text": "...It's got character.",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "joe",
 "text": "...Sir, is this street legal?",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "joe",
 "text": "...That's how this works?",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "joe",
 "text": "...That's nice. What's that one called?",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
 "who": "joe",
 "text": "...Y'all are gonna make me take the headset off.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
@@ -2498,49 +2552,49 @@
 {
 "who": "joe",
 "text": "All of 'em?",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Alright, stand over there and look disappointed. You're a natural.",
-"at": "Jobs.cs:53",
+"at": "Jobs.cs:54",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Alright. Nobody move. Especially you.",
-"at": "Jobs.cs:70",
+"at": "Jobs.cs:71",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Alright. Stand back. Somebody go find a turkey.",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": false
 },
 {
 "who": "joe",
 "text": "And the river?",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "joe",
 "text": "And you kept your foot on the gas the whole way down. I respect the commitment.",
-"at": "Jobs.cs:70",
+"at": "Jobs.cs:71",
 "radio": false
 },
 {
 "who": "joe",
 "text": "At a stop sign.",
-"at": "Story.cs:67",
+"at": "Story.cs:72",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Bank and bait?",
-"at": "Story.cs:33",
+"at": "Story.cs:38",
 "radio": false
 },
 {
@@ -2552,25 +2606,25 @@
 {
 "who": "joe",
 "text": "Chad... are those the driving loafers?",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Chad? You sound wet.",
-"at": "Story.cs:54",
+"at": "Story.cs:59",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Come on. Darlene made chili.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Cranberry?",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
@@ -2582,13 +2636,13 @@
 {
 "who": "joe",
 "text": "Did you get a statement?",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Does it run?",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
@@ -2600,19 +2654,19 @@
 {
 "who": "joe",
 "text": "Everybody inside?",
-"at": "Story.cs:57",
+"at": "Story.cs:62",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Everybody okay?",
-"at": "Story.cs:37",
+"at": "Story.cs:42",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Everybody out! Shop's got a basement!",
-"at": "Story.cs:106",
+"at": "Story.cs:113",
 "radio": false
 },
 {
@@ -2624,91 +2678,97 @@
 {
 "who": "joe",
 "text": "GARY!",
-"at": "Story.cs:56",
+"at": "Story.cs:61",
 "radio": false
 },
 {
 "who": "joe",
 "text": "GARY, GET IN THE TRUCK.",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Gary. That's a river.",
-"at": "Story.cs:39",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Get in!",
-"at": "Story.cs:103",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Give me ten minutes and nobody take a picture.",
-"at": "Jobs.cs:85",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Good news, it's clean.",
-"at": "Jobs.cs:99",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Has anybody ever lifted something like this?",
-"at": "Story.cs:113",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Has anybody tried a sign?",
-"at": "Story.cs:43",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Hey Chad.",
 "at": "Story.cs:44",
 "radio": false
 },
 {
 "who": "joe",
+"text": "Get in!",
+"at": "Story.cs:110",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Give me ten minutes and nobody take a picture.",
+"at": "Jobs.cs:87",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Good news, it's clean.",
+"at": "Jobs.cs:101",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Has anybody ever lifted something like this?",
+"at": "Story.cs:120",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Has anybody tried a sign?",
+"at": "Story.cs:47",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Hey Chad.",
+"at": "Story.cs:49",
+"radio": false
+},
+{
+"who": "joe",
 "text": "Hey, old girl. Did the bad man hurt you?",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "joe",
 "text": "How did you even...",
-"at": "Story.cs:56",
+"at": "Story.cs:61",
 "radio": false
 },
 {
 "who": "joe",
 "text": "How long do we have?",
-"at": "Story.cs:41",
+"at": "Story.cs:48",
 "radio": false
 },
 {
 "who": "joe",
 "text": "How long's she been like this?",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
+"radio": false
+},
+{
+"who": "joe",
+"text": "How many reviews has he left?",
+"at": "Story.cs:44",
 "radio": false
 },
 {
 "who": "joe",
 "text": "How much?",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
 "who": "joe",
 "text": "How'd you get it UP there?",
-"at": "Jobs.cs:189",
+"at": "Jobs.cs:193",
 "radio": false
 },
 {
@@ -2726,7 +2786,7 @@
 {
 "who": "joe",
 "text": "I got you.",
-"at": "Jobs.cs:131",
+"at": "Jobs.cs:133",
 "radio": false
 },
 {
@@ -2744,103 +2804,103 @@
 {
 "who": "joe",
 "text": "I made Gary feel a LITTLE dumb.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'll drive like my grandma's in the back.",
-"at": "Jobs.cs:181",
+"at": "Jobs.cs:185",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'll get it on its feet. You keep doing the arms.",
-"at": "Jobs.cs:85",
+"at": "Jobs.cs:87",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'll just guess.",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'm already mad.",
-"at": "Story.cs:32",
+"at": "Story.cs:37",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'm charging extra.",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'm driving. I'm already sitting.",
-"at": "Story.cs:47",
+"at": "Story.cs:52",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'm going to need you to stop saying 'she's a floater'.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'm gonna give myself ten stars.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'm kidding. It doesn't come off.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I'm not laughing.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I've got half a burrito.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I've seen worse. I've DRIVEN worse. I drove it here.",
-"at": "Jobs.cs:53",
+"at": "Jobs.cs:54",
 "radio": false
 },
 {
 "who": "joe",
 "text": "I've waited my whole LIFE for this call.",
-"at": "Story.cs:47",
+"at": "Story.cs:52",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Is Brenda with them?",
-"at": "Story.cs:48",
+"at": "Story.cs:53",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Is it slippery?",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Is that...",
-"at": "Story.cs:58",
+"at": "Story.cs:63",
 "radio": false
 },
 {
@@ -2852,19 +2912,19 @@
 {
 "who": "joe",
 "text": "It was dead when I hooked it.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
 "who": "joe",
 "text": "It's CANCELLED!",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
 "who": "joe",
 "text": "It's a serious wiener.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
@@ -2876,7 +2936,7 @@
 {
 "who": "joe",
 "text": "It's in a bucket, Chad.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
@@ -2894,49 +2954,49 @@
 {
 "who": "joe",
 "text": "It's the headset. They think I'm management.",
-"at": "Jobs.cs:170",
+"at": "Jobs.cs:172",
 "radio": false
 },
 {
 "who": "joe",
 "text": "It's the whole job.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "joe",
 "text": "It's two different colors, Uncle Dub.",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Joe. Towing.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Joe. What are we lookin' at?",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Joe. What, uh... what happened here, Gary?",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Juice or sauce?",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Little bit of horn.",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
@@ -2947,20 +3007,14 @@
 },
 {
 "who": "joe",
-"text": "Ma'am, this is a Wendy's.",
-"at": "Jobs.cs chats",
-"radio": false
-},
-{
-"who": "joe",
 "text": "Ma'am, you can just talk.",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Merry Christmas. It's on the house.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
@@ -2972,43 +3026,43 @@
 {
 "who": "joe",
 "text": "No.",
-"at": "Story.cs:49",
+"at": "Story.cs:54",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Nobody defeats a goose. We just rescheduled.",
-"at": "Story.cs:85",
+"at": "Story.cs:92",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Not my survey.",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "joe",
 "text": "OUR yard?",
-"at": "Story.cs:59",
+"at": "Story.cs:64",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Of COURSE it is!",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Okay. It's down. It's upside down, but it's DOWN.",
-"at": "Jobs.cs:189",
+"at": "Jobs.cs:193",
 "radio": false
 },
 {
 "who": "joe",
 "text": "On TOP of it?",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
@@ -3020,19 +3074,19 @@
 {
 "who": "joe",
 "text": "Out of gas?",
-"at": "Story.cs:44",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "joe",
 "text": "PICKLE.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Pickle.",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
@@ -3044,43 +3098,43 @@
 {
 "who": "joe",
 "text": "Say no more. Please.",
-"at": "Jobs.cs:131",
+"at": "Jobs.cs:133",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Says who?",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Send me the addresses.",
-"at": "Story.cs:57",
+"at": "Story.cs:62",
 "radio": false
 },
 {
 "who": "joe",
 "text": "She's a terrible passenger. That's why I'll be careful.",
-"at": "Jobs.cs:181",
+"at": "Jobs.cs:185",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Shiny side up, Pickle. That's the whole job.",
-"at": "Jobs.cs:85",
+"at": "Jobs.cs:87",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Shoo 'em.",
-"at": "Story.cs:38",
+"at": "Story.cs:43",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Show me how, Uncle Dub.",
-"at": "Game.cs:52",
+"at": "Game.cs:89",
 "radio": false
 },
 {
@@ -3092,49 +3146,49 @@
 {
 "who": "joe",
 "text": "Sir, are you...",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "joe",
 "text": "So where's the customer's car?",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "joe",
 "text": "So you hitched up COWS.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "joe",
 "text": "So... PETS.",
-"at": "Story.cs:34",
+"at": "Story.cs:39",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Somebody's gotta. People slide off stuff.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Take your time.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Tater, why is Mrs. Hendershot's car down there?",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Tater.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
@@ -3145,32 +3199,38 @@
 },
 {
 "who": "joe",
+"text": "Tell her that's the free upgrade.",
+"at": "Story.cs:42",
+"radio": false
+},
+{
+"who": "joe",
 "text": "That's PETS.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "joe",
 "text": "That's a STREET, Gary.",
-"at": "Story.cs:39",
-"radio": false
-},
-{
-"who": "joe",
-"text": "That's a feed sack.",
 "at": "Story.cs:44",
 "radio": false
 },
 {
 "who": "joe",
+"text": "That's a feed sack.",
+"at": "Story.cs:49",
+"radio": false
+},
+{
+"who": "joe",
 "text": "That's a food truck, Chad.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "joe",
 "text": "That's the character.",
-"at": "Story.cs:68",
+"at": "Story.cs:73",
 "radio": false
 },
 {
@@ -3182,7 +3242,7 @@
 {
 "who": "joe",
 "text": "The oven's in Claremore now, ma'am!",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
@@ -3199,6 +3259,12 @@
 },
 {
 "who": "joe",
+"text": "They ever gonna raise it?",
+"at": "Story.cs:47",
+"radio": false
+},
+{
+"who": "joe",
 "text": "They pushed it to 2097.",
 "at": "Jobs.cs chats",
 "radio": false
@@ -3206,19 +3272,19 @@
 {
 "who": "joe",
 "text": "They're birds.",
-"at": "Story.cs:83",
+"at": "Story.cs:90",
 "radio": false
 },
 {
 "who": "joe",
 "text": "They're good, Chad.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "joe",
 "text": "This one's free, Chad. Neighbors.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
@@ -3230,7 +3296,7 @@
 {
 "who": "joe",
 "text": "This'll take two minutes. Three if you help.",
-"at": "Jobs.cs:131",
+"at": "Jobs.cs:133",
 "radio": false
 },
 {
@@ -3248,19 +3314,19 @@
 {
 "who": "joe",
 "text": "Triple's the friends-and-family rate.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Triple. And I want the mints.",
-"at": "Story.cs:98",
+"at": "Story.cs:105",
 "radio": false
 },
 {
 "who": "joe",
 "text": "Uh huh. Uh huh. And you're sure you want it back?",
-"at": "Jobs.cs:53",
+"at": "Jobs.cs:54",
 "radio": false
 },
 {
@@ -3272,31 +3338,37 @@
 {
 "who": "joe",
 "text": "Was that a song?",
-"at": "Story.cs:36",
+"at": "Story.cs:41",
 "radio": false
 },
 {
 "who": "joe",
 "text": "We got him back on his buns.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "joe",
 "text": "We let some air out, she sits down, we pull her out backwards. Like a cork. Or a calf.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "joe",
 "text": "What about it?",
-"at": "Story.cs:106",
+"at": "Story.cs:113",
 "radio": false
 },
 {
 "who": "joe",
 "text": "What do you mean, same time tomorrow?",
-"at": "Story.cs:69",
+"at": "Story.cs:74",
+"radio": false
+},
+{
+"who": "joe",
+"text": "What happened to the old one?",
+"at": "Story.cs:92",
 "radio": false
 },
 {
@@ -3308,7 +3380,7 @@
 {
 "who": "joe",
 "text": "What is this? Who's broke down?",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
@@ -3326,145 +3398,151 @@
 {
 "who": "joe",
 "text": "What's he driving?",
-"at": "Story.cs:119",
+"at": "Story.cs:137",
 "radio": false
 },
 {
 "who": "joe",
 "text": "What's it say?",
-"at": "Story.cs:34",
-"radio": false
-},
-{
-"who": "joe",
-"text": "What's this truck pull to the left for?",
-"at": "Story.cs:67",
-"radio": false
-},
-{
-"who": "joe",
-"text": "What?",
-"at": "Story.cs:113",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Where are YOU, Tater.",
-"at": "Story.cs:42",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Where is he?",
-"at": "Story.cs:56",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Where's it at?",
-"at": "Story.cs:59",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Where's the car, Chad.",
-"at": "Story.cs:44",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Where's the truck, Tater.",
-"at": "Story.cs:42",
-"radio": false
-},
-{
-"who": "joe",
-"text": "Which minivan.",
 "at": "Story.cs:39",
 "radio": false
 },
 {
 "who": "joe",
-"text": "Which one's Brenda?",
-"at": "Jobs.cs:169",
+"text": "What's this truck pull to the left for?",
+"at": "Story.cs:72",
 "radio": false
 },
 {
 "who": "joe",
-"text": "Which one?",
-"at": "Story.cs:53",
+"text": "What?",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "joe",
-"text": "Why would I have WON it?",
-"at": "Story.cs:68",
+"text": "Where are YOU, Tater.",
+"at": "Story.cs:46",
 "radio": false
 },
 {
 "who": "joe",
-"text": "Windows down or windows up? ...Doesn't matter now.",
-"at": "Jobs.cs:99",
+"text": "Where are they?",
+"at": "Story.cs:38",
 "radio": false
 },
 {
 "who": "joe",
-"text": "Yep. That'll do it.",
-"at": "Jobs.cs:53",
+"text": "Where is he?",
+"at": "Story.cs:61",
 "radio": false
 },
 {
 "who": "joe",
-"text": "You didn't let me...",
-"at": "Story.cs:36",
+"text": "Where's it at?",
+"at": "Story.cs:64",
 "radio": false
 },
 {
 "who": "joe",
-"text": "You drove THIS time.",
-"at": "Story.cs:74",
+"text": "Where's the car, Chad.",
+"at": "Story.cs:49",
 "radio": false
 },
 {
 "who": "joe",
-"text": "You know my Uncle Dub?",
-"at": "Story.cs:83",
+"text": "Where's the truck, Tater.",
+"at": "Story.cs:46",
 "radio": false
 },
 {
 "who": "joe",
-"text": "You know there's a road up here, right? It's the flat part.",
-"at": "Jobs.cs:70",
-"radio": false
-},
-{
-"who": "joe",
-"text": "You run a tow company, Chad.",
+"text": "Which minivan.",
 "at": "Story.cs:44",
 "radio": false
 },
 {
 "who": "joe",
+"text": "Which one's Brenda?",
+"at": "Jobs.cs:171",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Which one?",
+"at": "Story.cs:58",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Why would I have WON it?",
+"at": "Story.cs:73",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Windows down or windows up? ...Doesn't matter now.",
+"at": "Jobs.cs:101",
+"radio": false
+},
+{
+"who": "joe",
+"text": "Yep. That'll do it.",
+"at": "Jobs.cs:54",
+"radio": false
+},
+{
+"who": "joe",
+"text": "You didn't let me...",
+"at": "Story.cs:41",
+"radio": false
+},
+{
+"who": "joe",
+"text": "You drove THIS time.",
+"at": "Story.cs:79",
+"radio": false
+},
+{
+"who": "joe",
+"text": "You know my Uncle Dub?",
+"at": "Story.cs:90",
+"radio": false
+},
+{
+"who": "joe",
+"text": "You know there's a road up here, right? It's the flat part.",
+"at": "Jobs.cs:71",
+"radio": false
+},
+{
+"who": "joe",
+"text": "You run a tow company, Chad.",
+"at": "Story.cs:49",
+"radio": false
+},
+{
+"who": "joe",
 "text": "You towed a car and lost it.",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "joe",
 "text": "You wrote 'suspicious accessory'.",
-"at": "Story.cs:37",
+"at": "Story.cs:42",
 "radio": false
 },
 {
 "who": "joe",
 "text": "You're in loafers, Chad.",
-"at": "Story.cs:78",
+"at": "Story.cs:83",
 "radio": false
 },
 {
 "who": "joe",
 "text": "You're wellll-come. ...Dang it.",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
@@ -3476,25 +3554,25 @@
 {
 "who": "kid",
 "text": "...Okay. Fifty bucks and I never saw you.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "kid",
 "text": "...Okay. Is this the radio? Can we turn up the radio?",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Anyway. Nice seat.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -3506,19 +3584,19 @@
 {
 "who": "kid",
 "text": "Commitment.",
-"at": "Jobs.cs:189",
+"at": "Jobs.cs:193",
 "radio": false
 },
 {
 "who": "kid",
 "text": "DARREN! GET THE HOSE! ...I don't know a Darren! SOMEBODY get the hose!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
@@ -3530,61 +3608,61 @@
 {
 "who": "kid",
 "text": "Do you validate parking?",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Everyone says 'Arkansas River'. We're in OKLAHOMA. I assumed it was a typo.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Five stars. Would break down again.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "kid",
 "text": "God bless you and that headset.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Got you! Citizen's arrest! Citizen's... ...give me a second.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "kid",
 "text": "HA! Okay. You're funny. Here, that's for you.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "kid",
 "text": "HEY! HEY!! That's my CAR! Mostly!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "kid",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Here's my card. I do nails and taxes.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Hm.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
@@ -3596,19 +3674,19 @@
 {
 "who": "kid",
 "text": "Hydroplaned. In August. I don't want to talk about it.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I bought every kind of insurance except the bridge kind.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I could kiss you! I won't. But the option's there.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
@@ -3620,181 +3698,181 @@
 {
 "who": "kid",
 "text": "I dropped a french fry. It was a GOOD fry.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I ducked. I don't know why. I really thought that'd help.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I figured 'E' stood for 'Enough'.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I heard a bang, then a clunk, then my wife saying 'I told you so' from Owasso.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I hit a pothole on 21st and the pothole won.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I left the lights on. And the radio. And the seat warmer. I was having a really nice nap.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I locked my keys in the car. And my spare keys. And the locksmith's keys.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I named it Reliable. That's on me.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I put diesel in it because it was the green handle and I love the environment.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I ran over a mattress. Then the box spring. Then the headboard.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I ran over a nail. It was attached to a board. The board was attached to a porch.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I sneezed. For about two hundred feet.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I thought it was a real shallow puddle. Then I thought it was a real deep puddle.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I tried to jump it. With a ramp.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I tried to pump it up with my mouth. Do NOT do that.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I wanted to see if it was a shortcut. It is not a shortcut.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I was at a red light and the light turned green and the car said 'nah'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I was avoiding a squirrel. The squirrel is fine. The squirrel is LAUGHING.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I was singing. I hit the high note and then the guardrail.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'd like to not tell my insurance about the cow.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'm calling the police! ...No I'm not! They want it TOO!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'm gonna name my next car after you.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'm not saying I was racing a pelican. I'm saying the pelican won.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "kid",
 "text": "I'm telling everybody at work.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Is it supposed to be missing that part?",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Is it totaled or is it 'vintage'?",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
@@ -3806,43 +3884,43 @@
 {
 "who": "kid",
 "text": "Is she a good passenger?",
-"at": "Jobs.cs:181",
+"at": "Jobs.cs:185",
 "radio": false
 },
 {
 "who": "kid",
 "text": "It clicks. Like it's judging me.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "kid",
 "text": "It has a boat setting. It turns out that was the cup holder.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "kid",
 "text": "It just stopped. Like my first marriage.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "It overheated, so I poured my giant cherry limeade in it.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "It smells like maple syrup. I licked it. It is not maple syrup.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "It's ALIVE! Wait, no it isn't.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
@@ -3896,13 +3974,13 @@
 {
 "who": "kid",
 "text": "It's got four hundred thousand miles on it. I was hoping for four hundred thousand and one.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "It's making a noise. The noise is 'no'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
@@ -3926,19 +4004,19 @@
 {
 "who": "kid",
 "text": "My cousin's funnier.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "kid",
 "text": "My dog did it. He looked me right in the eyes.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "kid",
 "text": "My emotional support bumper!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -3950,7 +4028,7 @@
 {
 "who": "kid",
 "text": "My nephew said he could fix it. He's nine.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
@@ -3962,19 +4040,19 @@
 {
 "who": "kid",
 "text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Smells like Sand Springs.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "kid",
 "text": "So I was playing the floor is lava, right? But with dumpsters. And a vehicle.",
-"at": "Jobs.cs:189",
+"at": "Jobs.cs:193",
 "radio": false
 },
 {
@@ -3986,97 +4064,97 @@
 {
 "who": "kid",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Thank you! I'm going to tell everyone you're taller than you are.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "kid",
 "text": "That guy's a LEGEND. He just drove up it like it was a ramp!",
-"at": "Story.cs:56",
+"at": "Story.cs:61",
 "radio": false
 },
 {
 "who": "kid",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "kid",
 "text": "That's it? I've been here since TUESDAY.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "kid",
 "text": "The GPS said 'turn right'. It did not say there had to be a road.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "kid",
 "text": "The check engine light came on, so I put tape over it. For two years.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "The horn works great. Only the horn.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "The light's been on since Christmas. I thought it was decorative.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "kid",
 "text": "The mechanic on the internet said it was the flux coupler. I've ordered three.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "The sign said eleven foot eight. I said 'I'm only five-ten'.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "kid",
 "text": "The transmission is on the shoulder. The other shoulder. In Broken Arrow.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "There was a raccoon in there. There's now NOT a raccoon in there, and also no wiring.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "kid",
 "text": "There's a catfish in the glovebox. He's got my registration.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Unhand that vehicle! I have a BATHROBE and I'm not afraid to LOSE it!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "kid",
 "text": "Wait. My phone's in there. My LUNCH is in there. My MOTHER is in-- no, she took the bus.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
@@ -4088,7 +4166,7 @@
 {
 "who": "kid",
 "text": "You brought it down upside down. That's a different trick. Still counts.",
-"at": "Jobs.cs:190",
+"at": "Jobs.cs:194",
 "radio": false
 },
 {
@@ -4100,31 +4178,31 @@
 {
 "who": "kid",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "kid",
 "text": "You should have a podcast. Nobody should listen, but you should have one.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "kid",
 "text": "You're a good man. You smell like a gas station, but a good man.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "kid",
 "text": "You're a wizard! A wizard who needs a shower!",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "lady",
 "text": "'Check Your Mirrors'.",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
@@ -4136,25 +4214,25 @@
 {
 "who": "lady",
 "text": "...Okay. Fifty bucks and I never saw you.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "lady",
 "text": "...Okay. Is this the radio? Can we turn up the radio?",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Anyway. Nice seat.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -4166,13 +4244,13 @@
 {
 "who": "lady",
 "text": "DARREN! GET THE HOSE! ...I don't know a Darren! SOMEBODY get the hose!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
@@ -4184,61 +4262,61 @@
 {
 "who": "lady",
 "text": "Do you validate parking?",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Everyone says 'Arkansas River'. We're in OKLAHOMA. I assumed it was a typo.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Five stars. Would break down again.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "lady",
 "text": "God bless you and that headset.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Got you! Citizen's arrest! Citizen's... ...give me a second.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "lady",
 "text": "HA! Okay. You're funny. Here, that's for you.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "lady",
 "text": "HEY! HEY!! That's my CAR! Mostly!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "lady",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Here's my card. I do nails and taxes.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Hm.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
@@ -4250,19 +4328,19 @@
 {
 "who": "lady",
 "text": "Hydroplaned. In August. I don't want to talk about it.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I bought every kind of insurance except the bridge kind.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I could kiss you! I won't. But the option's there.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
@@ -4274,193 +4352,193 @@
 {
 "who": "lady",
 "text": "I don't think that I caaaaan~",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I dropped a french fry. It was a GOOD fry.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I ducked. I don't know why. I really thought that'd help.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I figured 'E' stood for 'Enough'.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I heard a bang, then a clunk, then my wife saying 'I told you so' from Owasso.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I hit a pothole on 21st and the pothole won.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I left a casserole in the oven!",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I left the lights on. And the radio. And the seat warmer. I was having a really nice nap.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I locked my keys in the car. And my spare keys. And the locksmith's keys.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I named it Reliable. That's on me.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I put diesel in it because it was the green handle and I love the environment.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I ran over a mattress. Then the box spring. Then the headboard.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I ran over a nail. It was attached to a board. The board was attached to a porch.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I sneezed. For about two hundred feet.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I thought it was a real shallow puddle. Then I thought it was a real deep puddle.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I tried to jump it. With a ramp.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I tried to pump it up with my mouth. Do NOT do that.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I wanted to see if it was a shortcut. It is not a shortcut.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I was at a red light and the light turned green and the car said 'nah'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I was avoiding a squirrel. The squirrel is fine. The squirrel is LAUGHING.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I was singing. I hit the high note and then the guardrail.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'd like to not tell my insurance about the cow.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'm calling the police! ...No I'm not! They want it TOO!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'm gonna name my next car after you.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'm not saying I was racing a pelican. I'm saying the pelican won.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "lady",
 "text": "I'm telling everybody at work.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Is it supposed to be missing that part?",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Is it totaled or is it 'vintage'?",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
@@ -4472,43 +4550,43 @@
 {
 "who": "lady",
 "text": "Is she a good passenger?",
-"at": "Jobs.cs:181",
+"at": "Jobs.cs:185",
 "radio": false
 },
 {
 "who": "lady",
 "text": "It clicks. Like it's judging me.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "lady",
 "text": "It has a boat setting. It turns out that was the cup holder.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "lady",
 "text": "It just stopped. Like my first marriage.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "It overheated, so I poured my giant cherry limeade in it.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "It smells like maple syrup. I licked it. It is not maple syrup.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "It's ALIVE! Wait, no it isn't.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
@@ -4562,13 +4640,13 @@
 {
 "who": "lady",
 "text": "It's got four hundred thousand miles on it. I was hoping for four hundred thousand and one.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "It's making a noise. The noise is 'no'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
@@ -4592,19 +4670,19 @@
 {
 "who": "lady",
 "text": "My cousin's funnier.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "lady",
 "text": "My dog did it. He looked me right in the eyes.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "lady",
 "text": "My emotional support bumper!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -4616,13 +4694,13 @@
 {
 "who": "lady",
 "text": "My nephew said he could fix it. He's nine.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "My porch blew away! I was ON it!",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
@@ -4634,25 +4712,25 @@
 {
 "who": "lady",
 "text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Ohhh, the engine it has faaaaallen~",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Sinnnnce Muskogeeeee~",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Smells like Sand Springs.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
@@ -4664,97 +4742,97 @@
 {
 "who": "lady",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Thank you Joe, for the toooow~",
-"at": "Story.cs:46",
+"at": "Story.cs:51",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Thank you! I'm going to tell everyone you're taller than you are.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "lady",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "lady",
 "text": "That's it? I've been here since TUESDAY.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "lady",
 "text": "The GPS said 'turn right'. It did not say there had to be a road.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "lady",
 "text": "The check engine light came on, so I put tape over it. For two years.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "The horn works great. Only the horn.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "The light's been on since Christmas. I thought it was decorative.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "lady",
 "text": "The mechanic on the internet said it was the flux coupler. I've ordered three.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "The sign said eleven foot eight. I said 'I'm only five-ten'.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "lady",
 "text": "The transmission is on the shoulder. The other shoulder. In Broken Arrow.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "There was a raccoon in there. There's now NOT a raccoon in there, and also no wiring.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "lady",
 "text": "There's a catfish in the glovebox. He's got my registration.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Unhand that vehicle! I have a BATHROBE and I'm not afraid to LOSE it!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "lady",
 "text": "Wait. My phone's in there. My LUNCH is in there. My MOTHER is in-- no, she took the bus.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
@@ -4772,181 +4850,181 @@
 {
 "who": "lady",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "lady",
 "text": "You should have a podcast. Nobody should listen, but you should have one.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "lady",
 "text": "You're a good man. You smell like a gas station, but a good man.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "lady",
 "text": "You're a wizard! A wizard who needs a shower!",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "...The driver says he lost control on the relish.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "All of it, Joe. All of everybody's.",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "And I stand by it. Now. This vehicle was northbound, then southbound, then... roofbound.",
-"at": "Story.cs:37",
+"at": "Story.cs:42",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Beautiful. Like a whale. But diesel.",
-"at": "Jobs.cs:87",
+"at": "Jobs.cs:89",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Driver's fine. Says he meant to do it. Nobody believes him, Joe. Nobody.",
-"at": "Jobs.cs:85",
+"at": "Jobs.cs:87",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Driver's fine. She's upset you can't order a burger upside down.",
-"at": "Story.cs:37",
+"at": "Story.cs:42",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Evenin', Joe. Vehicle appears to be... ...upside down.",
-"at": "Jobs.cs:85",
+"at": "Jobs.cs:87",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "He was very frank.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "I felt that in my badge.",
-"at": "Jobs.cs:87",
+"at": "Jobs.cs:89",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "I made a snow angel. I didn't want to make a snow angel.",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "I tried to put cones around them. One of them ate a cone.",
-"at": "Story.cs:53",
+"at": "Story.cs:58",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "I'd give him a ticket for speeding, but I'd have to turn my head sideways to read the plate.",
-"at": "Jobs.cs:85",
-"radio": false
-},
-{
-"who": "pickle",
-"text": "I'm not crying. It's the diesel.",
 "at": "Jobs.cs:87",
 "radio": false
 },
 {
 "who": "pickle",
+"text": "I'm not crying. It's the diesel.",
+"at": "Jobs.cs:89",
+"radio": false
+},
+{
+"who": "pickle",
 "text": "I've been standing here two hours, Joe. It's all I have.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "I've secured the perimeter. The perimeter is me.",
-"at": "Jobs.cs:85",
+"at": "Jobs.cs:87",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "It's a serious situation.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "It's the municipal kind.",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Joe, I've been licked by four dogs since I got here.",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Joe.",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Joe. I need you to look me in the eye and not laugh.",
-"at": "Story.cs:94",
+"at": "Story.cs:101",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Joe. Trooper Pickle. We've met. I gave you that ticket for the headset.",
-"at": "Story.cs:37",
+"at": "Story.cs:42",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Sewage.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "She won't give her name.",
-"at": "Story.cs:53",
+"at": "Story.cs:58",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "That's the most Tulsa thing I have ever seen.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "The city said name your price and then they hung up and MOVED.",
-"at": "Story.cs:52",
+"at": "Story.cs:57",
 "radio": false
 },
 {
 "who": "pickle",
 "text": "Witness says it was 'just vibing'. I don't have a form for that.",
-"at": "Jobs.cs:85",
+"at": "Jobs.cs:87",
 "radio": false
 },
 {
@@ -5006,175 +5084,175 @@
 {
 "who": "rhonda",
 "text": "Dub, he's lying on 21st Street.",
-"at": "Story.cs:58",
+"at": "Story.cs:63",
 "radio": true
 },
 {
 "who": "rhonda",
 "text": "Every person here, you showed up for. Middle of the night. Rain. Cranberry.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "He's down, Joe. The Big Guy's DOWN.",
-"at": "Story.cs:58",
+"at": "Story.cs:63",
 "radio": true
 },
 {
 "who": "rhonda",
 "text": "Hook low, pull slow, and never apologize to a semi.",
-"at": "Game.cs:35",
+"at": "Game.cs:37",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "I can't see the Big Guy.",
-"at": "Story.cs:106",
+"at": "Story.cs:113",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "I once uprighted a cement truck with a cement truck. It's about confidence.",
-"at": "Game.cs:35",
+"at": "Game.cs:37",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "It WAS a crane, Dub.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "Joe, when I started, they said a woman couldn't run a heavy wrecker. You know what I did?",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "Joe. Turn on the news.",
-"at": "Story.cs:58",
+"at": "Story.cs:63",
 "radio": true
 },
 {
 "who": "rhonda",
 "text": "Joe... look east. Look at 21st Street.",
-"at": "Story.cs:106",
+"at": "Story.cs:113",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "Kid, the secret to heavy recovery is snacks.",
-"at": "Game.cs:35",
+"at": "Game.cs:37",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "Nope.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "Ran it over their mailbox. Now go stand that man up.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "Seventy-six feet. Forty-three thousand pounds. Lying on his back like he's watching clouds.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "That's my boy.",
-"at": "Story.cs:113",
+"at": "Story.cs:120",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "We agreed not to say that part, Pickle.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "When you flip one, get on the wheel side and pull from the roof. Leverage. Works on husbands, too.",
-"at": "Game.cs:35",
+"at": "Game.cs:37",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "You're getting good. Don't get cocky. Cocky's how I lost the first eyebrow.",
-"at": "Game.cs:35",
+"at": "Game.cs:37",
 "radio": false
 },
 {
 "who": "rhonda",
 "text": "You're taking Big Red? They grow up so fast.",
-"at": "Story.cs:51",
+"at": "Story.cs:56",
 "radio": true
 },
 {
 "who": "santa",
 "text": "Brenda came highly recommended.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "Check under your seat.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "Hm. Says here, 'pulled four hundred folks out of ditches and never once made them feel dumb about it.'",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "Ho ho-- oh, thank goodness. The name is Nicholas. Just... Nicholas.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "It's roof legal.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "Rudder's shot, runners are bent, and the reindeer are on strike.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "Says that too. It's in the 'nice' column.",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "What do I owe you?",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "santa",
 "text": "You work Christmas Eve every year, don't you, Joe?",
-"at": "Story.cs:122",
+"at": "Story.cs:140",
 "radio": false
 },
 {
 "who": "suit",
 "text": "...Honestly? Thank you.",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
@@ -5186,25 +5264,25 @@
 {
 "who": "suit",
 "text": "...Okay. Fifty bucks and I never saw you.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "suit",
 "text": "...Okay. Is this the radio? Can we turn up the radio?",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Anyway. Nice seat.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Are you gonna tow me now? Is this how you get CUSTOMERS?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -5216,13 +5294,13 @@
 {
 "who": "suit",
 "text": "DARREN! GET THE HOSE! ...I don't know a Darren! SOMEBODY get the hose!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Did anybody see that? Did it look cool?",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
@@ -5234,61 +5312,61 @@
 {
 "who": "suit",
 "text": "Do you validate parking?",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Everyone says 'Arkansas River'. We're in OKLAHOMA. I assumed it was a typo.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Five stars. Would break down again.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "suit",
 "text": "God bless you and that headset.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Got you! Citizen's arrest! Citizen's... ...give me a second.",
-"at": "Jobs.cs:117",
+"at": "Jobs.cs:119",
 "radio": false
 },
 {
 "who": "suit",
 "text": "HA! Okay. You're funny. Here, that's for you.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "suit",
 "text": "HEY! HEY!! That's my CAR! Mostly!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "suit",
 "text": "HEY! I just got this out of the shop! For THIS!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Here's my card. I do nails and taxes.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Hm.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
@@ -5300,19 +5378,19 @@
 {
 "who": "suit",
 "text": "Hydroplaned. In August. I don't want to talk about it.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I bought every kind of insurance except the bridge kind.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I could kiss you! I won't. But the option's there.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
@@ -5324,187 +5402,187 @@
 {
 "who": "suit",
 "text": "I dropped a french fry. It was a GOOD fry.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I ducked. I don't know why. I really thought that'd help.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I figured 'E' stood for 'Enough'.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I had the right of way! I think! What color was it?!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I have a two o'clock!",
-"at": "Story.cs:103",
+"at": "Story.cs:110",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I heard a bang, then a clunk, then my wife saying 'I told you so' from Owasso.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I hit a pothole on 21st and the pothole won.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I left the lights on. And the radio. And the seat warmer. I was having a really nice nap.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I locked my keys in the car. And my spare keys. And the locksmith's keys.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I named it Reliable. That's on me.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I put diesel in it because it was the green handle and I love the environment.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I ran over a mattress. Then the box spring. Then the headboard.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I ran over a nail. It was attached to a board. The board was attached to a porch.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I sneezed. For about two hundred feet.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I thought it was a real shallow puddle. Then I thought it was a real deep puddle.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I tried to jump it. With a ramp.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I tried to pump it up with my mouth. Do NOT do that.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I wanted to see if it was a shortcut. It is not a shortcut.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I was at a red light and the light turned green and the car said 'nah'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I was avoiding a squirrel. The squirrel is fine. The squirrel is LAUGHING.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I was going that way ANYWAY!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I was singing. I hit the high note and then the guardrail.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'd like to not tell my insurance about the cow.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'm FINE! I do yoga!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'm calling my lawyer! Brad! BRAD!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'm calling the police! ...No I'm not! They want it TOO!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'm gonna name my next car after you.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'm not saying I was racing a pelican. I'm saying the pelican won.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "suit",
 "text": "I'm telling everybody at work.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Is it supposed to be missing that part?",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Is it totaled or is it 'vintage'?",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
@@ -5516,43 +5594,43 @@
 {
 "who": "suit",
 "text": "Is she a good passenger?",
-"at": "Jobs.cs:181",
+"at": "Jobs.cs:185",
 "radio": false
 },
 {
 "who": "suit",
 "text": "It clicks. Like it's judging me.",
-"at": "Jobs.cs:126",
+"at": "Jobs.cs:128",
 "radio": false
 },
 {
 "who": "suit",
 "text": "It has a boat setting. It turns out that was the cup holder.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "suit",
 "text": "It just stopped. Like my first marriage.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "It overheated, so I poured my giant cherry limeade in it.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "It smells like maple syrup. I licked it. It is not maple syrup.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "It's ALIVE! Wait, no it isn't.",
-"at": "Jobs.cs:71",
+"at": "Jobs.cs:72",
 "radio": false
 },
 {
@@ -5606,13 +5684,13 @@
 {
 "who": "suit",
 "text": "It's got four hundred thousand miles on it. I was hoping for four hundred thousand and one.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "It's making a noise. The noise is 'no'.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
@@ -5636,19 +5714,19 @@
 {
 "who": "suit",
 "text": "My cousin's funnier.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "suit",
 "text": "My dog did it. He looked me right in the eyes.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "suit",
 "text": "My emotional support bumper!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
@@ -5660,7 +5738,7 @@
 {
 "who": "suit",
 "text": "My nephew said he could fix it. He's nine.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
@@ -5672,13 +5750,13 @@
 {
 "who": "suit",
 "text": "My wife said 'let's take a drive BY the river'. Not IN the river. I know that now.",
-"at": "Jobs.cs:93",
+"at": "Jobs.cs:95",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Smells like Sand Springs.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
@@ -5690,103 +5768,103 @@
 {
 "who": "suit",
 "text": "Ten out of ten. Would not do again.",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Thank you! I'm going to tell everyone you're taller than you are.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "suit",
 "text": "That's coming out of your headset!",
-"at": "Game.cs:70",
+"at": "Game.cs:109",
 "radio": false
 },
 {
 "who": "suit",
 "text": "That's it? I've been here since TUESDAY.",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "suit",
 "text": "That's what they WANT you to think.",
-"at": "Story.cs:83",
+"at": "Story.cs:90",
 "radio": false
 },
 {
 "who": "suit",
 "text": "The GPS said 'turn right'. It did not say there had to be a road.",
-"at": "Jobs.cs:63",
+"at": "Jobs.cs:64",
 "radio": false
 },
 {
 "who": "suit",
 "text": "The check engine light came on, so I put tape over it. For two years.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "The horn works great. Only the horn.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "The light's been on since Christmas. I thought it was decorative.",
-"at": "Jobs.cs:127",
+"at": "Jobs.cs:129",
 "radio": false
 },
 {
 "who": "suit",
 "text": "The mechanic on the internet said it was the flux coupler. I've ordered three.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "The sign said eleven foot eight. I said 'I'm only five-ten'.",
-"at": "Jobs.cs:160",
+"at": "Jobs.cs:162",
 "radio": false
 },
 {
 "who": "suit",
 "text": "The transmission is on the shoulder. The other shoulder. In Broken Arrow.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "There was a raccoon in there. There's now NOT a raccoon in there, and also no wiring.",
-"at": "Jobs.cs:32",
+"at": "Jobs.cs:34",
 "radio": false
 },
 {
 "who": "suit",
 "text": "There's a catfish in the glovebox. He's got my registration.",
-"at": "Jobs.cs:99",
+"at": "Jobs.cs:101",
 "radio": false
 },
 {
 "who": "suit",
 "text": "They took the cart. They took my SANDWICH. One of them looked at my nine iron and LAUGHED.",
-"at": "Story.cs:83",
+"at": "Story.cs:90",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Unhand that vehicle! I have a BATHROBE and I'm not afraid to LOSE it!",
-"at": "Jobs.cs:116",
+"at": "Jobs.cs:118",
 "radio": false
 },
 {
 "who": "suit",
 "text": "Wait. My phone's in there. My LUNCH is in there. My MOTHER is in-- no, she took the bus.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
@@ -5798,7 +5876,7 @@
 {
 "who": "suit",
 "text": "You did it! You defeated them!",
-"at": "Story.cs:85",
+"at": "Story.cs:92",
 "radio": false
 },
 {
@@ -5810,103 +5888,103 @@
 {
 "who": "suit",
 "text": "You owe me a smoothie!",
-"at": "Game.cs:71",
+"at": "Game.cs:110",
 "radio": false
 },
 {
 "who": "suit",
 "text": "You should have a podcast. Nobody should listen, but you should have one.",
-"at": "Jobs.cs:40",
+"at": "Jobs.cs:42",
 "radio": false
 },
 {
 "who": "suit",
 "text": "You're a good man. You smell like a gas station, but a good man.",
-"at": "Jobs.cs:55",
+"at": "Jobs.cs:19",
 "radio": false
 },
 {
 "who": "suit",
 "text": "You're a wizard! A wizard who needs a shower!",
-"at": "Jobs.cs:132",
+"at": "Jobs.cs:134",
 "radio": false
 },
 {
 "who": "tater",
 "text": "...Real close to the truck.",
-"at": "Story.cs:42",
+"at": "Story.cs:46",
 "radio": true
 },
 {
 "who": "tater",
 "text": "Before you say anything: I got the call, I went to the call, and I hooked the guy up PERFECT.",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Can I drive next time?",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Do you think fish know about boats?",
-"at": "Game.cs:33",
+"at": "Game.cs:35",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Here ya go! Don't look at the left side!",
-"at": "Game.cs:44",
+"at": "Game.cs:52",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Hey Joe, quick question. How important is the blue wire?",
-"at": "Game.cs:33",
+"at": "Game.cs:35",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Hypothetically it's in a ditch.",
-"at": "Story.cs:42",
+"at": "Story.cs:46",
 "radio": true
 },
 {
 "who": "tater",
 "text": "I brought the ice, Joe. The pellet kind.",
-"at": "Story.cs:116",
+"at": "Story.cs:132",
 "radio": false
 },
 {
 "who": "tater",
 "text": "I can't be fired, right? Like, legally? Asking for me.",
-"at": "Game.cs:33",
+"at": "Game.cs:35",
 "radio": false
 },
 {
 "who": "tater",
 "text": "I got the good kind. The pellet kind.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
 "who": "tater",
 "text": "I mean on a road.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
 "who": "tater",
 "text": "I put diesel in the coffee maker. It's faster now.",
-"at": "Game.cs:33",
+"at": "Game.cs:35",
 "radio": false
 },
 {
 "who": "tater",
 "text": "I think I hooked a mailbox, Joe.",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
@@ -5918,49 +5996,49 @@
 {
 "who": "tater",
 "text": "I'll unload 'em, Joe! I been practicing in a video game!",
-"at": "Jobs.cs:150",
+"at": "Jobs.cs:152",
 "radio": false
 },
 {
 "who": "tater",
 "text": "I'm RIGHT here.",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "tater",
 "text": "I've been working on my backing up! I'm up to... backing!",
-"at": "Game.cs:33",
+"at": "Game.cs:35",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Joe! Okay so first of all, the ice is FINE.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Joe, a guy sold me 'blinker fluid' for forty bucks. I got him down to thirty!",
-"at": "Game.cs:33",
+"at": "Game.cs:35",
 "radio": false
 },
 {
 "who": "tater",
 "text": "Joe? It's Tater. Hypothetically.",
-"at": "Story.cs:42",
+"at": "Story.cs:46",
 "radio": true
 },
 {
 "who": "tater",
 "text": "The guy who towed me last time.",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "tater",
 "text": "The highway goes in a circle, right? So I figured straight through the middle would be faster.",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
@@ -5972,19 +6050,19 @@
 {
 "who": "tater",
 "text": "Well THAT'S the mystery.",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 },
 {
 "who": "tater",
 "text": "You did it! You're like a big fishing pole with a beard!",
-"at": "Story.cs:74",
+"at": "Story.cs:79",
 "radio": false
 },
 {
 "who": "tater",
 "text": "You know a tow truck towing a tow truck is good luck.",
-"at": "Story.cs:91",
+"at": "Story.cs:98",
 "radio": false
 }
 ]

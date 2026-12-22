@@ -126,7 +126,7 @@ namespace JoesTowing
         {
             int me = ++I.asked; I.picking = true; I.picked = -1; I.autoPick = 0; Ui.Wipe(I.opts); for (int i = 0; i < o.Length; i++) { int k = i; var b = Ui.Btn(I.opts, (In.touch || In.padUsed ? "" : $"<color=#ffc933>{i + 1}</color>   ") + o[i], () => I.picked = k, new Color(.09f, .12f, .17f, .97f), 23); b.gameObject.AddComponent<LayoutElement>().preferredHeight = In.touch ? 68 : 50; if (i == 0 && In.padUsed) EventSystem.current.SetSelectedGameObject(b.gameObject); }
             Game.I.Cursor(true); while (me == I.asked && I.picked < 0) { if (!Game.I.Paused && In.choice >= 0 && In.choice < o.Length) I.picked = In.choice; if (fast && (I.autoPick += Time.unscaledDeltaTime) > .3f) I.picked = 0; yield return null; }
-            if (me != I.asked) yield break; Ui.Wipe(I.opts); I.picking = false; Game.I.Cursor(false); Au.Play("click"); Say("joe: " + o[I.picked].Split(new[] { "  (" }, StringSplitOptions.None)[0]); while (I.Speaking) yield return null;
+            if (me != I.asked) yield break; Ui.Wipe(I.opts); I.picking = false; Game.I.Cursor(false); Au.Play("click"); Say("joe: " + o[I.picked].Split(new[] { " (" }, StringSplitOptions.None)[0]); while (I.Speaking) yield return null;
         }
         void Update()
         {
@@ -144,7 +144,7 @@ namespace JoesTowing
         void Begin(Ln l)
         {
             late = 0; cur = l; k = -1; shown = 0; gap = last = reveal = any = false; for (int i = 0; i < l.parts.Length; i++) { l.voice[i] = fast ? null : Voice.Get(l.who, l.parts[i]); any |= l.voice[i]; }
-            var c = Cast.All.TryGetValue(l.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1; name_.color = U.Hex(c.Item3); var fs = Lib.Face(l.who == "santa" ? "joe" : l.who); face.transform.parent.gameObject.SetActive(fs && l.who != "santa"); face.sprite = fs; body.text = ""; Part(0);
+            var c = Cast.All.TryGetValue(l.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1 == "" ? "" : Cast.Name(l.who); name_.color = U.Hex(c.Item3); var fs = Lib.Face(l.who == "santa" ? "joe" : l.who); face.transform.parent.gameObject.SetActive(fs && l.who != "santa"); face.sprite = fs; body.text = ""; Part(0);
         }
         /// How long people wait after saying this.
         static float Breath(string s) { s = s.TrimEnd(' ', '"', '\'', '*', ')'); return s.Length == 0 ? .1f : s.EndsWith("...") ? .42f : s[^1] is '.' or '!' or '?' ? .30f : s[^1] is ',' or ':' or ';' or '-' ? .14f : .06f; }

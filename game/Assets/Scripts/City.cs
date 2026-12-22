@@ -117,7 +117,7 @@ namespace JoesTowing
         }
 
         // ---- blocks -------------------------------------------------------------------------------------------
-        static readonly string[] Main = { "st_pawn", "st_donut", "st_watch", "st_guitar", "st_bbq", "st_bail", "st_laundry", "st_barber", "st_theater", "st_books", "st_liquor", "st_vac", "st_diner", "st_antique", "st_taxi", "st_deco", "st_empty", "brownstone" }; int mainI;
+        static readonly string[] Main = { "st_pawn", "st_donut", "st_watch", "st_guitar", "st_bbq", "st_bail", "st_laundry", "st_barber", "st_theater", "st_books", "st_liquor", "st_vac", "st_diner", "st_antique", "st_taxi", "st_deco", "st_empty", "brownstone" }; int mainI, muI, firmI; static readonly string[] Firms = { "BEIGE & ASSOCIATES", "MEETINGS, INC.", "LAWYERS UPON LAWYERS", "OIL-ISH ENERGY CO.", "SYNERGY, PROBABLY", "NOBODY KNOWS, LLC", "SPREADSHEETS & SONS", "THE OTHER OFFICE" };
         static readonly string[] Road = { "bz_pharmacy", "bz_carwash", "strip", "gas", "burger", "bz_lube", "bz_bank", "bz_mattress", "bz_urgent", "bz_drivein", "bz_cars", "apartments", "church", "bz_hotel", "bz_grocery", "bz_school", "bz_fire", "diner", "repairshop", "bz_firework", "office1", "bz_storage", "gas", "strip" }; int roadI;
         static readonly string[] Works = { "warehouse", "oiltank", "warehouse", "refinery", "repairshop", "bz_storage", "warehouse" };
         static readonly HashSet<string> Poles = new() { "bz_pharmacy", "bz_carwash", "bz_grocery", "bz_lube", "bz_bank", "bz_storage", "bz_mattress", "bz_urgent", "bz_drivein", "bz_cars", "bz_firework", "bz_hotel", "gas", "burger", "diner", "strip", "motel" };
@@ -147,7 +147,7 @@ namespace JoesTowing
                 float park = house ? s == null ? rnd.R(5, 6.5f) : rnd.R(6, 10) : main ? .15f : m switch { "gas" => 4, "bz_school" or "church" or "bz_fire" => 12, "refinery" or "oiltank" => 8, "bz_grocery" => 26, "bz_cars" => 21, _ => 13.5f }; float along = q + w / 2 - (d.Ax ? f.center.x : f.center.z); float front = edge + park, ff = d.k == 0 ? -f.min.z : d.k == 1 ? f.max.z : d.k == 2 ? -f.min.x : f.max.x; var p = d.P(along, front + ff);
                 if (TryPut(m, p.x, p.z, d.yaw, house ? 1.2f : main ? 0 : .8f))
                 {
-                    if (house) Homestead(d, m, q, w, edge, front, dep, along, s); else if (main) MainStreet(d, m, q, w, edge, front + dep); else if (m == "refinery" || m == "oiltank") Pad(d, q - 1, edge, q + w + 1, front + dep + 1, Mt.Gravel); else Business(d, m, q, w, edge, park, front, dep, s);
+                    if (house) Homestead(d, m, q, w, edge, front, dep, along, s); else if (main) { MainStreet(d, m, q, w, edge, front + dep); if (run % 8 is 1 or 6 && muI++ % 3 == 0) { var cb = Lib.Cols(m)[0].extents; int sg = run % 8 == 1 ? -1 : 1; Put("mu" + (muI / 3 % 3 + 1), d.P(along + sg * (cb.x + .05f), front + ff - cb.z + 6.3f, .9f), sg > 0 ? 90 : 270); } } else if (m == "refinery" || m == "oiltank") Pad(d, q - 1, edge, q + w + 1, front + dep + 1, Mt.Gravel); else Business(d, m, q, w, edge, park, front, dep, s);
                     q += w + (house ? rnd.R(5, 9) : main ? .06f : rnd.R(3, 7));
                 }
                 else q += main ? 4 : 6;
@@ -177,7 +177,7 @@ namespace JoesTowing
         }
         void MainStreet(Side d, string m, float q, float w, float edge, float back)
         {
-            float c = q + w / 2, y = .13f; if (m != "st_empty") glows.Add((d.P(c, edge - .6f, .16f), Quaternion.Euler(0, d.yaw, 0), w * .62f, m is "st_laundry" or "st_liquor" ? 2 : 1)); int r = rnd.Next(9);
+            Pad(d, q, edge, q + w + .06f, edge + 3.6f, Mt.Walk, .045f); float c = q + w / 2, y = .13f; if (m != "st_empty") glows.Add((d.P(c, edge - .6f, .16f), Quaternion.Euler(0, d.yaw, 0), w * .62f, m is "st_laundry" or "st_liquor" ? 2 : 1)); int r = rnd.Next(9);
             string pr = r switch { 0 => "bench", 1 => "trashcan", 2 => "newsbox", 3 => "planter", 4 => "bikerack", 5 => "bench", 6 => "vending", _ => "" }; if (pr == "vending") Put(pr, d.P(q + w - .9f, edge - .4f, y), d.yaw); else if (pr != "") Put(pr, d.P(q + 1.6f, edge - (pr is "planter" ? 1.3f : .55f), y), d.yaw); for (float a = q + 2; a < q + w - 1; a += 5.5f) Put("meter", d.P(a, edge - 2.2f, y), d.yaw);
             if (rnd.Next(3) == 0) spots.Add((d.P(c + rnd.R(-2, 2), edge - .8f, y), d.yaw + rnd.Next(-60, 60), U.Pick(new[] { Pose.Phone, Pose.Stand, Pose.Hips, Pose.Point }, rnd))); if (m is "st_diner" or "st_books") spots.Add((d.P(c + w * .3f + .72f, edge - 1.35f, y + .1f), d.yaw - 90, Pose.Sit));
             // the alley behind
@@ -187,6 +187,7 @@ namespace JoesTowing
         {
             float a0 = q - 1, a1 = q + w + 1, back = front + dep; Pad(d, a0, edge, a1, back + 3.5f, rnd.Next(3) == 0 ? LotOld : LotTar); // green strip + kerb along the street, with two ways in
             float g0 = a0 + 7, g1 = a1 - 7; if (g1 - g0 > 3) { Pad(d, g0, edge + .1f, g1, edge + 1.7f, Mt.Curb, .17f); Line(d, g0 + .18f, edge + .28f, g1 - .18f, edge + 1.52f, Mulch, .175f); for (float a = g0 + 1; a < g1 - .6f; a += rnd.R(2.2f, 4)) Put(rnd.Next(5) == 0 ? "tree2" : "shrub", d.P(a, edge + .9f, .17f), rnd.Next(360), rnd.R(.55f, .85f)); }
+            if (m == "church") churches.Add(d.P(q + w / 2, edge)); if (m == "office1") texts.Add((Lib.Text3D(Firms[firmI++ % Firms.Length], 2f, Color.white, root, d.P(q + w / 2, front + 2.55f, 32.9f), Quaternion.Euler(0, d.yaw + 180, 0)), d.P(q + w / 2, front)));
             if (Poles.Contains(m)) Put("py_" + m, d.P(m == "bz_school" ? q + 3 : a0 + 2.2f, edge + 1.6f, .05f), d.yaw + 90); glows.Add((d.P(q + w / 2, front - 1.5f, .09f), Quaternion.Euler(0, d.yaw, 0), Mathf.Min(w * .6f, 15), rnd.Next(4) == 0 ? 2 : 1));
             if (m == "gas") { if (rnd.Next(2) == 0) lots.Add(d.P(q + w - 3, edge + 3.5f) + Vector3.up * (d.yaw + 490)); return; }
             // painted stalls, nose in
@@ -241,7 +242,7 @@ namespace JoesTowing
         }
         void Park(float x0, float z0, float x1, float z1)
         {
-            float cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; var mb = Paint(cx, cz); mb.Rect(x0 - 3, z0 - 3, x1 + 3, z1 + 3, .012f, Lawns[0]); mb.Rect(cx - 1.3f, z0 - 3, cx + 1.3f, z1 + 3, .03f, Mt.Walk); mb.Rect(x0 - 3, cz - 1.3f, x1 + 3, cz + 1.3f, .034f, Mt.Walk); Hubcap(cx + 6, cz + 6);
+            float cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; parks.Add(new Vector3(cx, 0, cz)); var mb = Paint(cx, cz); mb.Rect(x0 - 3, z0 - 3, x1 + 3, z1 + 3, .012f, Lawns[0]); mb.Rect(cx - 1.3f, z0 - 3, cx + 1.3f, z1 + 3, .03f, Mt.Walk); mb.Rect(x0 - 3, cz - 1.3f, x1 + 3, cz + 1.3f, .034f, Mt.Walk); Hubcap(cx + 6, cz + 6);
             void Item(string m, float x, float z, float yaw, float r) { if (Free(x - r, z - r, x + r, z + r)) { Put(m, new Vector3(x, .02f, z), yaw); Reserve(new Vector3(x, 0, z), r, r); } } Item("swingset", cx + 18, cz + 16, 30, 2.5f); Item("swingset", cx + 24, cz + 12, 30, 2.5f); Item("flagpole", cx - 4, cz - 4, 90, .6f); Item("hoop", cx - 26, cz + 22, 180, .8f); Lot(cx - 34, cz + 10, cx - 18, cz + 21, Mt.Concrete, y: .04f); Take(cx - 34, cz + 10, cx - 18, cz + 21); for (int i = 0; i < 5; i++) { Item("picnic", cx + 14 + i * 6.5f, cz - 16 - (i % 2) * 5, i * 23, 1.4f); Item("grill", cx + 16.6f + i * 6.5f, cz - 14 - (i % 2) * 5, 0, .4f); } for (int i = 0; i < 6; i++) Item("flowers", cx + (i % 2 == 0 ? 3 : -3), cz + (i - 2.5f) * 13, 90, .8f);
             spots.Add((new Vector3(cx + 17, .02f, cz - 13.4f), 200, Pose.Carry)); spots.Add((new Vector3(cx + 23, .02f, cz - 19), 80, Pose.Cheer)); spots.Add((new Vector3(cx - 26, .04f, cz + 17), 0, Pose.Cheer)); spots.Add((new Vector3(cx + 4, .02f, cz + 9), 40, Pose.Wave)); spots.Add((new Vector3(cx - 24, .04f, cz + 13), 30, Pose.Hips));
             for (int i = 0; i < 46; i++) { float x = rnd.R(x0 - 2, x1 + 2), z = rnd.R(z0 - 2, z1 + 2); if (Mathf.Abs(x - cx) < 4 || Mathf.Abs(z - cz) < 4) continue; TryPut(U.Pick(new[] { "tree1", "tree3", "tree6", "tree5", "tree4", "shrub" }, rnd), x, z, rnd.Next(360), -1.2f); }

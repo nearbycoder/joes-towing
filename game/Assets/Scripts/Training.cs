@@ -132,7 +132,7 @@ namespace JoesTowing
     /// The little list of keys that fit what Joe is doing right now, and how-to cards the first time something new turns up.
     public static class Hints
     {
-        static RectTransform box; static string shown; static readonly List<(Image, Text, string)> caps = new(); static float t;
+        static RectTransform box; static string shown; static readonly List<(Image, Text, string)> caps = new(); static float ask, t;
         public static bool On => Save.D.keys == 1 || Save.D.keys < 0 && Save.D.jobs < 8;
         static string What()
         {
@@ -148,7 +148,7 @@ namespace JoesTowing
         }
         public static void Update()
         {
-            string w = What(); if (w != shown || !box) { shown = w; if (box) UnityEngine.Object.Destroy(box.gameObject); caps.Clear(); box = Ui.Box(Hud.Panel, "keys").At(0, 0, Application.isMobilePlatform ? 44 : 26, 288, 300, 300); if (w.Length > 0) Ui.Img(box, new Color(.05f, .07f, .1f, .55f), Ui.Round).rectTransform.At(0, 0, -10, -8, 236, (w.Split('\n').Length - 1) * 31 + 22); var l = w.Split('\n'); float y = -300 + (l.Length - 1) * 31; foreach (var r in l) { int i = r.IndexOf('\t'); if (i < 1) continue; float x = Coach.Caps(box, r.Substring(0, i), 0, y, 25, caps); Ui.Txt(box, r.Substring(i + 1), 18, Ui.Cream, Lib.bold, TextAnchor.MiddleLeft, true).rectTransform.At(0, 1, x, y, 220, 25); y -= 31; } }
+            if ((ask -= Time.unscaledDeltaTime) < 0 || !box) { ask = .12f; string w = What(); if (w != shown || !box) { shown = w; if (box) UnityEngine.Object.Destroy(box.gameObject); caps.Clear(); box = Ui.Box(Hud.Panel, "keys").At(0, 0, Application.isMobilePlatform ? 44 : 26, 288, 300, 300); if (w.Length > 0) Ui.Img(box, new Color(.05f, .07f, .1f, .55f), Ui.Round).rectTransform.At(0, 0, -10, -8, 236, (w.Split('\n').Length - 1) * 31 + 22); var l = w.Split('\n'); float y = -300 + (l.Length - 1) * 31; foreach (var r in l) { int i = r.IndexOf('\t'); if (i < 1) continue; float x = Coach.Caps(box, r.Substring(0, i), 0, y, 25, caps); Ui.Txt(box, r.Substring(i + 1), 18, Ui.Cream, Lib.bold, TextAnchor.MiddleLeft, true).rectTransform.At(0, 1, x, y, 220, 25); y -= 31; } } }
             Coach.Light(caps); if ((t -= Time.deltaTime) < 0) { t = 1; Cards(); }
         }
         /// Something new just happened: explain it once.

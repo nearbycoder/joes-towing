@@ -15,7 +15,7 @@ Shader "Joe/TowSky"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "TowGrade.hlsl"
             TEXTURE2D(_TowCloud); SAMPLER(sampler_TowCloud);   // five octaves of noise, drawn once by blender/make_lite.py
-            half3 _SkyTop, _SkyHor, _SkyGround, _SunCol; float3 _SunDir, _BowDir; half _Clouds, _Stars, _Flash, _Bow;
+            half3 _SkyTop, _SkyHor, _SkyGround, _SunCol; float4 _SunDir; float3 _BowDir; half _Clouds, _Stars, _Flash, _Bow;
             struct A { float4 p : POSITION; }; struct V { float4 cs : SV_POSITION; float3 d : TEXCOORD0; };
             V vert(A i) { V o; o.cs = TransformObjectToHClip(i.p.xyz); o.d = i.p.xyz; return o; }
             float h(float2 p) { float3 q = frac(p.xyx*float3(.1031,.1030,.0973)); q += dot(q, q.yzx+33.33); return frac((q.x+q.y)*q.z); }
@@ -23,8 +23,8 @@ Shader "Joe/TowSky"
             half4 frag(V i) : SV_Target
             {
                 float3 d = normalize(i.d); float y = d.y; half3 c = lerp(_SkyHor, _SkyTop, pow(saturate(y), .48)); c = lerp(c, _SkyGround, saturate(-y*7));
-                float sd = saturate(dot(d, _SunDir)); c += _SunCol*(pow(sd, 900)*9+pow(sd, 60)*.35+pow(sd, 6)*.16)*step(-.05, y)*(1-_Clouds*.85);
-                if (_Stars > .3 && sd > .999) { half2 m = half2(dot(d, normalize(cross(_SunDir, float3(0,1,0)))), d.y-_SunDir.y)*34; c = lerp(c, half3(1.5,1.45,1.3)*(.62+.38*smoothstep(.35, .65, fbm(m*5+3))), smoothstep(.99955, .99962, sd)*(1-_Clouds)); }
+                float sd = saturate(dot(d, _SunDir.xyz)); c += _SunCol*(pow(sd, 900)*lerp(2.5, 9, saturate(_SunDir.y*2.5))+pow(sd, 60)*.35+pow(sd, 6)*.16)*step(-.05, y)*(1-_Clouds*.85);
+                if (_SunDir.w > .5 && _Stars > .3 && sd > .999) { half2 m = half2(dot(d, normalize(cross(_SunDir.xyz, float3(0,1,0)))), d.y-_SunDir.y)*34; c = lerp(c, half3(1.5,1.45,1.3)*(.62+.38*smoothstep(.35, .65, fbm(m*5+3))), smoothstep(.99955, .99962, sd)*(1-_Clouds)); }
                 if (_Bow > .01 && y > 0) { float a = (acos(clamp(dot(d, _BowDir), -1, 1))-.695)/.040; if (a > -.6 && a < 1.6) { half3 b = saturate(1-abs(a-half3(.92,.55,.16))*2.4); c += b*b*(3-2*b)*_Bow*(_SkyHor*.45+.05)*saturate(y*5); } }
                 if (y > .012)
                 {

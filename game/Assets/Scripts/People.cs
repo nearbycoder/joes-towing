@@ -14,7 +14,8 @@ namespace JoesTowing
             ["joe"] = ("Joe", .78f, "#ff5a4d"), ["darlene"] = ("Darlene (Dispatch)", 1.18f, "#ff8ac4"), ["tater"] = ("Tater", 1.32f, "#ff9d3d"), ["rhonda"] = ("Rhonda", .95f, "#c79bff"), ["dub"] = ("Uncle Dub", .70f, "#9fc36a"), ["chad"] = ("Chad Vanderhook, P.E.T.S.", 1.05f, "#5cd0ff"), ["pickle"] = ("Trooper Pickle", .84f, "#d9b36a"), ["gary"] = ("Gary", 1.12f, "#d8c49a"),
             ["cowboy"] = ("Cowboy", .74f, "#e0a45c"), ["lady"] = ("Lady", 1.36f, "#ff9ae0"), ["suit"] = ("Business Guy", 1.0f, "#9fb8d8"), ["kid"] = ("Kid", 1.50f, "#8fe36a"), ["dog"] = ("Biscuit", 1.7f, "#e8c88a"), ["cow"] = ("Cow", .5f, "#ffffff"), ["goose"] = ("Goose", 1.9f, "#cfd8c8"), ["radio"] = ("Radio", 1f, "#ffd23d"), ["you"] = ("Narrator", .9f, "#ffffff"), ["santa"] = ("S. Nicholas", .62f, "#ff4b4b"),
         };
-        public static string Name(string id) => All.TryGetValue(id, out var c) ? c.name : id;
+        /// Somebody who would rather not say.
+        public static string nick; public static string Name(string id) => id == "cowboy" && nick != null ? nick : All.TryGetValue(id, out var c) ? c.name : id;
     }
 
     /// A procedurally animated human (or Tater).
@@ -43,7 +44,7 @@ namespace JoesTowing
 
         void Update()
         {
-            float dt = Time.deltaTime; if (dt <= 0) return; lod.apart = ragdoll || pose != Pose.Stand; if (ragdoll) { Tumble(dt); return; }
+            float dt = Time.deltaTime; if (dt <= 0) return; if (ride) { bool see = !ride.Whole; if (model.gameObject.activeSelf != see) Show(see); if (!see) return; } /* the windows are painted on from this far away */ lod.apart = ragdoll || pose != Pose.Stand; if (ragdoll) { Tumble(dt); return; }
             if (goal is Vector3 g) { var d = (g - transform.position).Flat(); if (d.magnitude < .35f) { goal = null; speed = 0; var a = onArrive; onArrive = null; a?.Invoke(); } else { speed = goalSpeed; Face(g); var p = transform.position + d.normalized * Mathf.Min(speed * dt, d.magnitude); p.y = Floor(p); transform.position = p; } } else if (!scripted) speed = 0;
             if (!lod.Whole) Animate(dt); talkT -= dt;
         }
@@ -54,7 +55,7 @@ namespace JoesTowing
             sitU = -86; sitL = 78; sitF = 0; if (!j.TryGetValue("legU_L", out var u) || !j.TryGetValue("legL_L", out var k) || !j.TryGetValue("foot_L", out var f)) return; float sc = Mathf.Max(.01f, transform.lossyScale.y), up = Vector3.Distance(u.t.position, k.t.position) / sc, low = Vector3.Distance(k.t.position, f.t.position) / sc, hip = (u.t.position.y - transform.position.y) / sc - .86f, sole = .13f; room += hip; if (room > up * .07f + low + sole) return;
             for (float a = 2; a <= 42; a += 2) { float c = (room + up * Mathf.Sin(a * Mathf.Deg2Rad) - sole) / low; if (c < .42f && a < 42) continue; float phi = Mathf.Acos(Mathf.Clamp(c, .05f, .99f)) * Mathf.Rad2Deg; sitU = -(90 + a); sitL = 90 + a - phi; sitF = phi - 22; return; }
         }
-        public Transform wheel; public float turned; public void Show(bool on) => model.gameObject.SetActive(on);
+        public Lod ride; public Transform wheel; public float turned; public void Show(bool on) => model.gameObject.SetActive(on);
         /// Put a hand on something, elbow down and out.
         void Reach(string n, Transform hand, Vector3 to)
         {
