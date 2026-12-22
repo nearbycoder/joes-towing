@@ -37,6 +37,7 @@ Shader "Joe/TowWorld"
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #pragma shader_feature_local_fragment _GLASS
+            #pragma multi_compile_fragment _ _TOW_LITE
             #include "TowCommon.hlsl"
 
             Varyings vert(Attributes v)
@@ -86,21 +87,25 @@ Shader "Joe/TowWorld"
                     half k = (surf == 1) ? 0 : 1; half fade = saturate(1.15-dist/260);
                     albedo *= lerp(1, d.b*2, k*lerp(.45, 1, fade)); smooth = saturate(smooth+(d.a-.5)*1.2*k);
                     half2 nxy = (d.xy*2-1)*BUMP[surf]*fade*(surf == 4 || surf == 3 ? 1-.75*_TowWet : 1); half3 nn = normalize(No+(T*nxy.x+B*nxy.y)*.9); N = normalize(TransformObjectToWorldNormal(nn));
+                    #if !_TOW_LITE
                     if (surf == 5 || surf == 13)
                     {   // break up tiling on big ground areas
                         half m1 = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, i.positionWS.xz/61, 3).b, m2 = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, i.positionWS.zx/173, 13).b;
                         albedo *= lerp(.55, 1.25, m1); albedo = lerp(albedo, albedo*half3(1.30,1.02,.66), saturate((m2-.42)*2.4));
                     }
+                    #endif
                     if (surf == 11)
                     {   // ragged leafy edges, lighter tops, every tree its own green
                         half3 V = GetWorldSpaceNormalizeViewDir(i.positionWS); half n1 = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, uv/1.35, 11).b; half e = saturate(dot(normalize(i.normalWS), V)); float2 ls = 0; if (code == 15) { ls = LeafSpray(i.data.xy, dist); clip(ls.x); smooth = .34; metal = 0; albedo *= lerp(.72, 1.25, ls.y); } else if (dist < 170) clip(e-(1.05-n1*1.15)*.62*saturate(1.3-dist/170));
                         float3 od = i.positionWS-i.origin; half3 cn = normalize(half3(od.x*.36, 1.25, od.z*.36)); N = normalize(lerp(N, cn, code == 15 ? .82 : .5)); half wrap = code == 15 ? .62+.12*ls.y : saturate(i.normalWS.y*.35+.25); float h1 = Hash21(floor(i.origin.xz)), h2 = Hash21(floor(i.origin.zx)+3); albedo *= lerp(.42, 1.30, wrap)*lerp(.75, 1.25, h1)*lerp(half3(1,1,1), half3(1.28,1.02,.62), h2*h2); emis += albedo*_MainLightColor.rgb*pow(saturate(dot(-V, _MainLightPosition.xyz)), 3)*.22;
                     }
+                    #if !_TOW_LITE
                     if ((surf == 2 || surf == 3 || surf == 6 || surf == 8 || surf == 9) && abs(No.y) < .4)
                     {   // grime: splash-back at the bottom, streaks from the top
                         half gn = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, float2(uv.x*.21, uv.y*.035), 13).b; half g2 = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, uv*.09, 3).b;
                         albedo *= 1-.34*smoothstep(1.5, 0, P.y+(g2-.5)*1.6)*fade; albedo *= lerp(1, .72+.5*gn, .7*fade); albedo *= lerp(1, half3(.86,.80,.72), saturate((g2-.5)*2));
                     }
+                    #endif
                 }
 
                 // ---- light codes
@@ -132,7 +137,7 @@ Shader "Joe/TowWorld"
                 }
                 if (_TowSnow > .01 && surf != 10)
                 {
-                    half n = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, i.positionWS.xz/9, 13).b; half amt = surf == 4 ? .42 : 1; half s = smoothstep(.35, .75, i.normalWS.y+(n-.5)*.7)*_TowSnow*amt*(code == 0 || code >= 20 ? 1 : .2);
+                    half n = SAMPLE_TEXTURE2D_ARRAY(_TowDetail, sampler_TowDetail, i.positionWS.xz/9, 13).b; half amt = surf == 4 ? .42 : 1; half s = smoothstep(.35, .75, i.normalWS.y+(n-.5)*.7)*_TowSnow*amt*(code == 0 || code >= 20 ? 1 : .2)*(_InstTint < -.5 ? .1 : 1); /* -1: somebody, who shakes it off */
                     if (surf == 4) s *= smoothstep(.40, .62, n); albedo = lerp(albedo, half3(.86,.89,.94), s); smooth = lerp(smooth, .28, s); metal *= 1-s; N = normalize(lerp(N, i.normalWS, s*.6));
                 }
                 albedo = lerp(albedo, albedo*half3(.55,.42,.32), _LightsB.z*saturate(1.1-P.y*.6)*.8);
@@ -140,7 +145,17 @@ Shader "Joe/TowWorld"
                 SurfaceData sd = (SurfaceData)0; sd.albedo = saturate(albedo); sd.metallic = metal; sd.smoothness = smooth; sd.occlusion = 1; sd.emission = emis; sd.alpha = 1;
                 InputData id = (InputData)0; id.positionWS = i.positionWS; id.positionCS = i.positionCS; id.normalWS = N; id.viewDirectionWS = GetWorldSpaceNormalizeViewDir(i.positionWS);
                 id.shadowCoord = TransformWorldToShadowCoord(i.positionWS); half fog = ComputeFogFactor(TransformWorldToHClip(i.positionWS).z); id.fogCoord = fog; id.bakedGI = SampleSH(N); id.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.positionCS); id.shadowMask = 1;
-                half4 c = UniversalFragmentPBR(id, sd);
+                #if _TOW_LITE
+                    // sun, sky and a highlight: the budget version of light
+                    Light L = GetMainLight(id.shadowCoord); half nl = saturate(dot(N, L.direction)); half3 Hv = SafeNormalize(L.direction+id.viewDirectionWS); half pw = exp2(1+smooth*9); half spec = pow(saturate(dot(N, Hv)), pw)*(pw+4)*.06; half3 f0 = lerp(half3(.04,.04,.04), sd.albedo, metal);
+                    half3 dc = sd.albedo*(1-metal*.75); half3 R = reflect(-id.viewDirectionWS, N); half fre = pow(1-saturate(dot(N, id.viewDirectionWS)), 4); half3 env = SampleSH(R)*(f0+fre*smooth*.5)*smooth*lerp(.38, 1.35, smoothstep(-.12, .22, R.y+(N.x+N.z)*.06));
+                    half4 c = half4(dc*(id.bakedGI+L.color*L.shadowAttenuation*nl)+f0*spec*L.color*L.shadowAttenuation*nl+env+emis, 1);
+                    #if defined(_ADDITIONAL_LIGHTS) && !_CLUSTER_LIGHT_LOOP
+                        uint cnt = GetAdditionalLightsCount(); for (uint li = 0u; li < cnt; li++) { Light l2 = GetAdditionalLight(li, i.positionWS); c.rgb += dc*l2.color*(l2.distanceAttenuation*saturate(dot(N, l2.direction))); }
+                    #endif
+                #else
+                    half4 c = UniversalFragmentPBR(id, sd);
+                #endif
                 #if _GLASS
                     half fr = pow(1-saturate(dot(N, id.viewDirectionWS)), 3); c.a = saturate(_Alpha+fr*.75);
                 #else

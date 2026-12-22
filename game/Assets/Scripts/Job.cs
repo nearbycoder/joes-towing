@@ -83,13 +83,13 @@ namespace JoesTowing
             phase = "talk"; objective = obj; bool go = false; p.onTalk = () => go = true; p.look = P.body.head; marker = p.transform.position; markerR = 0; p.pose = Pose.Wave; while (!go) { hint = P.inCar ? $"Park it, then press {In.Key(Act.Enter)} to get out" : $"Walk up and press {In.Key(Act.Use)}"; yield return null; } p.pose = Pose.Stand; p.onTalk = null; marker = null; hint = ""; yield return Game.I.Scene(p, script);
         }
         /// Explains the next thing to do with whatever rig Joe is in.
-        string Hint(Vehicle v)
+        public string Hint(Vehicle v)
         {
             if (!T) return ""; var d = T.def; float dist = U.FlatDist(T.transform.position, v.Pos); string pre = ""; if (dist > 28) return "Bring the truck to the vehicle"; bool on = T.lines.Exists(l => l.load == v); if (T.Has(v)) return "";
             if (!v.Upright) return Pull(v, "It has to be on its wheels first. ");
             if (d.rig == Rig.Lift)
             {
-                if (T.load == v) return ""; var n = T.Near(out bool f, out var dl, 12); if (n == v && P.InTruck) { if (T.CanHook(out _, out _)) return $"Press {In.Key(Act.Use)} to hook it"; float back = Mathf.Max(0, -dl.z); string side = Mathf.Abs(dl.x) < .5f ? "lined up" : Mathf.Abs(dl.x).ToString("0.0") + " m too far " + (dl.x > 0 ? "left" : "right"); return $"Back up {back:0.0} m   ·   {side}"; }
+                if (T.load == v) return ""; var n = T.Near(out bool f, out var dl, 12); if (n == v && P.InTruck) { if (T.CanHook(out _, out _)) return $"Press {In.Key(Act.Use)} to hook it"; float back = Mathf.Max(0, -dl.z), lim = .85f + d.cls * .08f; if (back < 1.2f && Mathf.Abs(dl.x) > lim) return "Crooked. Pull forward a truck length and try again"; string side = Mathf.Abs(dl.x) < .5f ? "lined up" : dl.x > 0 ? "steer right ▶" : "◀ steer left"; return $"Back up {(Save.D.mph ? back * 3.28f : back):0} {(Save.D.mph ? "ft" : "m")}   ·   {side}"; }
                 return P.InTruck ? "Swing around and back up to its front or rear bumper" : pre + "Get in the truck and back up to it";
             }
             if (d.rig == Rig.Deck)
@@ -156,11 +156,11 @@ namespace JoesTowing
         public void Fill(bool fresh = false) { if (fresh) offers.Clear(); offers.RemoveAll(j => j.story); int want = 4 + (Save.Yard("cb") ? 2 : 0); for (int guard = 0; offers.Count < want && guard < 60; guard++) { var j = Jobs.Make(); if (j == null || offers.Exists(o => o.title == j.title || o.id == j.id && o.need == j.need && guard < 40)) continue; offers.Add(j); } var s = Story.Next(); if (s != null) offers.Insert(0, s); }
         public void Accept(Job j)
         {
-            if (Busy) return; offers.Remove(j); ringing = null; cur = j; j.started = Time.time; TowTruck.Cur.maxG = 0; if (TowTruck.Cur.Hauling && TowTruck.Cur.load) TowTruck.Cur.Unhook(); co = StartCoroutine(Go(j)); Au.Play("success", .5f); Hud.Banner(j.title, j.story ? "STORY CALL" : "NEW CALL"); Save.Write();
+            if (Busy) return; offers.Remove(j); ringing = null; cur = j; j.started = Time.time; TowTruck.Cur.maxG = 0; if (TowTruck.Cur.Hauling && TowTruck.Cur.load) TowTruck.Cur.Unhook(); co = StartCoroutine(Go(j)); Au.Play("success", .5f); if (j.id == "training") Hud.Banner(j.title, "LEARN THE ROPES. AND THE CABLES."); else Hud.Banner(j.title, j.story ? "STORY CALL" : "NEW CALL"); Save.Write();
         }
         IEnumerator Go(Job j)
         {
-            if (!string.IsNullOrEmpty(j.call)) Talk.Say(j.call); var inner = Safe(j.run(j), j); while (inner.MoveNext()) { if (j.done) break; yield return inner.Current; } if (!j.failed) j.done = true; if (j.failed) Failed(j); else yield return Finish(j);
+            if (!string.IsNullOrEmpty(j.call)) Talk.Say(j.call); var inner = Safe(j.run(j), j); while (inner.MoveNext()) { if (j.done) break; yield return inner.Current; } if (!j.failed) j.done = true; if (j.id == "training") School(j, !j.failed); else if (j.failed) Failed(j); else yield return Finish(j);
         }
         /// Flattens nested coroutines so a failure can interrupt them, and an exception never strands the player.
         static IEnumerator Safe(IEnumerator e, Job j) { var st = new Stack<IEnumerator>(); st.Push(e); while (st.Count > 0) { if (j.done) yield break; bool more; object c = null; try { more = st.Peek().MoveNext(); if (more) c = st.Peek().Current; } catch (Exception x) { Debug.LogException(x); j.Fail("Darlene lost the paperwork. (That one's a bug. Sorry.)"); yield break; } if (!more) { st.Pop(); continue; } if (c is IEnumerator n) { st.Push(n); continue; } yield return c; } }
@@ -171,7 +171,8 @@ namespace JoesTowing
             if (ringing != null) { ringing_ -= dt; Hud.Ring = ringing; if (In.Down(Act.Yes) || In.Down(Act.Phone) && false) { } if (ringing_ < 0) { ringing = null; Hud.Ring = null; } } else Hud.Ring = null; if ((refreshT -= dt) < 0) { refreshT = 150; if (offers.Count > 2) offers.RemoveAt(offers.Count - 1); Fill(); }
         }
         public void Ring(float t) => ringT = t;
-        public void Cancel(string why = "Job dropped. Darlene sighed so hard the lights dimmed.") { if (cur == null) return; cur.Fail(why); if (co != null) StopCoroutine(co); Talk.Hush(); Failed(cur); }
+        public void Cancel(string why = "Job dropped. Darlene sighed so hard the lights dimmed.") { if (cur == null) return; cur.Fail(why); if (co != null) StopCoroutine(co); Talk.Hush(); if (cur.id == "training") School(cur, false); else Failed(cur); }
+        void School(Job j, bool finished) { cur = null; Game.I.EndScene(); foreach (var c in j.cars) if (c) Fx.Dust(c.Pos, 14, 1.8f); j.Clean(); Training.After(finished); }
         void Failed(Job j) { cur = null; Game.I.EndScene(); Au.Play("fail"); Hud.Banner("Job lost", j.failWhy ?? ""); j.Clean(); if (j.story) Fill(); ringT = 20; Player.I.locked = false; Game.I.Failed(j); }
         IEnumerator Finish(Job j)
         {

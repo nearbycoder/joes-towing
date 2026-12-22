@@ -33,7 +33,7 @@ namespace JoesTowing
     /// One winch cable.
     public class Line
     {
-        public Transform src; public Vehicle load; public Vector3 lp; public Transform held; public float len, tension, max, over, stall; public LineRenderer vis; public bool Attached => load; public Vector3 End => load ? load.transform.TransformPoint(lp) : held ? held.position : src.position; public string point;
+        public Transform src; public Vehicle load; public Vector3 lp; public Transform held; public float len, tension, max, over, stall, turn, side; public bool tight; public LineRenderer vis; public bool Attached => load; public Vector3 End => load ? load.transform.TransformPoint(lp) : held ? held.position : src.position; public string point;
         public float Dist => Vector3.Distance(src.position, End);
     }
 
@@ -74,7 +74,7 @@ namespace JoesTowing
         public Vehicle Near(out bool front, out Vector3 delta, float range = 9)
         {
             front = true; delta = Vector3.zero; if (def.rig != Rig.Lift || load) return null; Vehicle best = null; float bd = range; var hp = HitchPos;
-            foreach (var o in Vehicle.all) { if (o == v || o.kinematicAI || !o.Upright || o.transform.parent || o.GetComponent<TowTruck>()) continue; for (int i = 0; i < 2; i++) { var h = i == 0 ? o.hookF : o.hookR; if (!h) continue; var d = transform.InverseTransformVector(h.position - hp); if (d.z > 1.4f) continue; float m = new Vector2(d.x, d.z).magnitude; if (m < bd && Mathf.Abs(d.y) < 1.6f) { bd = m; best = o; front = i == 0; delta = d; } } }
+            foreach (var o in Vehicle.all) { if (o == v || o.kinematicAI || !o.Upright || o.transform.parent || o.GetComponent<TowTruck>()) continue; for (int i = 0; i < 2; i++) { var h = i == 0 ? o.hookF : o.hookR; if (!h) continue; var d = transform.InverseTransformVector(h.position - hp); if (d.z > 1.4f) continue; float m = new Vector2(d.x, d.z).magnitude; if (m < bd && Mathf.Abs(d.y) < 1.7f + def.cls * .3f) { bd = m; best = o; front = i == 0; delta = d; } } }
             return best;
         }
         public bool CanHook(out Vehicle o, out bool front) { o = Near(out front, out var d, 1.5f + def.cls * .12f); return o && Mathf.Abs(d.x) < .9f + def.cls * .08f && Mathf.Abs(v.speed) < 1.2f; }
@@ -101,6 +101,7 @@ namespace JoesTowing
         }
         void Solid() { ghosted.RemoveWhere(o => { if (!o) return true; if (o.frozen || lines.Exists(l => l.load == o) || U.FlatDist(o.Pos, trailer ? trailer.Pos : v.Pos) < 11) return false; foreach (var a in o.GetComponentsInChildren<Collider>()) foreach (var b in (trailer ? trailer.transform : transform).GetComponentsInChildren<Collider>()) Physics.IgnoreCollision(a, b, false); return true; }); }
         public void Detach(Line l) { if (l.load && !lines.Exists(x => x != l && x.load == l.load) && load != l.load && !strapped.Contains(l.load)) l.load.handbrake = true; l.load = null; l.held = null; l.tension = 0; Au.At("latch", l.src.position, .7f); }
+        public string State => $"legs {legs} deck {deckS:0.0}/{deckT:0.0} strapped {strapped.Count} rolling {(bool)rolling} lines " + string.Join(";", lines.ConvertAll(l => l.Attached ? $"{l.load.def.id} dist {l.Dist:0.0} len {l.len:0.0} ten {l.tension:0} turn {l.turn:0.0} tight {l.tight} up {l.load.transform.up.y:0.0}" : "-"));
         public Line Held => lines.Find(l => l.held);
         public void Winch(float dir, float dt)
         {
@@ -154,6 +155,24 @@ namespace JoesTowing
             if (ramps) { var r = rest[ramps]; Place(ramps, r.p, Quaternion.Euler(Mathf.Lerp(-16.5f, 96, U.Smooth(0, 1, ramp)), 0, 0) * r.q, trailer.transform); }
         }
         float legK; static Player P_ => Player.I;
+        /// Freezing a body's rotation throws its inertia away for good, so it has to be handed back or the truck never steers again.
+        bool bolted;
+        void Bolt(bool on) { if (on == bolted) return; bolted = on; v.rb.constraints = on ? RigidbodyConstraints.FreezeAll : RigidbodyConstraints.None; if (!on) { v.rb.inertiaTensor = v.inertia; v.rb.inertiaTensorRotation = Quaternion.identity; v.rb.WakeUp(); } }
+        /// A cable turns things: a car on its wheels swings its hooked end round to face the pull, and one that is not gets rolled back onto them.
+        void Swing(Line l, Vector3 d, float dt)
+        {
+            var o = l.load; bool pulling = winT > 0 && l.Dist < l.len + .4f || l.tension > 500; l.turn = Mathf.MoveTowards(l.turn, pulling ? 1 : 0, dt * (pulling ? .45f : 1.5f)); if (l.turn <= 0) { return; }
+            float up = o.transform.up.y; if (o.Upright)
+            {
+                if (Mathf.Abs(l.lp.z) < o.half.z * .5f || o.rb.IsSleeping() || o.def.id == "driller") return; var f = (o.transform.forward * Mathf.Sign(l.lp.z)).Flat(); float e = Vector3.SignedAngle(f, -d.Flat(), Vector3.up); if (Mathf.Abs(e) > 172 && Mathf.Abs(o.rb.angularVelocity.y) < .1f) e = 172;
+                o.slide = Mathf.Max(o.slide, l.turn * Mathf.InverseLerp(4, 25, Mathf.Abs(e))); float want = Mathf.Clamp(e * .03f, -.75f, .75f) * l.turn; if (Mathf.Abs(e) > 3) o.rb.AddTorque(Vector3.up * Mathf.Clamp((want - o.rb.angularVelocity.y) * 5, -4, 4), ForceMode.Acceleration); return;
+            }
+            // keep it off our own bumper while it comes over
+            var rel = transform.InverseTransformPoint(o.Pos); float room = v.Rear - rel.z - o.half.y - Mathf.Abs(Vector3.Dot(o.transform.forward, transform.forward)) * o.half.z * .8f; if (Mathf.Abs(rel.x) < 3.5f && rel.z < v.Rear && room is < 1.4f and > -3 && o.rb.linearVelocity.magnitude < 3) { o.rb.AddForce(-transform.forward * (Mathf.Clamp(1.4f - room, 0, 1.5f) * 9 * l.turn), ForceMode.Acceleration); l.tight = true; }
+            // roll it about its own length, top toward the truck, harder the longer you lean on it
+            var fw = o.transform.forward; var ax = Vector3.Cross(o.transform.up, Vector3.up); if (up < -.75f) { var toward = Vector3.Cross(o.transform.up, -d.Flat().normalized); ax = Vector3.Dot(toward, fw) < 0 ? -fw : fw; if (l.side == 0) l.side = Mathf.Sign(Vector3.Dot(ax, fw)); ax = fw * l.side; } else { l.side = 0; ax = ax.normalized; }
+            float w = Vector3.Dot(o.rb.angularVelocity, ax), goal = Mathf.Lerp(1.5f, .8f, Mathf.InverseLerp(.2f, .72f, up)) * l.turn; float need = Mathf.Clamp((goal - w) * 9, -6, 14) * l.turn; o.rb.AddTorque(ax * need, ForceMode.Acceleration); if (o.rb.linearVelocity.y < 1.0f && Physics.Raycast(o.Pos, Vector3.down, o.half.magnitude * .8f + .4f, Lay.GroundMask, QueryTriggerInteraction.Ignore)) o.rb.AddForce(Vector3.up * 9.81f * .62f * l.turn, ForceMode.Acceleration);
+        }
         void FixedUpdate()
         {
             float dt = Time.fixedDeltaTime; Pose();
@@ -168,17 +187,17 @@ namespace JoesTowing
                 l.load.Grit(!l.load.Upright); Vector3 S = l.src.position, P = l.End; var d = P - S; float m = d.magnitude; if (m < .01f) continue; d /= m; if (deck && L0(l.load) is var dq && dq.z > -9.5f && Mathf.Abs(dq.x) < 2.2f && l.load.Upright)
                 {   // the last few metres: rails keep it straight, and the rollers at the headboard keep it flat
                     var o = l.load; var f = o.transform.forward; if (Vector3.Dot(f, deck.forward) < 0) f = -f; float e = Vector3.SignedAngle(f.Flat(), transform.forward.Flat(), Vector3.up); if (Mathf.Abs(e) < 60) o.rb.AddTorque(Vector3.up * (e * .10f - o.rb.angularVelocity.y * 1.6f), ForceMode.Acceleration); o.rb.AddForce(-transform.right * (dq.x * 3.5f + Vector3.Dot(o.rb.linearVelocity, transform.right) * 2.5f), ForceMode.Acceleration); if (dq.z > -7.5f) d = -Vector3.Slerp(-d, transform.rotation * Quaternion.Euler(-16.6f * U.Smooth(0, 1, deckT), 0, 0) * Vector3.forward, .85f).normalized;
-                } float max = l.max * pullMul; float T = 0; if (m > l.len) { float k = max / .30f; float c = Mathf.Min(max * .30f, l.load.def.mass * 5); float rv = Vector3.Dot(l.load.rb.GetPointVelocity(P) - v.rb.GetPointVelocity(S), d); T = Mathf.Clamp(k * (m - l.len) + c * rv, 0, max * 1.35f); }
+                } float max = l.max * pullMul; float T = 0; if (m > l.len) { float k = Mathf.Min(max / .30f, l.load.def.mass * 200); /* a stiffer cable than this flings a motorcycle about */ float c = Mathf.Min(max * .30f, l.load.def.mass * 5); float rv = Vector3.Dot(l.load.rb.GetPointVelocity(P) - v.rb.GetPointVelocity(S), d); T = Mathf.Clamp(k * (m - l.len) + c * rv, 0, max * 1.35f); }
                 // Stuck on a lip or in the mud? Keep pulling and it lets go; on its side, it finds its feet.
                 var L = l.load; l.stall = T > Mathf.Min(max * .55f, L.def.mass * 3) && L.rb.linearVelocity.magnitude < .35f ? Mathf.Min(1, l.stall + dt * .4f) : Mathf.Max(0, l.stall - dt * .5f); if (l.stall > .3f) { float k = l.stall - .3f; L.rb.AddForce((Vector3.up * .55f - d.Flat().normalized * .6f) * L.def.mass * 9.81f * k); if (!L.Upright) { var ax = Vector3.Cross(L.transform.up, Vector3.up); if (ax.sqrMagnitude > .01f) L.rb.AddTorque(ax.normalized * L.def.mass * 9.81f * L.half.y * 1.3f * k); } }
                 if (def.crane && l.point != null && l.point.StartsWith("lifting") && T > 0) L.rb.AddTorque(Vector3.Cross(L.transform.up, Vector3.up) * 7 - L.rb.angularVelocity * .9f, ForceMode.Acceleration);
-                l.tension = T; if (T <= 0) continue; l.load.rb.AddForceAtPosition(-d * T, P); var S2 = S; S2.y = Mathf.Lerp(transform.position.y + .4f, S.y, legs ? 1 : .25f); v.rb.AddForceAtPosition(d * T, S2);
+                l.tension = T; if (!(def.crane && l.point != null && l.point.StartsWith("lifting"))) { l.tight = false; Swing(l, d, dt); if (l.tight) l.tension = T *= .12f; } if (T <= 0) continue; l.load.rb.AddForceAtPosition(-d * T, P); var S2 = S; S2.y = Mathf.Lerp(transform.position.y + .4f, S.y, legs ? 1 : .25f); v.rb.AddForceAtPosition(d * T, S2);
                 l.over = T > max * 1.28f ? l.over + dt : 0; if (l.over > 2.4f) { l.over = 0; Au.At("snap", P); Fx.Sparks(P, 14); Detach(l); oops?.Invoke("snap"); }
             }
             // a car rolling off the bed: gently, and it stops when it gets to the bottom
             if (rolling) { if (Has(rolling) || U.FlatDist(rolling.Pos, v.Pos) > 25) rolling = null; else if (OnDeck(out bool on) != rolling || !on) { if ((rollT += dt) > .5f) { rolling.handbrake = true; rolling = null; } } else { rollT = 0; var u = rolling.rb.linearVelocity - v.rb.linearVelocity; if (u.magnitude > 2.4f) rolling.rb.AddForce(-u.normalized * (u.magnitude - 2.4f) * 4, ForceMode.Acceleration); } }
             // outriggers bolt the big rigs to the planet
-            bool work = v.handbrake && Mathf.Abs(v.speed) < .3f && lines.Exists(l => l.Attached && !l.load.frozen); legs = work && v.Upright; bool fix = legs; v.rb.constraints = fix ? RigidbodyConstraints.FreezeAll : RigidbodyConstraints.None; v.gripMul = legs && !fix ? 1.5f * grip : grip;
+            bool work = v.handbrake && Mathf.Abs(v.speed) < .3f && lines.Exists(l => l.Attached && !l.load.frozen); legs = work && v.Upright; bool fix = legs; Bolt(fix); v.gripMul = legs && !fix ? 1.5f * grip : grip;
             var a = (v.rb.linearVelocity - lastV) / dt; lastV = v.rb.linearVelocity; gT = U.Damp(gT, a.magnitude / 9.81f, 6, dt); if (Hauling && gT > maxG && Time.timeSinceLevelLoad > 3) maxG = gT;
             foreach (var s in strapped) if (def.rig == Rig.Trailer) { var p = new Vector3(0, .88f, SlotZ[s.slot] - s.center.z * Mathf.Sign(Vector3.Dot(s.transform.forward, trailer.transform.forward))); s.transform.localPosition = Vector3.MoveTowards(s.transform.localPosition, p, dt * 2); var q = Quaternion.LookRotation(Vector3.Dot(s.transform.forward, trailer.transform.forward) > 0 ? Vector3.forward : Vector3.back); s.transform.localRotation = Quaternion.RotateTowards(s.transform.localRotation, q, dt * 40); }
         }

@@ -20,6 +20,10 @@ public static class Builder
     public static void Windows() { Mono(); Go(BuildTarget.StandaloneWindows64, "windows/JoesTowing/JoesTowing.exe"); }
     public static void Linux() { Mono(); Go(BuildTarget.StandaloneLinux64, "linux/JoesTowing/JoesTowing.x86_64"); }
     public static void Android() { EditorUserBuildSettings.buildAppBundle = false; Go(BuildTarget.Android, "android/JoesTowing.apk"); }
-    public static void Web() => Go(BuildTarget.WebGL, "web");
+    /// The browser build leaves the voices beside the game instead of inside it: see Voice.cs. build-all.sh keeps them out of this project copy and says where they are.
+    public static void Web()
+    {
+        Go(BuildTarget.WebGL, "web"); var from = Environment.GetEnvironmentVariable("JOE_VOICES") ?? Application.dataPath + "/Resources/Voice"; var to = Out + "/web/StreamingAssets/voice"; if (System.IO.Directory.Exists(to)) System.IO.Directory.Delete(to, true); System.IO.Directory.CreateDirectory(to); foreach (var f in System.IO.Directory.GetFiles(from, "*.mp3")) System.IO.File.Copy(f, to + "/" + System.IO.Path.GetFileName(f));
+    }
     public static void iOS() => Go(BuildTarget.iOS, "ios");
 }

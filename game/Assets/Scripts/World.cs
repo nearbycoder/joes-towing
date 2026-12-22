@@ -13,7 +13,10 @@ namespace JoesTowing
     public partial class World : MonoBehaviour
     {
         public static World I; public const float Chunk = 128;
-        public class Batch { public string model; public Mesh mesh; public Material mat; public List<Matrix4x4> m = new(); public float range; public bool shadow; public Mesh far; }
+        public class Batch
+        { public string model; public Mesh mesh; public Material mat; public List<Matrix4x4> m = new(); public float range; public bool shadow, big; public Mesh far; Vector4[] ball; internal Acc[] acc;
+            /// Centre and radius of every instance, for culling.
+            public Vector4[] Balls { get { if (ball == null || ball.Length != m.Count) { ball = new Vector4[m.Count]; var c = mesh.bounds.center; float r = mesh.bounds.extents.magnitude; for (int i = 0; i < ball.Length; i++) { var x = m[i]; Vector4 q = x.MultiplyPoint3x4(c); q.w = r * Mathf.Max(x.GetColumn(1).magnitude, .01f); ball[i] = q; } } return ball; } } }
         class ChunkData { public Bounds b; public Dictionary<string, Batch> batches = new(); public GameObject colliders; public MeshCollider ground; public bool any; public GameObject terrain; }
         readonly Dictionary<Vector2Int, ChunkData> chunks = new(); readonly List<ChunkData> list = new();
         readonly Dictionary<Vector2Int, List<Vector4>> taken = new();     // placed footprints: x0 z0 x1 z1
@@ -36,7 +39,7 @@ namespace JoesTowing
         }
         public Batch Put(string model, Vector3 p, float yaw, float scale = 1)
         {
-            var c = At(p.x, p.z); if (!c.batches.TryGetValue(model, out var b)) { var mesh = Lib.PropMesh(model); if (!mesh) return null; b = new Batch { model = model, mesh = mesh, far = Lib.Far(mesh), mat = model.StartsWith("pk_") ? Lib.parked : tinted.Contains(model) ? Lib.house : Lib.world, range = RangeOf(model), shadow = model != "centeruniverse" && model != "cans" && model != "spill" }; c.batches[model] = b; }
+            var c = At(p.x, p.z); if (!c.batches.TryGetValue(model, out var b)) { var mesh = Lib.PropMesh(model); if (!mesh) return null; b = new Batch { model = model, mesh = mesh, far = Lib.Far(mesh), mat = model.StartsWith("pk_") ? Lib.parked : tinted.Contains(model) ? Lib.house : Lib.world, range = RangeOf(model), big = RangeOf(model) >= 600, shadow = model != "centeruniverse" && model != "cans" && model != "spill" }; c.batches[model] = b; }
             var mx = Matrix4x4.TRS(p, Quaternion.Euler(0, yaw, 0), Vector3.one * scale); b.m.Add(mx); if (model == "trafficlight") lamps.Add((mx, signals[^1])); else if (model == "streetlight") { streetlights.Add(mx); lampPts.Add(mx.MultiplyPoint3x4(LampOffset)); } else if (model == "decolamp") lampPts.Add(p + Vector3.up * 4.0f); var top = p.y + b.mesh.bounds.max.y * scale; if (top > c.b.max.y) c.b.Encapsulate(new Vector3(c.b.center.x, top, c.b.center.z)); c.b.Encapsulate(new Vector3(p.x, p.y, p.z)); return b;
         }
         // ---- placement bookkeeping
@@ -236,28 +239,50 @@ namespace JoesTowing
         public Vector3 focus;
         void LateUpdate()
         {
-            var cam = Camera.main; if (!cam || list.Count == 0) return; GeometryUtility.CalculateFrustumPlanes(cam, pl); var cp = cam.transform.position; drawn = 0; tris = 0;
-            acc.Clear(); foreach (var c in list)
+            var cam = CamRig.Cam; if (!cam || list.Count == 0) return; double t0 = Bench.Now; GeometryUtility.CalculateFrustumPlanes(cam, pl); for (int i = 0; i < 6; i++) { var n = pl[i].normal; pv[i] = new Vector4(n.x, n.y, n.z, pl[i].distance); } var cp = cam.transform.position; drawn = 0; tris = 0; calls = 0;
+            float sr = Gfx.Cur.shadow + 14, lodD = 62 * lodScale, wide = Mathf.Clamp(60 / Mathf.Max(20, cam.fieldOfView), .8f, 2.2f); lodD *= wide; var sun = Sky.I && Sky.I.sun ? Sky.I.sun.transform.forward : Vector3.down; foreach (var c in list)
             {
-                float d = Mathf.Sqrt(c.b.SqrDistance(cp)); if (d > 1700 * drawScale || !GeometryUtility.TestPlanesAABB(pl, c.b)) continue;
-                foreach (var b in c.batches.Values) { if (d > b.range * drawScale * (b.range < 700 ? 1 : 1.0f) || b.m.Count == 0) continue; bool fr = d > 75 * lodScale && b.far != b.mesh; var key = (b.model, fr); if (!acc.TryGetValue(key, out var l)) { l = pool.Count > 0 ? pool.Pop() : new(); l.b = b; acc[key] = l; } l.m.AddRange(b.m); if (d < 120) l.near = true; }
+                float d = Mathf.Sqrt(c.b.SqrDistance(cp)); if (d > 1700 * drawScale) continue; int side = InView(c.b); bool near = d < Mathf.Max(sr, lodD + 10); if (side < 0 && d > sr) continue;
+                foreach (var b in c.batches.Values)
+                {
+                    int cnt = b.m.Count; float range = b.range * (b.range > 1000 ? Mathf.Max(drawScale, .55f) : drawScale) * wide; if (d > range || cnt == 0) continue; if (!near && side > 0) { Of(b, 1).m.AddRange(b.m); continue; }
+                    var bs = b.Balls; var hi = Of(b, 0); var lo = Of(b, 1); Acc s0 = null, s1 = null; if (b.shadow && d < sr) { s0 = Of(b, 2); s1 = Of(b, 3); } float r2 = range * range; bool lod = b.far != b.mesh;
+                    for (int i = 0; i < cnt; i++)
+                    {
+                        var q = bs[i]; float x = q.x - cp.x, y = q.y - cp.y, z = q.z - cp.z, dd = x * x + y * y + z * z, r = q.w; if (dd > r2 && dd > (range + r) * (range + r)) continue; var m = b.m[i]; if (m.m11 == 0) continue; float e = Mathf.Sqrt(dd) - r; if (side > 0 || Sees(q)) (lod && e > lodD ? lo : hi).m.Add(m);
+                        // things behind us still throw shadows into view
+                        if (s0 != null && e < sr) { bool far = e > 24; if (far && side <= 0 && !Casts(q, sun, sr)) continue; (far ? s1 : s0).Grow(q, m); }
+                    }
+                }
             }
-            foreach (var kv in acc)
+            foreach (var kv in acc) for (int k = 0; k < 4; k++)
             {
-                var g = kv.Value; var mesh = kv.Key.Item2 ? g.b.far : g.b.mesh; var rp = new RenderParams(g.b.mat) { shadowCastingMode = g.b.shadow && g.near ? ShadowCastingMode.On : ShadowCastingMode.Off, receiveShadows = true, worldBounds = new Bounds(cp, Vector3.one * 4000), layer = Lay.World };
-                for (int i = 0; i < g.m.Count; i += 500) Graphics.RenderMeshInstanced(rp, mesh, 0, g.m, Mathf.Min(500, g.m.Count - i), i); drawn += g.m.Count; tris += mesh.GetIndexCount(0) / 3 * g.m.Count; g.m.Clear(); g.near = false; pool.Push(g);
+                var g = kv.Value[k]; if (g == null) continue; kv.Value[k] = null; if (g.m.Count > 0)
+                {
+                    var b = kv.Key; var mesh = k == 0 || k == 2 ? b.mesh : b.far; bool sh = k >= 2; var rp = new RenderParams(b.mat) { shadowCastingMode = sh ? ShadowCastingMode.ShadowsOnly : ShadowCastingMode.Off, receiveShadows = !sh, worldBounds = sh ? new Bounds((g.lo + g.hi) * .5f, g.hi - g.lo) : new Bounds(cp, Vector3.one * 4000), layer = !sh && b.big ? Lay.Big : Lay.Prop };
+                    for (int i = 0; i < g.m.Count; i += 500) { Graphics.RenderMeshInstanced(rp, mesh, 0, g.m, Mathf.Min(500, g.m.Count - i), i); calls++; } if (!sh) drawn += g.m.Count; tris += mesh.GetIndexCount(0) / 3 * g.m.Count; g.m.Clear();
+                } pool.Push(g);
             }
-            Pools(cp); textT -= Time.unscaledDeltaTime; if (textT < 0) { textT = .4f; foreach (var t in texts) t.t.gameObject.SetActive((t.p - cp).sqrMagnitude < 230 * 230); }
+            Bench.Took("world", t0); Pools(cp); textT -= Time.unscaledDeltaTime; if (textT < 0) { textT = .4f; foreach (var t in texts) t.t.gameObject.SetActive((t.p - cp).sqrMagnitude < 230 * 230 * drawScale); }
         }
-        class Acc { public Batch b; public readonly List<Matrix4x4> m = new(); public bool near; }
-        readonly Dictionary<(string, bool), Acc> acc = new(); readonly Stack<Acc> pool = new();
+        public int calls; readonly Vector4[] pv = new Vector4[6];
+        /// 1 entirely in view, 0 partly, -1 out of view
+        int InView(Bounds b) { var c = b.center; var e = b.extents; int r = 1; for (int i = 0; i < 6; i++) { var p = pv[i]; float d = p.x * c.x + p.y * c.y + p.z * c.z + p.w, x = Mathf.Abs(p.x) * e.x + Mathf.Abs(p.y) * e.y + Mathf.Abs(p.z) * e.z; if (d < -x) return -1; if (d < x) r = 0; } return r; }
+        bool Sees(Vector4 q) { for (int i = 0; i < 6; i++) { var p = pv[i]; if (p.x * q.x + p.y * q.y + p.z * q.z + p.w < -q.w) return false; } return true; }
+        bool Casts(Vector4 q, Vector3 sun, float len) { float l = Mathf.Min(len, 40); for (int i = 0; i < 6; i++) { var p = pv[i]; float a = p.x * q.x + p.y * q.y + p.z * q.z + p.w, b = a + (p.x * sun.x + p.y * sun.y + p.z * sun.z) * l; if (Mathf.Max(a, b) < -q.w) return false; } return true; }
+        internal class Acc { public readonly List<Matrix4x4> m = new(); public Vector3 lo, hi; public void Grow(Vector4 q, Matrix4x4 x) { var r = new Vector3(q.w, q.w, q.w); Vector3 c = q; if (m.Count == 0) { lo = c - r; hi = c + r; } else { lo = Vector3.Min(lo, c - r); hi = Vector3.Max(hi, c + r); } m.Add(x); } }
+        class SameModel : IEqualityComparer<Batch> { public bool Equals(Batch a, Batch b) => a.model == b.model; public int GetHashCode(Batch b) => b.model.GetHashCode(); }
+        /// One list per model for each of: near mesh, far mesh, near shadow, far shadow.
+        readonly Dictionary<Batch, Acc[]> acc = new(new SameModel()); readonly Stack<Acc> pool = new();
+        Acc Of(Batch b, int k) { b.acc ??= Lists(b); return b.acc[k] ??= pool.Count > 0 ? pool.Pop() : new(); }
+        Acc[] Lists(Batch b) { if (!acc.TryGetValue(b, out var l)) acc[b] = l = new Acc[4]; return l; }
 
         void FixedUpdate() { ParkedCars(); if ((focus - lastCol).sqrMagnitude > 20 * 20) Stream(); }
         public void Stream(bool all = false)
         {
             lastCol = focus; foreach (var c in list)
             {
-                float d = Mathf.Sqrt(c.b.SqrDistance(focus)); bool on = d < 150; if (c.ground) c.ground.enabled = d < 260; if (on && !c.colliders) MakeColliders(c); if (c.colliders && c.colliders.activeSelf != (d < 190)) c.colliders.SetActive(d < 190);
+                float d = Mathf.Sqrt(c.b.SqrDistance(focus)); bool on = d < 150; if (c.ground) c.ground.enabled = d < 260; if (on && !c.colliders) { double t0 = Bench.Now; MakeColliders(c); Bench.Took("colliders", t0); } if (c.colliders && c.colliders.activeSelf != (d < 190)) c.colliders.SetActive(d < 190);
             }
         }
         void MakeColliders(ChunkData c)

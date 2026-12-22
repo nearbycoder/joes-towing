@@ -14,16 +14,21 @@ New jokes, jobs, vehicles and fixes are welcome. Open a pull request.
 | `game/Assets/Scripts/Map.cs`, `World.cs` | Tulsa: roads, places, buildings |
 | `game/Assets/Scripts/Autopilot.cs` | The robot that plays every job for testing |
 | `blender/` | Python scripts that build every model. No hand-made files to lose |
+| `game/Assets/Scripts/Training.cs` | The first day: Uncle Dub's lessons, key cards, how-to cards, the reversing lines |
+| `game/Assets/Scripts/Gfx.cs` | The graphics levels and the thing that picks one |
 | `audio/make_audio.py` | Every sound and song, generated |
+| `audio/cast.py`, `lines.py`, `voice.py` | Who sounds like what, finding every spoken line in the code, and recording it |
 | `docs/` | The website, plus the browser build in `docs/play` |
 
 ## Adding a story mission
 
 Dialogue is plain text, one line per speaker: `darlene: You're late.` Copy a mission in `Story.cs`, change it, and try it with `./play.sh "JOBS=story FROM=5 TO=5"` after `./dev.sh`.
 
+New lines need a recording. `python3 audio/lines.py` finds them and `python audio/voice.py` records only the missing ones on an Apple silicon Mac (setup is at the top of that file). A line with no recording still works: the character mumbles it, which is also how Tater talks. Put `|` in a line to record the pieces separately, handy when a name in the middle changes. `*Stage directions*` are shown and not spoken.
+
 ## Before you send it
 
-Run the robot over the kinds of jobs you touched, with a few seeds: `./play.sh "JOBS=roll SEED=1" "JOBS=roll SEED=2"`. It is not a great driver and fails now and then, so look at the screenshot in `builds/shots` before you blame yourself.
+Run the robot over the kinds of jobs you touched, with a few seeds: `./play.sh "JOBS=roll SEED=1" "JOBS=roll SEED=2"`. It is not a great driver and fails now and then, so look at the screenshot in `builds/shots` before you blame yourself. `TEST=school` takes the training, `TEST=winch` flips and drags cars from every angle, and `TEST=bench Q=2` measures drawing speed.
 
 ## House rules
 

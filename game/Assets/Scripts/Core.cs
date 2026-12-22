@@ -7,7 +7,7 @@ namespace JoesTowing
     /// Physics layers. Set up by Editor/Setup.cs.
     public static class Lay
     {
-        public const int World = 8, Vehicle = 9, Deck = 10, Prop = 11, Person = 12, Fx = 13;
+        public const int World = 8, Vehicle = 9, Deck = 10, Prop = 11, Person = 12, Fx = 13, Big = 14;
         public const int GroundMask = 1 << World | 1 << Deck, WalkMask = 1 << World | 1 << Deck | 1 << Vehicle, CamMask = 1 << World;
     }
 

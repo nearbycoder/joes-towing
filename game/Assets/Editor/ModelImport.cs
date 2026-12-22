@@ -39,6 +39,6 @@ class ModelImport : AssetPostprocessor
     void OnPreprocessAudio()
     {
         var a = (AudioImporter)assetImporter; var s = a.defaultSampleSettings; bool music = assetPath.Contains("music_");
-        s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = music ? .55f : .6f; s.loadType = music ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad; a.defaultSampleSettings = s; a.forceToMono = !music;
+        s.compressionFormat = AudioCompressionFormat.Vorbis; s.quality = music ? .55f : .6f; s.loadType = music ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad; if (assetPath.Contains("/Voice/")) { s.quality = .42f; s.loadType = AudioClipLoadType.CompressedInMemory; a.loadInBackground = true; } a.defaultSampleSettings = s; a.forceToMono = !music;
     }
 }
