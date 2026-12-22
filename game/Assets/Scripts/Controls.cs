@@ -9,7 +9,7 @@ namespace JoesTowing
     /// One place for keyboard, mouse, gamepad and touch.
     public static class In
     {
-        public static Vector2 move, look; public static float lever, winch, boomEl, boomYaw, boomExt; public static bool brake, sprint, jump, uiMode; public static bool padUsed, touch; static readonly HashSet<Act> down = new(), held = new(), tHeld = new(), tDown = new(); public static bool horn => held.Contains(Act.Horn);
+        public static Vector2 move, look; public static float lever, winch, boomEl, boomYaw, boomExt; public static bool brake, sprint, jump, uiMode; public static bool padUsed, touch, touched, back; static readonly HashSet<Act> down = new(), held = new(), tHeld = new(), tDown = new(); public static bool horn => held.Contains(Act.Horn);
         // the touch overlay and the test driver write here
         public static Vector2 tMove, tLook; public static float tGas, tLever, tWinch, tBoomEl, tBoomYaw, tBoomExt; public static bool tBrake; public static bool bot; public static Vector2 bMove; public static float bLever, bWinch, bBoomEl, bBoomYaw, bBoomExt; public static bool bBrake; public static readonly HashSet<Act> bDown = new();
         public static bool Held(Act a) => held.Contains(a); public static readonly HashSet<Act> bHeld = new(); public static void Consume() => down.Clear(); static bool swallow; public static void Swallow() => swallow = true;
@@ -19,32 +19,91 @@ namespace JoesTowing
         public static bool Eat;
         public static void Read()
         {
-            Eat = false; down.Clear(); held.Clear(); move = look = Vector2.zero; lever = winch = boomEl = boomYaw = boomExt = 0; brake = sprint = jump = false; choice = -1;
-            if (bot) { move = bMove; lever = bLever; winch = bWinch; boomEl = bBoomEl; boomYaw = bBoomYaw; boomExt = bBoomExt; brake = bBrake; foreach (var a in bDown) down.Add(a); bDown.Clear(); foreach (var a in bHeld) held.Add(a); return; }
-            var k = Keyboard.current; var m = Mouse.current; var g = Gamepad.current;
+            Eat = false; down.Clear(); held.Clear(); move = look = Vector2.zero; lever = winch = boomEl = boomYaw = boomExt = 0; brake = sprint = jump = back = alt = false; tab = 0; choice = -1;
+            if (bot && Bot.pad) Bot.Feed(); else if (bot) { move = bMove; lever = bLever; winch = bWinch; boomEl = bBoomEl; boomYaw = bBoomYaw; boomExt = bBoomExt; brake = bBrake; foreach (var a in bDown) down.Add(a); bDown.Clear(); foreach (var a in bHeld) held.Add(a); return; }
+            var k = Keyboard.current; var m = Mouse.current; var g = Gamepad.current ?? (Gamepad.all.Count > 0 ? Gamepad.all[0] : null); Who(k, g);
             if (k != null)
             {
-                float A(Key n, Key p) => (k[p].isPressed ? 1 : 0) - (k[n].isPressed ? 1 : 0); void D(Key q, Act a) { if (k[q].wasPressedThisFrame) { down.Add(a); padUsed = false; } if (k[q].isPressed) held.Add(a); }
+                float A(Key n, Key p) => (k[p].isPressed ? 1 : 0) - (k[n].isPressed ? 1 : 0); void D(Key q, Act a) { if (k[q].wasPressedThisFrame) down.Add(a); if (k[q].isPressed) held.Add(a); }
                 move = new Vector2(A(UnityEngine.InputSystem.Key.A, UnityEngine.InputSystem.Key.D), A(UnityEngine.InputSystem.Key.S, UnityEngine.InputSystem.Key.W)); boomEl = A(UnityEngine.InputSystem.Key.DownArrow, UnityEngine.InputSystem.Key.UpArrow); boomYaw = A(UnityEngine.InputSystem.Key.LeftArrow, UnityEngine.InputSystem.Key.RightArrow); boomExt = A(UnityEngine.InputSystem.Key.LeftBracket, UnityEngine.InputSystem.Key.RightBracket); lever = A(UnityEngine.InputSystem.Key.V, UnityEngine.InputSystem.Key.R); winch = A(UnityEngine.InputSystem.Key.B, UnityEngine.InputSystem.Key.G); brake = k[UnityEngine.InputSystem.Key.Space].isPressed; jump = k[UnityEngine.InputSystem.Key.Space].wasPressedThisFrame; sprint = k[UnityEngine.InputSystem.Key.LeftShift].isPressed;
                 D(UnityEngine.InputSystem.Key.E, Act.Use); D(UnityEngine.InputSystem.Key.F, Act.Enter); D(UnityEngine.InputSystem.Key.H, Act.Horn); D(UnityEngine.InputSystem.Key.L, Act.Lights); D(UnityEngine.InputSystem.Key.J, Act.Beacon); D(UnityEngine.InputSystem.Key.C, Act.Camera); D(UnityEngine.InputSystem.Key.Tab, Act.Phone); D(UnityEngine.InputSystem.Key.M, Act.Map); D(UnityEngine.InputSystem.Key.Q, Act.Line); D(UnityEngine.InputSystem.Key.Escape, Act.Pause); D(UnityEngine.InputSystem.Key.Enter, Act.Next); D(UnityEngine.InputSystem.Key.Enter, Act.Yes); D(UnityEngine.InputSystem.Key.Period, Act.Radio); for (int i = 0; i < 4; i++) if (k[UnityEngine.InputSystem.Key.Digit1 + i].wasPressedThisFrame) choice = i;
             }
-            if (m != null && !uiMode && !touch) { look = m.delta.ReadValue() * .11f; if (m.leftButton.wasPressedThisFrame) down.Add(Act.Next); }
-            if (g != null)
-            {
-                var l = g.leftStick.ReadValue(); if (l.magnitude > .15f || g.buttonSouth.isPressed || g.rightTrigger.ReadValue() > .1f) padUsed = true; if (padUsed)
-                {
-                    bool mod = g.leftShoulder.isPressed; float tr = g.rightTrigger.ReadValue() - g.leftTrigger.ReadValue(); move += new Vector2(l.x, Game.Driving ? tr : l.y); var r = g.rightStick.ReadValue(); if (mod) { boomEl += r.y; boomYaw += r.x; } else look += r * 160 * Time.unscaledDeltaTime; var dp = g.dpad.ReadValue(); if (mod) boomExt += dp.y; else { lever += dp.y; winch += dp.x; } brake |= g.buttonEast.isPressed; sprint |= g.leftStickButton.isPressed || g.rightTrigger.ReadValue() > .5f;
-                    void D(UnityEngine.InputSystem.Controls.ButtonControl b, Act a) { if (b.wasPressedThisFrame) down.Add(a); if (b.isPressed) held.Add(a); } D(g.buttonSouth, Act.Use); D(g.buttonNorth, Act.Enter); D(g.buttonWest, Act.Horn); D(g.rightShoulder, Act.Line); D(g.selectButton, Act.Phone); D(g.startButton, Act.Pause); D(g.rightStickButton, Act.Camera);
-                    if (dp.y > .5f && uiMode) { }
-                }
-            }
+            if (m != null && !uiMode && !touched) { look = m.delta.ReadValue() * .11f; if (m.leftButton.wasPressedThisFrame) down.Add(Act.Next); }
+            if (g != null && padUsed) Pad(g); else boom = false;
             if (touch) { move += tMove; if (Game.Driving) move.y = tGas; look += tLook; tLook = Vector2.zero; lever += tLever; winch += tWinch; boomEl += tBoomEl; boomYaw += tBoomYaw; boomExt += tBoomExt; brake |= tBrake; foreach (var a in tDown) down.Add(a); foreach (var a in tHeld) held.Add(a); sprint |= tMove.magnitude > .92f; } tDown.Clear();
             move.x = Mathf.Clamp(move.x, -1, 1); move.y = Mathf.Clamp(move.y, -1, 1); lever = Mathf.Clamp(lever, -1, 1); winch = Mathf.Clamp(winch, -1, 1);
-            if (swallow) { if (held.Contains(Act.Use)) held.Remove(Act.Use); else swallow = false; }
-            if (Touchscreen.current != null && Touchscreen.current.primaryTouch.press.wasPressedThisFrame) touch = true;
+            Rumble(); if (swallow) { if (held.Contains(Act.Use)) held.Remove(Act.Use); else swallow = false; }
         }
-        public static string Key(Act a) => touch ? a switch { Act.Use => Game.Driving ? "DO IT" : "USE", Act.Enter => "DOOR", Act.Horn => "HORN", Act.Phone => "PHONE", Act.Line => "LINE", _ => "" } : padUsed ? a switch { Act.Use => "A", Act.Enter => "Y", Act.Horn => "X", Act.Phone => "SELECT", Act.Line => "RB", _ => "" } : a switch { Act.Use => "E", Act.Enter => "F", Act.Horn => "H", Act.Phone => "TAB", Act.Line => "Q", Act.Lights => "L", Act.Beacon => "J", Act.Camera => "C", Act.Map => "M", _ => "" };
-        public static string LeverKeys => touch ? "LIFT ▲▼" : padUsed ? "D-PAD UP/DOWN" : "R / V"; public static string WinchKeys => touch ? "WINCH" : padUsed ? "D-PAD LEFT/RIGHT" : "B / G"; public static string WinchIn => touch ? "WINCH IN" : padUsed ? "D-PAD RIGHT" : "G"; public static string Down_ => touch ? "LIFT ▼" : padUsed ? "D-PAD DOWN" : "V"; public static string Up_ => touch ? "LIFT ▲" : padUsed ? "D-PAD UP" : "R";
+        // ------------------------------------------------------------------------------------------- controller
+        /// Triggers drive, sticks steer and look, bumpers run the winch, the D-pad runs the lift. Left on the D-pad hands the right stick to the boom.
+        public static bool boom, alt; public static float Zoom => pad_ != null && pad_.added && padUsed ? Trigger(pad_, 1) - Trigger(pad_, 0) : 0; public static int tab; static bool run; static Gamepad pad_;
+        static TowTruck Rig { get { var T = TowTruck.Cur; return T && Player.I && (Player.I.InTruck ? Mathf.Abs(T.v.speed) < 4 : !Player.I.inCar && U.FlatDist(T.transform.position, Player.I.Pos) < 18) ? T : null; } }
+        public static bool CanBoom { get { var T = Rig; return T && T.def.boom && T.def.cls >= 2; } }
+        static void Pad(Gamepad g)
+        {
+            pad_ = g; void D(UnityEngine.InputSystem.Controls.ButtonControl b, Act a) { if (b.wasPressedThisFrame) down.Add(a); if (b.isPressed) held.Add(a); }
+            D(g.buttonSouth, Act.Use); D(g.startButton, Act.Pause); D(g.selectButton, Act.Phone); var r = g.rightStick.ReadValue(); r *= Mathf.Clamp01(r.magnitude * 1.1f);     // small pushes are for aiming, big ones for looking behind you
+            if (uiMode) { back = g.buttonEast.wasPressedThisFrame; alt = g.buttonWest.wasPressedThisFrame; tab = (g.rightShoulder.wasPressedThisFrame ? 1 : 0) - (g.leftShoulder.wasPressedThisFrame ? 1 : 0); look += r * Time.unscaledDeltaTime; return; }
+            bool car = Game.Driving; var l = g.leftStick.ReadValue(); float rt = Trigger(g, 1), lt = Trigger(g, 0); D(g.buttonNorth, Act.Enter); D(g.rightStickButton, Act.Camera); winch += (g.rightShoulder.isPressed ? 1 : 0) - (g.leftShoulder.isPressed ? 1 : 0);
+            if (car) { move += new Vector2(Mathf.Sign(l.x) * Mathf.Pow(Mathf.Abs(l.x), 1.45f), rt - lt); brake |= g.buttonEast.isPressed; D(g.buttonWest, Act.Horn); D(g.leftStickButton, Act.Lights); run = false; }
+            else { move += l; if (g.leftStickButton.wasPressedThisFrame) run = !run; if (l.magnitude < .3f) run = false; sprint |= run || rt > .35f; jump |= g.buttonWest.wasPressedThisFrame; }
+            var T = Rig; bool can = CanBoom; if (!can) boom = false; if (g.dpad.left.wasPressedThisFrame) { if (can) { boom = !boom; Au.Play("click", .7f); Hud.Toast(boom ? $"{P("RS")} aims the boom" + (T.def.crane ? $",  {P("UD")} makes it longer" : "") : $"{P("RS")} looks around again", Ui.Yellow); } else if (car) down.Add(Act.Radio); }
+            if (g.dpad.right.wasPressedThisFrame) down.Add(T && T.lines.Count > 1 ? Act.Line : Act.Beacon); float ud = (g.dpad.up.isPressed ? 1 : 0) - (g.dpad.down.isPressed ? 1 : 0);
+            if (boom) { boomEl += r.y; boomYaw += r.x; if (T.def.crane) boomExt += ud; else lever += ud; } else { lever += ud; look += new Vector2(r.x * 205, r.y * 125) * Time.unscaledDeltaTime; }
+        }
+        /// Android hears about the triggers in three different ways depending on who made the controller, and Unity only listens to one of them.
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit, Size = 220)] struct Droid : UnityEngine.InputSystem.LowLevel.IInputStateTypeInfo
+        {
+            [System.Runtime.InteropServices.FieldOffset(12)] public uint keys; [System.Runtime.InteropServices.FieldOffset(96)] public float lt; [System.Runtime.InteropServices.FieldOffset(100)] public float rt; public UnityEngine.InputSystem.Utilities.FourCC format => new('A', 'G', 'C', ' ');
+        }
+        public static float Trigger(Gamepad g, int side)
+        {
+            float v = (side == 1 ? g.rightTrigger : g.leftTrigger).ReadValue(); if (g.stateBlock.format != new UnityEngine.InputSystem.Utilities.FourCC('A', 'G', 'C', ' ')) return v < .04f ? 0 : v;
+            g.CopyState(out Droid d); v = Mathf.Max(v, side == 1 ? d.rt : d.lt); if ((d.keys >> (side == 1 ? 9 : 8) & 1) != 0) v = Mathf.Max(v, v > .1f ? v : 1); return v < .04f ? 0 : Mathf.Clamp01(v);     // key codes 104 and 105 are L2 and R2
+        }
+        static float buzz, buzzed; public static void Buzz(float f) => buzz = Mathf.Max(buzz, Mathf.Clamp01(f));
+        static void Rumble()
+        {
+            if (pad_ == null || !pad_.added) return; float b = padUsed && !uiMode && Time.timeScale > 0 ? buzz : 0; var T = TowTruck.Cur; if (b < .12f && padUsed && !uiMode && T && winch > 0) foreach (var l in T.lines) if (l.Attached && l.tension > 0) b = Mathf.Max(b, .05f + .2f * Mathf.Clamp01(l.tension / (l.max * T.pullMul)));
+            buzz = Mathf.MoveTowards(buzz, 0, Time.unscaledDeltaTime * 2.2f); if (Mathf.Abs(b - buzzed) < .03f && (b > 0 || buzzed == 0)) return; buzzed = b; pad_.SetMotorSpeeds(b * .8f, b * .5f);
+        }
+        public static void Still() { buzz = buzzed = 0; if (pad_ != null && pad_.added) pad_.SetMotorSpeeds(0, 0); }
+        // The buttons are drawn into JoeSymbols.ttf by assets/pad.py, so any text can have them.
+        static readonly string[] icons = { "A", "B", "X", "Y", "LB", "RB", "LT", "RT", "LS", "RS", "UP", "DOWN", "LEFT", "RIGHT", "UD", "VIEW", "MENU" }, tint = { "#7cc84a", "#ff6250", "#56aaff", "#ffc933" };
+        public static char Icon(string n) => (char)(0xE001 + System.Array.IndexOf(icons, n)); public static bool IsIcon(char c) => c >= 0xE001 && c < 0xE001 + icons.Length;
+        public static string P(string n) { int i = System.Array.IndexOf(icons, n); return i < 4 ? $"<color={tint[i]}>{Icon(n)}</color>" : $"<color=#fff6e0>{Icon(n)}</color>"; }
+        /// Is the button on this icon being used right now?
+        public static bool Lit(char c)
+        {
+            var g = pad_; if (g == null || !g.added || !IsIcon(c)) return false; return icons[c - 0xE001] switch { "A" => g.buttonSouth.isPressed, "B" => g.buttonEast.isPressed, "X" => g.buttonWest.isPressed, "Y" => g.buttonNorth.isPressed, "LB" => g.leftShoulder.isPressed, "RB" => g.rightShoulder.isPressed, "LT" => Trigger(g, 0) > .1f, "RT" => Trigger(g, 1) > .1f, "LS" => g.leftStick.ReadValue().magnitude > .2f, "RS" => g.rightStick.ReadValue().magnitude > .2f, "UP" => g.dpad.up.isPressed, "DOWN" => g.dpad.down.isPressed, "LEFT" => g.dpad.left.isPressed, "RIGHT" => g.dpad.right.isPressed, "UD" => g.dpad.up.isPressed || g.dpad.down.isPressed, "VIEW" => g.selectButton.isPressed, "MENU" => g.startButton.isPressed, _ => false };
+        }
+        /// The key for something, dressed up to stand in front of what it does.
+        public static string Tag(Act a) => touch ? "" : padUsed ? Key(a) + "  " : $"<color=#ffc933>[{Key(a)}]</color>  ";
+        /// The same thing for people to say out loud, without any paint on it.
+        public static string Say(Act a) => padUsed && !touch ? a switch { Act.Phone => "" + Icon("VIEW"), Act.Use => "" + Icon("A"), _ => "" + Icon("Y") } : Key(a);
+        static bool hadPad, padLive; static int strays; public static bool told;
+        /// Which controls is this person holding? The buttons on the glass are only for somebody with nothing else: a controller that is plugged in
+        /// puts them away for good, and so does typing. Some phones claim to have a controller when they do not, so if nothing ever comes out of it and
+        /// somebody keeps poking at the road, they get their buttons after all.
+        static void Who(Keyboard k, Gamepad g)
+        {
+            bool pad = g != null; if (pad != hadPad) { hadPad = pad; padLive = false; strays = 0; padUsed = pad && Application.isMobilePlatform; if (!pad && Application.isMobilePlatform) touched = true; }
+            if (k != null && k.anyKey.wasPressedThisFrame && !k.escapeKey.wasPressedThisFrame) touched = padUsed = false;     // the back button on a phone is an Escape key
+            var t = Touchscreen.current; if (t != null && t.primaryTouch.press.wasPressedThisFrame)
+            {
+                touched = true; bool said = Talk.I && Talk.I.Speaking; if (pad) { padUsed = true; if (!padLive && !said && !uiMode && Hud.Shown) strays++; }
+                if (said && !uiMode && Talk.I.Under(t.primaryTouch.position.ReadValue())) down.Add(Act.Next);
+            }
+            if (pad && Live(g)) { padUsed = padLive = true; strays = 0; }
+            touch = touched && (!pad || strays >= 3); bool on = padUsed && !touch; if (on && !told && Hud.Shown && !uiMode) { told = true; Hud.Toast($"Controller connected.  {P("MENU")} shows every button.", Ui.Green); } if (!pad) told = false;
+        }
+        static bool Live(Gamepad g) { if (g.leftStick.ReadValue().magnitude > .3f || g.rightStick.ReadValue().magnitude > .3f || Trigger(g, 0) > .2f || Trigger(g, 1) > .2f || g.dpad.ReadValue().sqrMagnitude > .1f) return true; return g.buttonSouth.isPressed || g.buttonNorth.isPressed || g.buttonEast.isPressed || g.buttonWest.isPressed || g.leftShoulder.isPressed || g.rightShoulder.isPressed || g.startButton.isPressed || g.selectButton.isPressed || g.leftStickButton.isPressed || g.rightStickButton.isPressed; }
+        public static int Mode => touch ? 2 : padUsed ? 1 : 0;
+        public static string Key(Act a) => touch ? a switch { Act.Use => Game.Driving ? "DO IT" : "USE", Act.Enter => "DOOR", Act.Horn => "HORN", Act.Phone => "PHONE", Act.Line => "LINE", _ => "" } : padUsed ? P(a switch { Act.Use or Act.Next or Act.Yes => "A", Act.Enter => "Y", Act.Horn => "X", Act.Phone or Act.Map => "VIEW", Act.Line or Act.Beacon => "RIGHT", Act.Lights => "LS", Act.Camera => "RS", Act.Radio => "LEFT", _ => "MENU" }) : a switch { Act.Use => "E", Act.Enter => "F", Act.Horn => "H", Act.Phone => "TAB", Act.Line => "Q", Act.Lights => "L", Act.Beacon => "J", Act.Camera => "C", Act.Map => "M", _ => "" };
+        static string K(string t, string p, string k) => touch ? t : padUsed ? P(p) : k;
+        public static string WinchIn => K("WINCH IN", "RB", "G"); public static string Down_ => K("LIFT ▼", "DOWN", "V"); public static string Up_ => K("LIFT ▲", "UP", "R");
+        public static string Walk => K("LEFT STICK", "LS", "W A S D"); public static string Steer => K("LEFT STICK", "LS", "A D"); public static string Gas => K("GAS", "RT", "W"); public static string Stop => K("BRAKE", "LT", "S"); public static string Hand => K("HOLD", "B", "SPACE"); public static string Run => K("PUSH FAR", "RT", "SHIFT"); public static string Look_ => K("DRAG", "RS", "MOUSE");
+        public static string BoomKeys => touch ? "▲ ▼ ◀ ▶" : padUsed ? P("LEFT") + " then " + P("RS") : "ARROWS"; public static string ReachKeys => touch ? "REACH" : padUsed ? P("LEFT") + " then " + P("UD") : "[ ]";
     }
 
     /// The camera. Follows Joe on foot, his truck on the road, and faces when they are talking.
@@ -52,7 +111,7 @@ namespace JoesTowing
     {
         public static CamRig I; public static Camera Cam; public Transform target; public Vehicle vehicle; public float yaw, pitch = 14; float dist = 8, shake, idle, fov = 58; Vector3 pos, piv; public int mode; public Transform shotA, shotB; public Vector3? fixedPos, fixedLook; float cut; public bool snap = true; public float zoom = 1; float backT, over;
         public static CamRig Make() { var g = new GameObject("Camera") { tag = "MainCamera" }; Cam = g.AddComponent<Camera>(); Cam.eventMask = 0; Cam.nearClipPlane = .12f; Cam.farClipPlane = Game.Mobile ? 1100 : 2600; Cam.allowHDR = true; Cam.allowMSAA = true; g.AddComponent<AudioListener>(); var d = g.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(); d.renderPostProcessing = true; d.antialiasing = Game.Mobile ? UnityEngine.Rendering.Universal.AntialiasingMode.None : UnityEngine.Rendering.Universal.AntialiasingMode.SubpixelMorphologicalAntiAliasing; return I = g.AddComponent<CamRig>(); }
-        public static void Shake(float f) { if (I) I.shake = Mathf.Max(I.shake, f); }
+        public static void Shake(float f) { In.Buzz(f); if (I) I.shake = Mathf.Max(I.shake, f); }
         public void Behind(float y) { yaw = y; pitch = 14; snap = true; }
         void LateUpdate()
         {

@@ -86,7 +86,7 @@ namespace JoesTowing
         // ------------------------------------------------------------------------------------ in a vehicle
         public void Enter(Vehicle v, bool quiet = false)
         {
-            inCar = v; cc.enabled = false; body.pose = Pose.Sit; body.speed = 0; var s = v.seat; if (s) v.Sit(transform, s); else { transform.SetParent(v.transform, false); transform.localPosition = Vector3.zero; transform.rotation = v.transform.rotation; } v.driven = true; v.Engine(true); v.handbrake = false; CamRig.I.vehicle = v; if (!quiet) { Au.At("door_shut", v.transform.position, .6f); } Au.I.muffled = false; if (T && v == T.v && Au.I.radioOn && !quiet) Au.Play("radio_on", .3f); Hud.Door = null; foreach (var r in GetComponentsInChildren<Renderer>()) r.enabled = !(v.def.id == "none");
+            inCar = v; cc.enabled = false; body.pose = Pose.Sit; body.speed = 0; var s = v.seat; if (s) v.Sit(transform, s); else { transform.SetParent(v.transform, false); transform.localPosition = Vector3.zero; transform.rotation = v.transform.rotation; } v.driven = true; v.Engine(true); v.handbrake = false; CamRig.I.vehicle = v; if (!quiet) { Au.At("door_shut", v.transform.position, .6f); } Au.I.muffled = false; if (T && v == T.v && Au.I.radioOn && !quiet) Au.Play("radio_on", .3f); Hud.Door = null;
         }
         public void Exit(bool force = false)
         {

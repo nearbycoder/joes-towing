@@ -9,6 +9,8 @@ namespace JoesTowing
         struct Part { public MeshFilter f; public MeshRenderer r; public Mesh hi; public bool small; }
         static readonly List<Lod> all = new(); static int turn; Part[] part; int now; public bool keep, apart; float size; MeshRenderer one; MeshFilter oneF; bool oneOn; public bool Whole => oneOn; bool[] was;
         public static Lod Add(GameObject g, float size) { var l = g.AddComponent<Lod>(); l.size = size; var fs = g.GetComponentsInChildren<MeshFilter>(); l.part = new Part[fs.Length]; for (int i = 0; i < fs.Length; i++) { var b = fs[i].sharedMesh ? fs[i].sharedMesh.bounds.size.magnitude : 0; l.part[i] = new Part { f = fs[i], r = fs[i].GetComponent<MeshRenderer>(), hi = fs[i].sharedMesh, small = b < size * .13f }; } all.Add(l); l.Pick(); return l; }
+        /// The real mesh of a part, whatever it happens to be wearing from this far away.
+        public Mesh Full(MeshFilter f) { if (f == oneF) return null; if (part != null) foreach (var p in part) if (p.f == f) return p.hi; return f.sharedMesh; }
         void OnDestroy() => all.Remove(this);
         /// This part has its own mesh from now on (somebody dented it).
         public void Own(MeshFilter f) { apart = true; Set(0); part = System.Array.FindAll(part, p => p.f != f); }

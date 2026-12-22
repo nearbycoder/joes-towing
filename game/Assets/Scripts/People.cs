@@ -47,13 +47,20 @@ namespace JoesTowing
             if (goal is Vector3 g) { var d = (g - transform.position).Flat(); if (d.magnitude < .35f) { goal = null; speed = 0; var a = onArrive; onArrive = null; a?.Invoke(); } else { speed = goalSpeed; Face(g); var p = transform.position + d.normalized * Mathf.Min(speed * dt, d.magnitude); p.y = Floor(p); transform.position = p; } } else if (!scripted) speed = 0;
             if (!lod.Whole) Animate(dt); talkT -= dt;
         }
+        float sitU = -86, sitL = 78, sitF;
+        /// Bend the knees so the shoes rest on a floor this far under the seat instead of going through it.
+        public void Legroom(float room)
+        {
+            sitU = -86; sitL = 78; sitF = 0; if (!j.TryGetValue("legU_L", out var u) || !j.TryGetValue("legL_L", out var k) || !j.TryGetValue("foot_L", out var f)) return; float sc = Mathf.Max(.01f, transform.lossyScale.y), up = Vector3.Distance(u.t.position, k.t.position) / sc, low = Vector3.Distance(k.t.position, f.t.position) / sc, hip = (u.t.position.y - transform.position.y) / sc - .86f, sole = .13f; room += hip; if (room > up * .07f + low + sole) return;
+            for (float a = 2; a <= 42; a += 2) { float c = (room + up * Mathf.Sin(a * Mathf.Deg2Rad) - sole) / low; if (c < .42f && a < 42) continue; float phi = Mathf.Acos(Mathf.Clamp(c, .05f, .99f)) * Mathf.Rad2Deg; sitU = -(90 + a); sitL = 90 + a - phi; sitF = phi - 22; return; }
+        }
         public void Animate(float dt)
         {
             float s = Mathf.Abs(speed); bool run = s > 3.2f; phase += dt * (run ? 2.1f + s * .9f : s * 3.6f); float w = Mathf.Clamp01(s / 1.2f); swing = U.Damp(swing, w, 10, dt); float t = Time.time + seed; float sn = Mathf.Sin(phase), amp = (run ? 48 : 28) * swing; float bre = Mathf.Sin(t * 1.7f) * 1.2f; hipDrop = 0;
             float lU = sn * amp, rU = -sn * amp, lL = Mathf.Max(0, Mathf.Sin(phase - 1.9f)) * (run ? 85 : 48) * swing, rL = Mathf.Max(0, Mathf.Sin(phase - 1.9f + Mathf.PI)) * (run ? 85 : 48) * swing; float aL = -sn * amp * .8f, aR = sn * amp * .8f, eL = -(run ? 78 : 14) * swing - 8, eR = eL; float lean = run ? 12 * swing : 3 * swing, ty = sn * 6 * swing, tz = 0; float outL = 6, outR = -6; bool talk = talking || talkT > 0;
             switch (pose)
             {
-                case Pose.Sit: lU = rU = -86; lL = rL = 78; aL = aR = -48; eL = eR = -34; lean = -6; hipDrop = 0; break;
+                case Pose.Sit: lU = rU = sitU; lL = rL = sitL; aL = aR = -48; eL = eR = -34; lean = -6; hipDrop = 0; break;
                 case Pose.Wave: aR = -165 + Mathf.Sin(t * 9) * 6; eR = -22 + Mathf.Sin(t * 9) * 24; outR = -14; break;
                 case Pose.Point: aR = -86; eR = -4; break;
                 case Pose.Panic: aL = -160 + Mathf.Sin(t * 13) * 22; aR = -160 - Mathf.Sin(t * 13) * 22; eL = eR = -40; tz = Mathf.Sin(t * 7) * 6; break;
@@ -65,7 +72,7 @@ namespace JoesTowing
                 case Pose.Shake: aR = -120; eR = -60 + Mathf.Sin(t * 14) * 30; break;
                 default: if (talk && s < .3f) { aR = -28 + Mathf.Sin(t * 3.1f) * 18; eR = -62 + Mathf.Sin(t * 4.3f + 1) * 24; aL = -10 + Mathf.Sin(t * 2.3f + 2) * 9; eL = -34 + Mathf.Sin(t * 3.7f) * 16; tz = Mathf.Sin(t * 2.1f) * 2; } break;
             }
-            Rot("legU_L", lU); Rot("legU_R", rU); Rot("legL_L", lL); Rot("legL_R", rL); Rot("foot_L", pose == Pose.Crouch ? 0 : -lU * .15f); Rot("foot_R", -rU * .15f); Rot("armU_L", aL + bre, 0, -outL); Rot("armU_R", aR + bre, 0, -outR); Rot("armL_L", eL); Rot("armL_R", eR); Rot("torso", lean + bre * .5f, ty, tz); Rot("pelvis", 0, -ty * .6f, 0);
+            Rot("legU_L", lU); Rot("legU_R", rU); Rot("legL_L", lL); Rot("legL_R", rL); Rot("foot_L", pose == Pose.Crouch ? 0 : pose == Pose.Sit && sitF != 0 ? sitF : -lU * .15f); Rot("foot_R", pose == Pose.Sit && sitF != 0 ? sitF : -rU * .15f); Rot("armU_L", aL + bre, 0, -outL); Rot("armU_R", aR + bre, 0, -outR); Rot("armL_L", eL); Rot("armL_R", eR); Rot("torso", lean + bre * .5f, ty, tz); Rot("pelvis", 0, -ty * .6f, 0);
             var pv = j["pelvis"]; float bob = Mathf.Abs(Mathf.Cos(phase)) * (run ? .07f : .025f) * swing; pv.t.localPosition = pv.p0; pv.t.position += transform.up * (bob - hipDrop);
             // head: look at things, nod while talking
             var want = Quaternion.identity; if (look) { var d = transform.InverseTransformDirection(look.position - head.position); var e = Quaternion.LookRotation(d).eulerAngles; float yy = Mathf.DeltaAngle(0, e.y), xx = Mathf.DeltaAngle(0, e.x); if (Mathf.Abs(yy) < 100) want = Quaternion.Euler(Mathf.Clamp(xx, -28, 28), Mathf.Clamp(yy, -62, 62), 0); }

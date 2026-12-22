@@ -34,7 +34,7 @@ This was made as a Christmas present for a real tow truck driver named Joe.
 | Tab, M | Phone, map |
 | H, L, J | Horn, headlights, beacons |
 
-Gamepads and touch screens work too.
+Plug in a controller and the game switches to it, icons and all: RT and LT drive, LB and RB run the winch, up and down on the D-pad run the lift, A does whatever the screen says, Y gets you in and out. The pause menu has a picture of the whole thing. On a phone or tablet you get buttons on the screen, unless there is a controller.
 
 ## If it runs slowly
 

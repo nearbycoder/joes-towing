@@ -51,7 +51,20 @@ namespace JoesTowing
         public static Image Bar(Transform p, Color c, out Image fill) { var b = Img(p, new Color(0, 0, 0, .55f), Pill); fill = Img(b.transform, c, Pill); fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(.5f, 1); fill.rectTransform.offsetMin = new Vector2(2, 2); fill.rectTransform.offsetMax = new Vector2(-2, -2); return b; }
         public static void Set(Image fill, float v) => fill.rectTransform.anchorMax = new Vector2(Mathf.Lerp(.07f, 1, Mathf.Clamp01(v)), 1);
         public static void Wipe(Transform t) { for (int i = t.childCount - 1; i >= 0; i--) { var g = t.GetChild(i).gameObject; g.transform.SetParent(null); UnityEngine.Object.Destroy(g); } }
-        class Hov : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler { float w = 1; public void OnPointerEnter(PointerEventData e) { w = 1.035f; Au.Play("hover", .25f); } public void OnPointerExit(PointerEventData e) => w = 1; public void OnSelect(BaseEventData e) { if (In.padUsed) w = 1.04f; } public void OnDeselect(BaseEventData e) => w = 1; void Update() => transform.localScale = Vector3.one * U.Damp(transform.localScale.x, w, 18, Time.unscaledDeltaTime); }
+        class Hov : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler { float w = 1; public void OnPointerEnter(PointerEventData e) { w = 1.035f; Au.Play("hover", .25f); } public void OnPointerExit(PointerEventData e) => w = 1; public void OnSelect(BaseEventData e) { sel = true; if (In.padUsed) Show(); } public void OnDeselect(BaseEventData e) { sel = false; w = 1; } bool sel; Outline ring;
+            void Update() { bool lit = sel && In.padUsed; if (ring ? ring.enabled != lit : lit) { if (!ring) { ring = gameObject.AddComponent<Outline>(); ring.effectColor = Cream; ring.effectDistance = new Vector2(3.5f, 3.5f); } ring.enabled = lit; } transform.localScale = Vector3.one * U.Damp(transform.localScale.x, lit ? 1.04f : w, 18, Time.unscaledDeltaTime); }
+            /// A controller has no finger to scroll with, so the list follows whatever is picked.
+            void Show() { var s = GetComponentInParent<ScrollRect>(); if (!s) return; var v = s.viewport; var r = (RectTransform)transform; float up = v.InverseTransformPoint(r.TransformPoint(new Vector3(0, r.rect.yMax))).y + 60 - v.rect.yMax, dn = v.rect.yMin - v.InverseTransformPoint(r.TransformPoint(new Vector3(0, r.rect.yMin))).y + 60; float d = up > 0 ? -up : dn > 0 ? dn : 0; if (d != 0) { var c = s.content; c.anchoredPosition = new Vector2(c.anchoredPosition.x, Mathf.Clamp(c.anchoredPosition.y + d, 0, Mathf.Max(0, c.rect.height - v.rect.height))); } }
+        }
+        public static Selectable first;
+        /// With a controller in hand something always has to be picked, and it has to be in whatever is on top.
+        public static void Keep()
+        {
+            var es = EventSystem.current; if (!In.padUsed || !es) return; var now = es.currentSelectedGameObject; if (!In.uiMode) { if (now) es.SetSelectedGameObject(null); return; }
+            Transform top = null; Transform Top(Transform p) { for (int i = p.childCount - 1; i >= 0; i--) { var t = p.GetChild(i); if (t.gameObject.activeSelf && !t.GetComponent<Hud>() && t.GetComponentInChildren<Selectable>()) return t; } return null; }
+            top = Top(Root.transform); if (top && top.GetComponent<Menu>()) top = Top(top); if (!top || now && now.activeInHierarchy && now.transform.IsChildOf(top)) return;
+            var s = first && first.isActiveAndEnabled && first.transform.IsChildOf(top) ? first : null; if (!s) foreach (var x in top.GetComponentsInChildren<Selectable>()) if (x.interactable) { s = x; if (x.name != "close") break; } if (s) es.SetSelectedGameObject(s.gameObject);
+        }
     }
 
     /// Draws the city map: roads, river, route, blips.
@@ -115,7 +128,7 @@ namespace JoesTowing
         void Begin(Ln l)
         {
             late = 0; cur = l; k = -1; shown = 0; gap = last = reveal = any = false; for (int i = 0; i < l.parts.Length; i++) { l.voice[i] = fast ? null : Voice.Get(l.who, l.parts[i]); any |= l.voice[i]; }
-            var c = Cast.All.TryGetValue(l.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1; name_.color = U.Hex(c.Item3); var fs = Lib.Face(l.who == "santa" ? "joe" : l.who); face.transform.parent.gameObject.SetActive(fs && l.who != "santa"); face.sprite = fs; hint.text = In.touch ? "tap ▸" : In.Key(Act.Use) + " ▸"; body.text = ""; Part(0);
+            var c = Cast.All.TryGetValue(l.who, out var cc) ? cc : ("", 1f, "#ffffff"); name_.text = c.Item1; name_.color = U.Hex(c.Item3); var fs = Lib.Face(l.who == "santa" ? "joe" : l.who); face.transform.parent.gameObject.SetActive(fs && l.who != "santa"); face.sprite = fs; hint.text = In.touched ? "tap ▸" : In.Key(Act.Use) + " ▸"; body.text = ""; Part(0);
         }
         /// How long people wait after saying this.
         static float Breath(string s) { s = s.TrimEnd(' ', '"', '\'', '*', ')'); return s.Length == 0 ? .1f : s.EndsWith("...") ? .42f : s[^1] is '.' or '!' or '?' ? .30f : s[^1] is ',' or ':' or ';' or '-' ? .14f : .06f; }
@@ -132,6 +145,8 @@ namespace JoesTowing
             if (!picking && (into > .15f || k > 0) && (In.Down(Act.Next) || In.Down(Act.Use) && !Hud.HasPrompt)) { In.Eat = true; if (shown < cur.text.Length) { reveal = true; shown = 0; } else { End(true); return; } }
             if (!over) return; if (gap) { Part(k + 1); return; } Quiet(); if (k + 1 >= cur.parts.Length || last) { End(false); return; } gap = true; into = 0; len = fast ? 0 : Breath(p);
         }
+        /// Is this finger on the words, or is there nothing else on the screen to touch?
+        public bool Under(Vector2 p) => !picking && (Game.I.cinema || RectTransformUtility.RectangleContainsScreenPoint(box, p, Game.Batch ? CamRig.Cam : null));
         void Quiet() { foreach (var x in Person.all) if (x.id == cur.who) x.talking = false; }
         void End(bool cut) { Quiet(); foreach (var v in cur.voice) if (v) done.Add(v); Au.Shut(cut); string who = cur.who; cur = null; rest = fast ? 0 : cut ? .34f : q.Count > 0 && q.Peek().who == who ? .36f : .48f; }
     }
