@@ -73,6 +73,7 @@
 
   .open { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(28px, 6vw, 100px); align-items: end; }
   .open > div { display: grid; gap: 16px; }
+  .song { margin-top: 18px; max-width: none; }
   .film { width: 100%; aspect-ratio: 16/9; margin-top: clamp(32px, 5vw, 64px); border: 5px solid var(--cream); border-radius: 8px; background: #000; }
 
   .cast { display: flex; gap: 10px; height: clamp(520px, 50vw, 720px); margin-top: clamp(32px, 4vw, 56px); padding: 0 var(--edge); }
@@ -154,7 +155,8 @@
         <p>The trucks, cables and wrecks are all simulated, so every recovery goes a little differently. Some go very differently.</p>
       </div>
     </div>
-    <video class="film" src="media/trailer.mp4" poster="media/dusk.webp" controls preload="none" playsinline aria-label="Joe's Towing trailer, 38 seconds"></video>
+    <video class="film" src="media/hook-up-and-haul.mp4" poster="media/hook-up-and-haul.webp" controls preload="none" playsinline aria-label="Hook Up &amp; Haul, the Joe's Towing music video, 3 minutes 17 seconds, with sound"></video>
+    <p class="song">"Hook Up &amp; Haul", the official and only Joe's Towing music video. Turn it up.</p>
   </div>
 </section>
 
@@ -269,7 +271,7 @@
       <p>This game is a Christmas present for a real tow truck driver named Joe, from someone who loves him. Everything in it is made up, except how good he is at this.</p>
     </div>
   </div>
-  <div class="band fine" style="padding-block:44px"><div class="in"><p>Joe's Towing is open source under the MIT license. The code, the Blender scripts that build every model, and the scripts that make every sound and voice are <a href="https://github.com/nearbycoder/joes-towing">on GitHub</a>. The voices are invented and were made with Qwen3-TTS. The songs have our own words and were made with ACE-Step, and many of the noises with MOSS-SoundEffect. All three are open models. The skies and surfaces started as free scans from <a href="https://polyhaven.com">Poly Haven</a>. Businesses and people in the game are parodies. If you pass a tow truck working on the shoulder, slow down and move over.</p><p><a href="https://buymeacoffee.com/nearbycoder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline;width:1em;height:1em;vertical-align:-.125em;margin-right:.35em"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h1a3 3 0 0 1 0 6h-1M8 3v2M13 3v2"/></svg>Buy me a coffee</a></p></div></div>
+  <div class="band fine" style="padding-block:44px"><div class="in"><p>Joe's Towing is open source under the MIT license. The code, the Blender scripts that build every model, and the scripts that make every sound and voice are <a href="https://github.com/nearbycoder/joes-towing">on GitHub</a>. The voices are invented and were made with Qwen3-TTS. The songs have our own words and were made with ACE-Step, and many of the noises with MOSS-SoundEffect. All three are open models. The song in the music video was made with <a href="https://acemusic.ai/">ACE Music</a>, and the film with <a href="https://github.com/nkieswetter/ashen-engine">Ashen Engine</a>. The skies and surfaces started as free scans from <a href="https://polyhaven.com">Poly Haven</a>. Businesses and people in the game are parodies. If you pass a tow truck working on the shoulder, slow down and move over.</p><p><a href="https://buymeacoffee.com/nearbycoder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline;width:1em;height:1em;vertical-align:-.125em;margin-right:.35em"><path d="M4 9h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h1a3 3 0 0 1 0 6h-1M8 3v2M13 3v2"/></svg>Buy me a coffee</a></p></div></div>
 </footer>
 
 <script>
